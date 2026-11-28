@@ -1,62 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=142.132.201.35
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1795875466;
-	b=GHMIhY98LOQSywbUprD+DEseZMC01IWN8Bcndn2dFU8U4y4gm+iWWq21udgyJ+DNj1RW
-	 uoE6xMPs52weUuNuoErWzM+kjzE37PUKYDmQ+/h1l6GYEtg3U+KyvfrD9FWiJTQUSBQsN
-	 fMhWiw7RzyFPraW6yeT2ELkqD7ieRvCrVegQgVuvAX0nBD+R3XGG0JwHPopduaveRs3QQ
-	 oBtRlDBj1V0Qij/a45+rOQh+TppmOlrzZTp1YONSKPR6Tq44L6gE9CXfGl0ljXYUj0r+7
-	 uhRlk0vS9widCKiD2Hhm4waPcm8HbDkwJ0v3DY5/Ol1PUDRSnElyAIhs98W5572n6pA==
+	b=ZYV7X1vBwbmF4dtsuBEpX6Vr/PsqGqjq+FkOqG0d2LceKRqJPUXXV5H3WvOyCcsC/9tw
+	 pnMGrVC1jx/ubQEenN8Lbro0Tp/oJGbdjrF9M71DiNIagLvahCbn/jomY+Wr4F8Ccb+e0
+	 BCDz7xCKRAW0hYx0YKLyOphXIDjtAP4Bq9ZUwj16Xg6LflUzDxzCCHhX2NzBGRC+14dOt
+	 QJDNGgzh5y4ihdLMhuBj7xxFQDolLKxlA+yBEST6gyungf225zVhlkXpHQB2xwhTOtUUT
+	 hYFgxo1k4nrxDEDJL1aIS7XqJb3V2JPIefsiLjFx7P+00Y3NYSGR9swAKautrM2Cg0w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1795875466;
 	h=DMARC-Filter:DKIM-Signature:Original-Subject:Author:Original-Cc:
 	 Received:Date:From:To:Cc:Subject:Message-ID:MIME-Version:Content-Type:
 	 Content-Disposition:Content-Transfer-Encoding:X-Public-Key-URL:
 	 X-homepage;
-	bh=YR07AAgljlItBOdd+NPipZ6ef3LPuOK6cjO2FV+eBnM=;
-	b=Qi5pqhclnLu94ETG7EVEnNFARm6307iQwn3kE8tuTqrMHoodmcku57PCF+16IU9QPbfQ
-	 LvkerEtDUb1CHD/FUxtRDbbaIF8bvrh3GLPxDVzde+9qBIS3O03RYRGL6KOaDZ0e9rmN+
-	 2NGrycLwcgxU28KYcoNSkeD+zGMJvE6Fzg8K12Dhtgwi5JqWwFFncxJXYpMkf6tv+E78e
-	 LEq4HQLghwBAX2dRIQKMpDHT3STuK7z/jncCBXTUWThTH3SNZ1jhDqZN5KIGWwYXHFYVq
-	 F+DbvggtODTB0CT/V5Z92jVGieWb9tGpCvyJm1360VEvFUZwadlRvuLNQFFJXH1y4lg==
+	bh=3KbCX82OR8xz0xgRTtAZF+PKDmLYGJpXYw7jDleSQrc=;
+	b=4vtmy3xgAdKv8rSlV09bHaHSge68ogt5tU5uC4NsKkdLqT5XDaP8aboNc3BpDVfosRWI
+	 E/pfhdToqCJLxP5dl0uWBjofWRHVAI12oT/1cRM72YIypI6Ua1/w+or/6QeamKrbPN2KT
+	 w1B6JU/j4LIR7t2FZEfil46LFTCSdCu6/FO11pwtGd8zMK04JirMWekucrV6DS6x2gP1B
+	 RidZ1iF/R+qVZUj+LGZGsVqv/IiSukcG0JYIy1KZN1gfgVtLHKr+vsIAcI5pxsiraob7o
+	 /3OspfApXxzPcBVGIik9mDlHZ/AEi23FtcAArv5K/+OPZLAdtuovupg7BEElTc2j3cg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=helgefjell.de;
 	spf=pass smtp.mailfrom=helgefjell.de;
-	dkim=pass header.d=helgefjell.de header.i=@helgefjell.de header.a=rsa-sha256 header.s=selector.helgefjell header.b=ifnzwrAN;
+	dkim=pass header.d=helgefjell.de header.i=@helgefjell.de header.a=rsa-sha256 header.s=selector.helgefjell header.b=SPqbjcz9;
 	arc=none smtp.remote-ip=142.132.201.35
 Received: from mail.helgefjell.de (mail.helgefjell.de [142.132.201.35])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C731C606A336
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E82E1606A327
 	for <linux-man@vger.kernel.org>; Sat, 28 Nov 2026 14:17:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C731C606A336
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E82E1606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=helgefjell.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=helgefjell.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=helgefjell.de header.i=@helgefjell.de header.a=rsa-sha256 header.s=selector.helgefjell header.b=ifnzwrAN
+	dkim=pass (2048-bit key) header.d=helgefjell.de header.i=@helgefjell.de header.a=rsa-sha256 header.s=selector.helgefjell header.b=SPqbjcz9
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=helgefjell.de;
 	s=selector.helgefjell; t=1795875449;
-	bh=YR07AAgljlItBOdd+NPipZ6ef3LPuOK6cjO2FV+eBnM=;
+	bh=3KbCX82OR8xz0xgRTtAZF+PKDmLYGJpXYw7jDleSQrc=;
 	h=Date:From:To:Cc:Subject;
-	b=ifnzwrAN4zIWXSoM8SWEd0klqk6qkAcIpsBoyPCoK06/iYXAt9ReHw4kqOUCbAi6z
-	 587PwcVtlEHCRs+fGYormrYloq3qm2P6jvAPns546pnK6bLFSat9zvcojoXPojRmeY
-	 ttyg+ANG3pF07eEeP0RLNOYP5VwroRkVBPFHoM2mz92rluMMIrakskFC+3E3VxH2cP
-	 dPeN/iuckpnagQgqWPy3nWyh2lVgoXAeAvJvV30ilr0iycPM0yrP2MS0/H7QH5TghG
-	 abVc7Vs7795ClrGtY3mQbyG6UEpYl/ZTxK54SLUvcM3op2F0sg83JuIFsQm2oN6LQB
-	 kyeDxA2spFy2g==
-Original-Subject: Issue in man page wmempcpy.3
+	b=SPqbjcz9+WmIlrTEq67/1LDak+0E48QR0Lg+t2oltYNJ+bMoh5Maa0hUHBckaqUHz
+	 SZabe0kUC7e3BKWOsp8+AKw79KYP3Y4atrDZryPmt3/w7Fvyu0u5Elv+3EsF35Mtiu
+	 DLnlZwVMGEkE3IAczLp37gopAjV08zKD17FElxsqcOSM1z9cz6C+YU2ATDOhkmHKmM
+	 4+YkTq4s22G98kD4AN7JWUsXcD9dB5EA3nE97OUb6VQvgrxXZbsJVPJBXyb3pYH/y6
+	 Q4NKIiueUtdPEcM9esKxuU+IcLTbQZ9vPoDQo9GfrVu+gN2/87lSDjP3+lApTebBl2
+	 WyJtFURVDddYg==
+Original-Subject: Issue in man page capget.2
 Author: Helge Kreutzmann <debian@helgefjell.de>
 Original-Cc: mario.blaettermann@gmail.com, linux-man@vger.kernel.org
 Received: from localhost (localhost [127.0.0.1])
   (uid 1002)
   by mail.helgefjell.de with local
-  id 0000000000021854.000000006B0AE279.00232DD1; Sat, 28 Nov 2026 14:17:29 +0000
+  id 000000000002185A.000000006B0AE279.00232DEC; Sat, 28 Nov 2026 14:17:29 +0000
 Date: Sat, 28 Nov 2026 14:17:29 +0000
 From: Helge Kreutzmann <debian@helgefjell.de>
 To: alx@kernel.org
 Cc: mario.blaettermann@gmail.com, linux-man@vger.kernel.org
-Subject: Issue in man page wmempcpy.3
-Message-ID: <awrieVkx3nCtPyaM@meinfjell.helgefjelltest.de>
+Subject: Issue in man page capget.2
+Message-ID: <awriebmxsxBqum5R@meinfjell.helgefjelltest.de>
 X-Mailing-List: linux-man@vger.kernel.org
 List-Id: <linux-man.vger.kernel.org>
 List-Post: <mailto:linux-man@vger.kernel.org>
@@ -74,6 +74,7 @@ X-homepage: http://www.helgefjell.de/debian
 
 Without further ado, the following was found:
 
-Issue:    The → The function
+Issue:    http → https
 
-"The B<wmempcpy>()  is the wide-character equivalent of B<mempcpy>(3)."
+"E<.UR http:\\://git.kernel.org/cgit\\:/linux\\:/kernel\\:/git\\:/morgan\\:"
+"\\:/libcap.git> E<.UE>"
