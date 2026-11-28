@@ -1,62 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=142.132.201.35
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795875465;
-	b=JM3nttAYPFYNVeblDNlRRkyTdGYmKjGaImPRX2xs2Vu7XM0RNAPL9kkHL+V5ABIGT30Q
-	 u2dbPX+0Lzmg923lkVdUazjY3P+JfHUyAYLS38ScABkRLHb0DiwTGYt+wxDP9KO+M+5Yj
-	 5b15mSDw7uA/mull2MUDckZEl70RlQn6UwXPraV62tibt2AcHmhhXrL6zHcAp4qZxE62A
-	 niXzYdZ4X0gDt/wyJcqZbVbi1hkroFG+9/SARdHopstRmjqGSouB8kcIvXyeGl2lA9S2y
-	 GWy7i1HWq27iXOLnbhp6o2v48J3il3tAKiU3b6pKR52zHr0ZKGbeqstuh6FPRWNfbog==
+	t=1795875460;
+	b=YWT8jboTGONzuxRmzgSD2RFaoIqGv0whFj+ROEdUDdc/VFJgL1YTsKOXkkWngy468nZ3
+	 RrvIK0D3ixdm4BLU6guPceQd1FZlKT4yWKFGepQCokXRMnk2JNwM7b6WOHV/4gS+5H4d1
+	 Eq93wqLlyjKjrfzm7FsXJRH4s+HPeXLSZs+/UZpeeBABQ90e6xDShdexT6hXp0X/Xha0C
+	 TjWRNCS5VeNUhmXc+kBjrthod+EW6mluBaJN2212/LSxybjZ1plbfk1GSQe8xZqglO/pb
+	 dqCOgXIHF6rhS4YvWGhu1h48rTo5ILveYwSpXXZglWZBKzFoXDTl7HDiBNYqz80Oa7w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795875465;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795875460;
 	h=DMARC-Filter:DKIM-Signature:Original-Subject:Author:Original-Cc:
 	 Received:Date:From:To:Cc:Subject:Message-ID:MIME-Version:Content-Type:
 	 Content-Disposition:Content-Transfer-Encoding:X-Public-Key-URL:
 	 X-homepage;
-	bh=FOW/eOUsM/gHuhxpOdMWJczKyIXZ16M+p1hE9Eg6Wtg=;
-	b=WJA9005x8rtTyS64+Rwoh24QTp/R/Y/TtE3ME9FJj6tVpL07bvTUUlx2Pd+WYtcWIZ3l
-	 kywbdn4FfwT0tGAHPXfXkmnyQLRf/4z45Q61B/FAL+hMPp7UsTTUNZybjRnumWhJnD4kg
-	 pNe43t6+z5tR1Qj8Wax/by60Dk9YUs7uiXuOEKcOu1fUI0ak0cXgzXD/yIONWcRluIAXi
-	 6LwQiN5iTd5lBlUfCAnIkOu+ppPoCSTPYozK6unSEzprR+of5Vbwmbrv9WjSL2B5aEas6
-	 jiQD757MM3KkpeGjwDXfeu/VJ/EWtOl91xyBer/2sXBJDO3pPl0Edc9MvRmVTn0dGhQ==
+	bh=doCGJW6lU2kPCiLpajU+KKEeZqHYlx2yVhfkSV945p8=;
+	b=FKRSHQoKEAZKLOiaNabJPPSR1thR8mdlAwWceqFuQd0D2iBRlucN8aoaP1HwFZQtBbtq
+	 Y52fYyhXn0e3t8QceT0xqWSlq6+CgRMRNGCy1hm6ik4iQPpgBqg8Kix5hu9qxt6DdTo5D
+	 +3ur4cycf1+2bqLPvVBFwBr7ZLk0b0vINu0v33/J3NUkFlB5+dvxVP1oKeBaOGcWguQzf
+	 XZd/U+EcleO4M18UEwXNZezAzKbcJpr6z7VsV/FLWlcXHBlRyVE7c0WQGCr6nLyAXafzb
+	 J5yb/jAaKEejfKPfpRKSNqlz5cVwKn30t7AWv7qV3MSM6hgut2Sx+9jjGb6de3yLAzA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=helgefjell.de;
 	spf=pass smtp.mailfrom=helgefjell.de;
-	dkim=pass header.d=helgefjell.de header.i=@helgefjell.de header.a=rsa-sha256 header.s=selector.helgefjell header.b=JFwCwWRw;
+	dkim=pass header.d=helgefjell.de header.i=@helgefjell.de header.a=rsa-sha256 header.s=selector.helgefjell header.b=WraVXkJj;
 	arc=none smtp.remote-ip=142.132.201.35
 Received: from mail.helgefjell.de (mail.helgefjell.de [142.132.201.35])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9EBD606A33B
-	for <linux-man@vger.kernel.org>; Sat, 28 Nov 2026 14:17:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9EBD606A33B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72116606A324
+	for <linux-man@vger.kernel.org>; Sat, 28 Nov 2026 14:17:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 72116606A324
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=helgefjell.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=helgefjell.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=helgefjell.de header.i=@helgefjell.de header.a=rsa-sha256 header.s=selector.helgefjell header.b=JFwCwWRw
+	dkim=pass (2048-bit key) header.d=helgefjell.de header.i=@helgefjell.de header.a=rsa-sha256 header.s=selector.helgefjell header.b=WraVXkJj
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=helgefjell.de;
-	s=selector.helgefjell; t=1795875448;
-	bh=FOW/eOUsM/gHuhxpOdMWJczKyIXZ16M+p1hE9Eg6Wtg=;
+	s=selector.helgefjell; t=1795875446;
+	bh=doCGJW6lU2kPCiLpajU+KKEeZqHYlx2yVhfkSV945p8=;
 	h=Date:From:To:Cc:Subject;
-	b=JFwCwWRwCW2x8M2b0KfIMbxyygI09YKfu4F/VNCqy1OPplMr/3CfLkta9Jf+BZ74w
-	 QWNd1qGmPMrokYfQbLhxar62uzNSAW6Te7MqlYNGfLmYYXVv7x2UaE80WNwTSv21Vu
-	 3stE+MqWKGgg9hWDMhXrRG0aRJQBQkOG8cRXkmJuAJDxmZjrPJHKPR2qLpybefRauM
-	 qdkR6IDMlpEr8Wy/DT+8wM1ddbm5bB08a6CVOZqAovaOwF0pSPvIravu0s45nDQfbN
-	 qWJTh37zt/onfhic3PZV3E3XejkBBtopJAlVftGFdfJnPRhaWtEdkcfS96sqSfsM2F
-	 n2iLXgqoxyzkw==
-Original-Subject: Issue in man page tunables.conf.5
+	b=WraVXkJj/KB7NGi1ctUC/T8DGsc5SewDBkJNRh50W/KkPSJNSGerwPT9/s2Jhha33
+	 rlRKYt7Dd7Hb9B4XlBNXSUfOLtCGCsmZnkeKcC0hVZPWZMq0iAyzTuPzlI8C5vJ0c6
+	 IcyAAPPcIl0z1AHpP/gNw61OyXerSFZfEQgsyWx7q2njF8vLteRo0Eq6CtfMWZEVz8
+	 r+05jHmFqoAOyTKkzvBBk6o1dpx80E4RnYS4GeuNcOp0fKvFv9/B+9bvW98xIjPQLh
+	 ggAZelTSpUUqVFk7TOgyNclmDwcPCCiIFQWXvnl5GukrwdWV0h3Gv+eyMwfCNxZJ/A
+	 8/YKJB4w9KPeQ==
+Original-Subject: Issue in man page PR_SVE_GET_VL.2const
 Author: Helge Kreutzmann <debian@helgefjell.de>
 Original-Cc: mario.blaettermann@gmail.com, linux-man@vger.kernel.org
 Received: from localhost (localhost [127.0.0.1])
   (uid 1002)
   by mail.helgefjell.de with local
-  id 0000000000021840.000000006B0AE278.00232D86; Sat, 28 Nov 2026 14:17:28 +0000
-Date: Sat, 28 Nov 2026 14:17:28 +0000
+  id 000000000002172E.000000006B0AE276.00232BCF; Sat, 28 Nov 2026 14:17:26 +0000
+Date: Sat, 28 Nov 2026 14:17:26 +0000
 From: Helge Kreutzmann <debian@helgefjell.de>
 To: alx@kernel.org
 Cc: mario.blaettermann@gmail.com, linux-man@vger.kernel.org
-Subject: Issue in man page tunables.conf.5
-Message-ID: <awrieHckKDsr0dBc@meinfjell.helgefjelltest.de>
+Subject: Issue in man page PR_SVE_GET_VL.2const
+Message-ID: <awridsd14CaQgByD@meinfjell.helgefjelltest.de>
 X-Mailing-List: linux-man@vger.kernel.org
 List-Id: <linux-man.vger.kernel.org>
 List-Post: <mailto:linux-man@vger.kernel.org>
@@ -74,8 +74,7 @@ X-homepage: http://www.helgefjell.de/debian
 
 Without further ado, the following was found:
 
-Issue:    each processes → each process    (or „all processes“)
+Issue:    kernel source file → kernel documentation file
 
-"Each line may include zero or more keywords or symbols at the beginning, "
-"which affect how each tunable affects each processes.  The keywords must be "
-"separated by whitespace, but the symbols need not be."
+"For more information, see the kernel source file I<Documentation/arch/arm64/"
+"sve.rst>."
