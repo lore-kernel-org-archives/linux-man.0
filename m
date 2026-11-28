@@ -1,62 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=142.132.201.35
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1795875453;
-	b=aYNidygId+yHsX6OELjOuSHG9UPtvhb2n2nLQQaxXqsHnQ2WFvuC6i9dnOHRbbrqElpK
-	 B/w0Fnbw3QuFwjVemWKcaTw0eETI76bk/wNGSleTu7I0TPh8U7xhPJv1zHuYs04vxLieA
-	 PAIw8RF/7oErOTXfdb1Pbn9ldw3vL7+6PSZu2OYcLSS7GwXTvPF0SZLtaUFJUQ2Hqf3zh
-	 rU692sOYMEmp/8mIkHxqlbVrbv2o6DuX9sEq+xKg8ZMDHCMNM/J9racEY3j4oAfjYpQ7v
-	 hW2/4TKWrhxSpWaOCJxm7EZ/tm9lY6lNHUMcfi9vPgs9iG5bPKzejCxYF1P9Ye9O/ow==
+	b=EvWs5JIMXdjZrxcuvjirlmRigZUmUVs34JPSmsUSUJfLRhNBxmc418YP7w2Fug0emHxT
+	 4vKQpX/nTQVU/KNcb/PyzjLdaGaSxZMFB7hvC2e9TlRRvOhWquyEhWrl8Ht2uk4FP87Tl
+	 hFwJZMLGENrXEuHUI6CnoREBu0zpVz3fiIFkGGq4yJHRUFO8zG3nHjNo2APzZ1zGeyQa1
+	 GqERb8cpHo+xwYK35SdOX6vZ329MoYRW7ywepcSnhM7PzGWKMxrmb2lHSN1ACH+ZFIxov
+	 xeAWOH8lGFBtHlwnqemfdzaX1OCXx91Y4Ikfu3eUxBLu7IGaTKoVsNTlhoZw79TPa8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1795875453;
 	h=DMARC-Filter:DKIM-Signature:Original-Subject:Author:Original-Cc:
-	 Received:Date:From:To:Cc:Subject:Message-ID:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:X-Public-Key-URL:
+	 Received:Date:From:To:Cc:Subject:Message-ID:Mime-Version:Content-Type:
+	 Content-Transfer-Encoding:Content-Disposition:X-Public-Key-URL:
 	 X-homepage;
-	bh=jz1KYA4uyCkA4d0UcVgdXmSalzXLpnzHv0j6TkLFDIE=;
-	b=R2/OfQ19mjN/LTyuAiSjB5vYSjgyVVOoApfyJGj2pyPa52SBw4pi7ABqsAfIt0CAAJnL
-	 PfbUHztt3Ommc0789nkPBPZR3T6bm4LyoO6Wk4og/39wbIq4HOQmqeI21k33pr2XjOCP6
-	 b2jRT+tf3kp+QSGHL8nvDovu+ipIZia+bxTsioNA5f8nB7OjyBSII64yZU3IcKmKcFGyN
-	 okonF2QaWyuHUNf0LT7buyP/cG93KA7rz3MRheHEfbPaAB5nPt+fUO3JEFPIcBvVR2kTo
-	 LcOb6TQb3LQ8H31BRuBo8UYgiFRTx5houIe17q7lssg28Q2aVt9HySTM9x8WrWpb61g==
+	bh=M407U5oNqzX7sbPe/EFv0pRVNgOrDsgwXYvG3zr2sVE=;
+	b=fa6bKL2vX77k/eU20ZJ/ekAJDGIp+2F23F1cLj6AwOAEecBA0tqvN43TcvMB6pbwgnvw
+	 TYEnWj2N0i6M8d13T8exjkJ0/XwLUD5hLLlCImT0EBUYVUH5XlHpwyLkUaGEp0rlLMaW/
+	 RVWQObpCHFfwaXKRaGcLkmfgSanJhv9y/8Vko89hZ5cIm8DwC1KSHzNNpdf/5k2esup5v
+	 PmE8wszjcxWDGM+GNvRa3rWdNLvHnNIbs1S5M7KF2lR8Hc5TGMUiGTOX6XGrLhBFqJEf8
+	 cr62yTBBFV9gABMS5ev3U5nQ208rOriJU9kfUHA6FqChW98F/8yxCXkRwBGNOISncag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=helgefjell.de;
 	spf=pass smtp.mailfrom=helgefjell.de;
-	dkim=pass header.d=helgefjell.de header.i=@helgefjell.de header.a=rsa-sha256 header.s=selector.helgefjell header.b=ChvC2qvr;
+	dkim=pass header.d=helgefjell.de header.i=@helgefjell.de header.a=rsa-sha256 header.s=selector.helgefjell header.b=huE1r2PI;
 	arc=none smtp.remote-ip=142.132.201.35
 Received: from mail.helgefjell.de (mail.helgefjell.de [142.132.201.35])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB57C606A338
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB6C9606A339
 	for <linux-man@vger.kernel.org>; Sat, 28 Nov 2026 14:17:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB57C606A338
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB6C9606A339
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=helgefjell.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=helgefjell.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=helgefjell.de header.i=@helgefjell.de header.a=rsa-sha256 header.s=selector.helgefjell header.b=ChvC2qvr
+	dkim=pass (2048-bit key) header.d=helgefjell.de header.i=@helgefjell.de header.a=rsa-sha256 header.s=selector.helgefjell header.b=huE1r2PI
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=helgefjell.de;
-	s=selector.helgefjell; t=1795875443;
-	bh=jz1KYA4uyCkA4d0UcVgdXmSalzXLpnzHv0j6TkLFDIE=;
+	s=selector.helgefjell; t=1795875442;
+	bh=M407U5oNqzX7sbPe/EFv0pRVNgOrDsgwXYvG3zr2sVE=;
 	h=Date:From:To:Cc:Subject;
-	b=ChvC2qvrWHT5Fng1w68xlVLhdKsXLfylQwqym/UZHRMLaNb0QxU6ogVX/MbNmWeED
-	 YnfEijjStDNyWQj4B4lty2dzqWT5b/GIbhpDygcASg2r7q1xe7xhHzfLiAc3CXG6IY
-	 wtW9DfFh7vYx8eqSeB9AXrWOXcNZ/1HjWD8YTXNPF45fcgEoWTS4uSuqxfcgd9Gztu
-	 KUjcZZkmX8cPQ+nVZenFiNRa+hx6/mReqH5QrbVZQ39IrpiNN9SDmdW5AISI5Pqni6
-	 oZ/2WahCLyuxZu0/cU+WXBXnzNv+gGfuldT+ftOImds5pedP3bXL6ZcQ8zKRzDvUOE
-	 va06aRuwtnBcw==
-Original-Subject: Issue in man page ld.so.conf.5
+	b=huE1r2PIILCAj0svPywq7sU+/xyniC1qIy40WmglT/1ZxglVWhY5qqBG2Cv+fyY07
+	 lOJEkDRWGlS2j3q158KNhvtwLu6bcHLWNkwephQmJPX0rmNXnYvRQrKx8enJFVlIYk
+	 V16S6NbKAdFjIz0UeczQ8ve2yOJSENaerp1RldAvsQcEsoARTDNNonqaYIcLyt10qT
+	 ixFRygXW//l8CZAcjt1AM8Riquk1+4atjdni3Gy6XHcqMCacIOKBQgkAj5VtmAr6Se
+	 5GgPyfGKgqwDgcRq0742Di2jL2cd5JCgKlm3hF2Ot+fEH34rP/DAKaFH5tf02FT0P5
+	 K+MY5vGWQN84Q==
+Original-Subject: Issue in man page ld.so.8
 Author: Helge Kreutzmann <debian@helgefjell.de>
 Original-Cc: mario.blaettermann@gmail.com, linux-man@vger.kernel.org
 Received: from localhost (localhost [127.0.0.1])
   (uid 1002)
   by mail.helgefjell.de with local
-  id 0000000000020F0F.000000006B0AE273.00232912; Sat, 28 Nov 2026 14:17:23 +0000
-Date: Sat, 28 Nov 2026 14:17:23 +0000
+  id 0000000000020B6E.000000006B0AE272.002328F9; Sat, 28 Nov 2026 14:17:22 +0000
+Date: Sat, 28 Nov 2026 14:17:22 +0000
 From: Helge Kreutzmann <debian@helgefjell.de>
 To: alx@kernel.org
 Cc: mario.blaettermann@gmail.com, linux-man@vger.kernel.org
-Subject: Issue in man page ld.so.conf.5
-Message-ID: <awric3lbASx3Z_OO@meinfjell.helgefjelltest.de>
+Subject: Issue in man page ld.so.8
+Message-ID: <awricqu4H39eAgV_@meinfjell.helgefjelltest.de>
 X-Mailing-List: linux-man@vger.kernel.org
 List-Id: <linux-man.vger.kernel.org>
 List-Post: <mailto:linux-man@vger.kernel.org>
@@ -65,15 +65,21 @@ List-Subscribe: <mailto:linux-man+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-man+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-man+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Mime-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
 X-Public-Key-URL: http://www.helgefjell.de/data/debian_neu.asc
 X-homepage: http://www.helgefjell.de/debian
 
 Without further ado, the following was found:
 
-Issue:     B</etc/ld.so.conf> → I</etc/ld.so.conf>
+Issue:    --list-tunables should start with a new paragraph
 
-msgid "B</etc/ld.so.conf>\n"
+"Print system diagnostic information in a machine-readable format, such as "
+"some internal loader variables, the auxiliary vector (see B<getauxval>(3)), "
+"and the environment variables.  On some architectures, the command might "
+"print additional information (like the cpu features used in GNU indirect "
+"function selection on x86).  B<--list-tunables> (since glibc 2.33)  Print "
+"the names and values of all tunables, along with the minimum and maximum "
+"allowed values."
