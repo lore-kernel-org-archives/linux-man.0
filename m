@@ -1,62 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=142.132.201.35
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1795875451;
-	b=KLwPIBNFAnuExXfsPu+kQRcZcUJpp8DPSYFZ4IbsOtOucXX8aCzC4WaA4FbhjMNMxizO
-	 Lz7K1hyk1JZ60/koH1xR4ZwNRTprekjt0ZCbCWusBSYaYoAgQY8+DuOcdAXJHovtM1lAQ
-	 8PPXi0KQQPdTn9+G2cKHj3udoR9nsQWKpgE8kkI8SAdaLzrF1BxHzIk40tHYoE/zWlEJg
-	 5HbTTxosa8NJAO6zZYUWknDuXsU4gnyNxgV5d9RZ3IbjYmwJuM8nuFwoi0c5n+zeVvSHf
-	 jU2jFSdDGKtdd2l0YUby/4hQn4KUo1E1qwzhjMUc6dqo/H433R7fbuRLbRSmQcT9Hvw==
+	b=hQYnS5HzdlquDE5lFE/9aa7omCgfNM6yFwDKPvqlkVGgXcTeL0+hsudJYcvbq7WU6EkQ
+	 MlIA2FIZ1KaK72RPBCgqT81c0InEM0Oxc7ku8imkLA8j3d9OyMpAvPrtDFGK2tyZhknhm
+	 lG0HMrNqr/QXVkkBJ3/eRUkJtJF/D7mLcwud9wIfrYTqE7gXVWEZBcjVT2SI+yLxTkRy6
+	 WJuBx7UqxNz4CjtPy5k/grnIL/gu2OmKHQej/DwUBvkI5M3z/Gz/sFF8hFPX94bLC5etn
+	 +wDh3LcxSa41pN3KurqGpqOZV3EGF/kiLFWzxtfia3BBg5Tbq8xT3ulDdA/WP7R3IZw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1795875451;
 	h=DMARC-Filter:DKIM-Signature:Original-Subject:Author:Original-Cc:
 	 Received:Date:From:To:Cc:Subject:Message-ID:MIME-Version:Content-Type:
 	 Content-Disposition:Content-Transfer-Encoding:X-Public-Key-URL:
 	 X-homepage;
-	bh=imjxZuszdqi8eBNvzjMeqylzYRkbXDzj9E0YGAZN130=;
-	b=P0qfBYyS1eN2COktESiMOagLQoH417aBfn2bgcbUbCoQxD6puxpDBAy2G99cYsVAetiK
-	 29XvxYzIk00KWPrFVgsKyr7CPs3Vr5l9sG6udWqZesQWrOIxC4cOTW8wu3IrcSYpTtkif
-	 VfE6f2mbd1UdPyb6GMRgPoZ1684SaVh/B6YvJz4obLqqSZVZw9Gez+KOrlstprcQ7BJ9p
-	 rs4LOmfkZSA/CKc5nA0JYH3Tex2yz/kcJyHUYSe5YB+GT/tfABkOS9WaUD4sg1NHuka1z
-	 3Wto5ouqWzbl5Bn7rzIECcFArdLrcF4B33jB4etwlsbj3AYQnutrJw32klvbnEcwHwA==
+	bh=dpVybkhBMV3r92Y7YXKR/mn7/ihRkYnD10xNoQysCNA=;
+	b=NzqH/N4vg8E3DfELSqzOwWloGUXKt5Cnt6h/brhGvP2WIYBVn+aFd2UXrKpClpk/Zn0y
+	 CXbfUFQAhRJ4qeAFl4QhezLIXe8166OUmsSgB9pEhMonf1QuDlxRi/yiTCvKrc+NAtM4m
+	 K/XD0KSj5A+XrdPBZKmjiFWgfQ6KjFFEaLA/RKuddTH3RgHDnbWEaWkmU5QjqKOwqHj+d
+	 mjFsxHMHrLYlsqwzbyET57SMHkJGf3YQwtf1m02N6T6Sdz1kYmPHW5V3b09KaMjgrT9J0
+	 q5FD1YCoP0g83wm45lXn9CpR4WFWwFZa3TYSMS5QJKTxZ5LAvXRp3RYYOdn4I88eh6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=helgefjell.de;
 	spf=pass smtp.mailfrom=helgefjell.de;
-	dkim=pass header.d=helgefjell.de header.i=@helgefjell.de header.a=rsa-sha256 header.s=selector.helgefjell header.b=f4tODM+y;
+	dkim=pass header.d=helgefjell.de header.i=@helgefjell.de header.a=rsa-sha256 header.s=selector.helgefjell header.b=q9dgP9og;
 	arc=none smtp.remote-ip=142.132.201.35
 Received: from mail.helgefjell.de (mail.helgefjell.de [142.132.201.35])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD675606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD274606A31C
 	for <linux-man@vger.kernel.org>; Sat, 28 Nov 2026 14:17:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD675606A321
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD274606A31C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=helgefjell.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=helgefjell.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=helgefjell.de header.i=@helgefjell.de header.a=rsa-sha256 header.s=selector.helgefjell header.b=f4tODM+y
+	dkim=pass (2048-bit key) header.d=helgefjell.de header.i=@helgefjell.de header.a=rsa-sha256 header.s=selector.helgefjell header.b=q9dgP9og
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=helgefjell.de;
-	s=selector.helgefjell; t=1795875442;
-	bh=imjxZuszdqi8eBNvzjMeqylzYRkbXDzj9E0YGAZN130=;
+	s=selector.helgefjell; t=1795875441;
+	bh=dpVybkhBMV3r92Y7YXKR/mn7/ihRkYnD10xNoQysCNA=;
 	h=Date:From:To:Cc:Subject;
-	b=f4tODM+yCUhqcN7n0dyBBKUsjug/84a9k9tqpWfHrf5ndnGRmDDSDlPVLRjq9+5gX
-	 vMObbxoclH0HQy2Qh8wbkMyfjJHNJGfEi7dTn4xFe2Ck1JljrpMYLP53aLB1n11A5F
-	 t9LUAJkPbQBk/qcu3rsXZzJy3fNO8DUykI62UhXFeXcDYRuyRNjm4zO3y3XfB3v+Tg
-	 M4UGSja+zJU5hcWySNQ1KThm5yJQ4g8VLvyWyKzXxvLHUb45sogPvkl6EMXr0p60O+
-	 AgAfnt1D7QUqk0tjawsl7aowfxGOHOH0YjW/eJroFbbApM82JTAUFXLAa1NP2BL67Q
-	 krVHHSKeWVxuQ==
-Original-Subject: Issue in man page grepc_c.1
+	b=q9dgP9og5XM7aQ2V6F5qFmwYZXSU8qSkZKcg23jw5wp/gvTwEJnmIK30U2qZ1WuZv
+	 318xBGOLIF6d8ufhiNCpMFe03uZaSo2aCsaHRYEGN/0mYLcHELM+cr23SB2tscnbtX
+	 YhM0aCoChTRlGC7tGzPYVIy/0Ir2c0YW6Lk6eqC2eNezhw8a035g/nstBxD+BmwzeO
+	 TgPDu94Jctbvhx/2OJwD71g5J+CxDwON0nCy5CgCrMYa49sOwVuoe28Nma2+bhCiHV
+	 qhhMtlqABsZTlq9oSXUr5FXJyCbC1+njOds++h0psHZndY7cQEXUPRogCCBpy7JHDs
+	 ZwRE3p9RSb4qA==
+Original-Subject: Issue in man page fmod.3
 Author: Helge Kreutzmann <debian@helgefjell.de>
 Original-Cc: mario.blaettermann@gmail.com, linux-man@vger.kernel.org
 Received: from localhost (localhost [127.0.0.1])
   (uid 1002)
   by mail.helgefjell.de with local
-  id 00000000000206B0.000000006B0AE272.00232849; Sat, 28 Nov 2026 14:17:22 +0000
-Date: Sat, 28 Nov 2026 14:17:22 +0000
+  id 000000000002063A.000000006B0AE271.00232830; Sat, 28 Nov 2026 14:17:21 +0000
+Date: Sat, 28 Nov 2026 14:17:21 +0000
 From: Helge Kreutzmann <debian@helgefjell.de>
 To: alx@kernel.org
 Cc: mario.blaettermann@gmail.com, linux-man@vger.kernel.org
-Subject: Issue in man page grepc_c.1
-Message-ID: <awricuEJ6EqkQVuj@meinfjell.helgefjelltest.de>
+Subject: Issue in man page fmod.3
+Message-ID: <awricdBNlfG3QpgX@meinfjell.helgefjelltest.de>
 X-Mailing-List: linux-man@vger.kernel.org
 List-Id: <linux-man.vger.kernel.org>
 List-Post: <mailto:linux-man@vger.kernel.org>
@@ -74,8 +74,8 @@ X-homepage: http://www.helgefjell.de/debian
 
 Without further ado, the following was found:
 
-Issue:    B<grepc_c>(1) → B<grepc_c> (a man page shouldn't point to itself)
+Issue:    372/360=1.xxxx => n=1 and thus as result 372-1*360=12 Why is this 348? Running this in a minimalistic c programm confirms the result to be 12
 
-"B<grepc_c>(1)  is a driver for B<grepc>(1).  It prints PCRE patterns that "
-"B<grepc>(1)  will use to search for declarations, definitions, and/or uses "
-"of I<pattern> in C source code."
+"The call I<fmod(372, 360)> returns 348."
+
+msgstr "Der Aufruf I<fmod(372, 360)> liefert 348 zurück."
