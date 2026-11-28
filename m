@@ -1,62 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=142.132.201.35
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795875456;
-	b=aZAA3w9X7qG/HtnvDIeq//nmvWJ5qxKyCvcgrcS48sq+yoTvruxrvlLzrvoPqB53A6n3
-	 ec+9sBHxfOzRGyUSLO5FBiMEz+Rav5omBGqTcCDEoLlhnBtF2GFmymkJki9TXGwEBM+7r
-	 oV6hSvz2YZsAq+6aNCtI92wvSKSJg2pe/VzyYUAnFYfMnDNQLmp6KiOQFslglsTXSR7JS
-	 I+nZ/HzWsZMUTL2fxyGInNjJJid5viWE2dpx+U5s7nSm9BrPRRPOzZNu6EtnXshjEXnT0
-	 QWfuIXeEh1UO+/LAi+wq+gNsFpbnxZcGWWNJXNrpFVcENmfVIZ+/n1XUR1P34X/79TA==
+	t=1795875452;
+	b=AC43B6tIibyEu8cMO3Bd8eI/hX+owGNyoqW3Mk4uk8em1dSWKcBlMQfIDPz0o1YOlIR9
+	 2UMiN4vodmqd+2n4xw65UztSqphpGglIA9u1od6m7QP3CZsw5eaVSnGqb8XpDk2xT1Jke
+	 b4VAyFt0lxaeg96fFwXroflDE3g7Noh7o7xv+G76bX35XwGmsGxbjBphkrex4M7U4L26p
+	 3CfQETzCttJU1iZGod8/GtrPWqngp8BncarAc4jrlDopyk4anJRQu58jZ3eK3BigOMzJY
+	 r6UIclxBWXADSDnPJzPbQivc04QzRU6fYLvmfkI0PNzzgNJKjfGKgbJlB0mhhcWwxOw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795875456;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795875452;
 	h=DMARC-Filter:DKIM-Signature:Original-Subject:Author:Original-Cc:
-	 Received:Date:From:To:Cc:Subject:Message-ID:Mime-Version:Content-Type:
-	 Content-Transfer-Encoding:Content-Disposition:X-Public-Key-URL:
+	 Received:Date:From:To:Cc:Subject:Message-ID:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:X-Public-Key-URL:
 	 X-homepage;
-	bh=INy4Q3gKNbvPEiQKSDdsGMbdL9O8IZNE0ADjMDLZii0=;
-	b=Tj3RJ6K0C2ZpTbZvF56S1dU+9vyR4BHWORRCGfIBk6sZamFIjzHP9kJ9hGCPOuo7ARlG
-	 AxyxLyysB5pWV8DMXKivbP2Hs2j6cygjGUczmfhPj5G+6029NL3SQ7bBJjfQgNu8dW9nz
-	 w0xdqdxmWvnLVUBu6J7tVdGlvBkoczri22RsXOQUuHBYnboWAcfyKw6GeKG3u8SQE1F7w
-	 yg1m1m5rzF27q5zXcOQPlyZJ92CeeE+Plszfxo7HrjzKIWLWnmOMbqCCWY0oAG+H/8ZaO
-	 VbpK59p7lt3VgcsYLoR0akwK7a4EsmN+voBmwt6areZ8RcjHHYeI63cX9scfZ0mA6iA==
+	bh=Eq+jeDJqhWGRyBkndaGsiS9Zo7xUsBpbviHVFWDSbo8=;
+	b=Q7ZisBdKnn1mDzW5OFllqmA79ChaJN+oe0/QdDNhNWb34H+2aHYatPAuBN1vjHqNi0/v
+	 mWZpQXAfyab20t8C6J3mZc3qNl9BAEzKMsJunETzk+08f/XkdyanOT99wpD6tcLD/gGUm
+	 Mzip55mnam1kmz6c3Q18Bf0TaSDk9Ms1RZMspia/FqaDiVpVaFywNiJLwAyBxbDFRt7A/
+	 hrQAWa98y/W2uycy1nVBgjirlTaOvY3eTVtyEf3zG83p6Lbg1F+jrXC1T84uS9hOQ88jg
+	 i59q+gWzTsxafCeArhdZWv1Fhqjz13iEqcE2qOh3rA3sy1bqd74HEdS4c3XgC0Fg7BQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=helgefjell.de;
 	spf=pass smtp.mailfrom=helgefjell.de;
-	dkim=pass header.d=helgefjell.de header.i=@helgefjell.de header.a=rsa-sha256 header.s=selector.helgefjell header.b=uPADyZj7;
+	dkim=pass header.d=helgefjell.de header.i=@helgefjell.de header.a=rsa-sha256 header.s=selector.helgefjell header.b=EgemitEF;
 	arc=none smtp.remote-ip=142.132.201.35
 Received: from mail.helgefjell.de (mail.helgefjell.de [142.132.201.35])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21A9C606A327
-	for <linux-man@vger.kernel.org>; Sat, 28 Nov 2026 14:17:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21A9C606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC8B8606A334
+	for <linux-man@vger.kernel.org>; Sat, 28 Nov 2026 14:17:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC8B8606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=helgefjell.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=helgefjell.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=helgefjell.de header.i=@helgefjell.de header.a=rsa-sha256 header.s=selector.helgefjell header.b=uPADyZj7
+	dkim=pass (2048-bit key) header.d=helgefjell.de header.i=@helgefjell.de header.a=rsa-sha256 header.s=selector.helgefjell header.b=EgemitEF
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=helgefjell.de;
-	s=selector.helgefjell; t=1795875444;
-	bh=INy4Q3gKNbvPEiQKSDdsGMbdL9O8IZNE0ADjMDLZii0=;
+	s=selector.helgefjell; t=1795875442;
+	bh=Eq+jeDJqhWGRyBkndaGsiS9Zo7xUsBpbviHVFWDSbo8=;
 	h=Date:From:To:Cc:Subject;
-	b=uPADyZj72elvwLJz8IitkRD6VJ/67Dqavzg5QQkSjG3zvMmJkYNBDXLsQtOdLLyZi
-	 TIxpXgjzKtO3HUGtdTtzC5ZsBa+x+Wq43cSbZRVHATGT9wF9WyZddWURlSkBcGSuK2
-	 pNQEvgMsABzpAmrZoMelwRxbu+TavGnN+2sBxgQhoBBSzjzaiWaoxLVHwYFcni0WTn
-	 p0W0IV2gnifE/yVaJEX5Ci53NaA7MEoI5fsUabU7OZEqjRutze7E+3+v26cUHPK2Q2
-	 yB8pkIdV9TmyzjLxjgR/iGOiE1TKoEeRxxkefbtD+ppqikYkBsHW1Zjzdqjg/HGzU1
-	 +8TDKTyT7+7jg==
-Original-Subject: Issue in man page printf.h.3head
+	b=EgemitEFkarKmkmWJ3ggvIiKxz8GRxN0vcdDnbcMbsGsPjHeno+iR9G65Iiwwf/ZN
+	 nboA7Ts0dcomaYnrojociXLsd6jsS0eOML8p9hRSH/9mLWlCy8FsS3ONH8dQj3PWcw
+	 9sW8NRMFmnnViQR20XW+G1pbNjI+C8YFgOBMFn8gNUt/y1V5DuUZFoBc3wkFKJO+gD
+	 MQ2VXJo7Lp7azcCoCGtitzwJLZ5uPQHYI8usDDxfY/0XWvrlqUId7faIzHcGkpRWLW
+	 9j467gdaY2Tbgzy/MxcznAkKW0Po3WArYu1L2NcFkQj/S5IrFp4ChSUcHHe2d+b6zm
+	 uJPsUH//f6HKQ==
+Original-Subject: Issue in man page io_destroy.2
 Author: Helge Kreutzmann <debian@helgefjell.de>
 Original-Cc: mario.blaettermann@gmail.com, linux-man@vger.kernel.org
 Received: from localhost (localhost [127.0.0.1])
   (uid 1002)
   by mail.helgefjell.de with local
-  id 00000000000215D9.000000006B0AE274.00232A3F; Sat, 28 Nov 2026 14:17:24 +0000
-Date: Sat, 28 Nov 2026 14:17:24 +0000
+  id 00000000000208F2.000000006B0AE272.002328C7; Sat, 28 Nov 2026 14:17:22 +0000
+Date: Sat, 28 Nov 2026 14:17:22 +0000
 From: Helge Kreutzmann <debian@helgefjell.de>
 To: alx@kernel.org
 Cc: mario.blaettermann@gmail.com, linux-man@vger.kernel.org
-Subject: Issue in man page printf.h.3head
-Message-ID: <awridPFLGV_tpbc3@meinfjell.helgefjelltest.de>
+Subject: Issue in man page io_destroy.2
+Message-ID: <awricoQ0CNARgIaP@meinfjell.helgefjelltest.de>
 X-Mailing-List: linux-man@vger.kernel.org
 List-Id: <linux-man.vger.kernel.org>
 List-Post: <mailto:linux-man@vger.kernel.org>
@@ -65,347 +65,17 @@ List-Subscribe: <mailto:linux-man+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-man+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-man+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
 X-Public-Key-URL: http://www.helgefjell.de/data/debian_neu.asc
 X-homepage: http://www.helgefjell.de/debian
 
 Without further ado, the following was found:
 
-Issue:    Is it possible to split the Code into separte parts? Would help (translation) maintenance.
+Issue:    In the synopsis the parameter is "ctx_idp", here the “p“ got missing.
 
-"/* This code is in the public domain */\n"
-"\\&\n"
-"#include E<lt>err.hE<gt>\n"
-"#include E<lt>limits.hE<gt>\n"
-"#include E<lt>stddef.hE<gt>\n"
-"#include E<lt>stdint.hE<gt>\n"
-"#include E<lt>stdio.hE<gt>\n"
-"#include E<lt>stdlib.hE<gt>\n"
-"#include E<lt>string.hE<gt>\n"
-"#include E<lt>sys/param.hE<gt>\n"
-"\\&\n"
-"#include E<lt>printf.hE<gt>\n"
-"\\&\n"
-"#define GROUP_SEP  \\[aq]\\[rs]\\[aq]\\[aq]\n"
-"\\&\n"
-"struct Printf_Pad {\n"
-"    char    ch;\n"
-"    size_t  len;\n"
-"};\n"
-"\\&\n"
-"static int b_printf(FILE *stream, const struct printf_info *info,\n"
-"                    const void *const args[]);\n"
-"static int b_arginf_sz(const struct printf_info *info,\n"
-"                    size_t n, int argtypes[n], int size[n]);\n"
-"\\&\n"
-"static uintmax_t b_value(const struct printf_info *info,\n"
-"                    const void *arg);\n"
-"static size_t b_bin_repr(char bin[UINTMAX_WIDTH],\n"
-"                    const struct printf_info *info, const void *arg);\n"
-"static size_t b_bin_len(const struct printf_info *info,\n"
-"                    ptrdiff_t min_len);\n"
-"static size_t b_pad_len(const struct printf_info *info,\n"
-"                    ptrdiff_t bin_len);\n"
-"static ssize_t b_print_prefix(FILE *stream,\n"
-"                    const struct printf_info *info);\n"
-"static ssize_t b_pad_zeros(FILE *stream, const struct printf_info *info,\n"
-"                    ptrdiff_t min_len);\n"
-"static ssize_t b_print_number(FILE *stream,\n"
-"                    const struct printf_info *info,\n"
-"                    const char bin[UINTMAX_WIDTH],\n"
-"                    size_t min_len, size_t bin_len);\n"
-"static char pad_ch(const struct printf_info *info);\n"
-"static ssize_t pad_spaces(FILE *stream, size_t pad_len);\n"
-"\\&\n"
-"int\n"
-"main(void)\n"
-"{\n"
-"    if (register_printf_specifier(\\[aq]b\\[aq], b_printf, b_arginf_sz) == -1)\n"
-"        err(EXIT_FAILURE, \"register_printf_specifier(\\[aq]b\\[aq], ...)\");\n"
-"    if (register_printf_specifier(\\[aq]B\\[aq], b_printf, b_arginf_sz) == -1)\n"
-"        err(EXIT_FAILURE, \"register_printf_specifier(\\[aq]B\\[aq], ...)\");\n"
-"\\&\n"
-"    printf(\"....----....----....----....----\\[rs]n\");\n"
-"    printf(\"%llb;\\[rs]n\", 0x5Ellu);\n"
-"    printf(\"%lB;\\[rs]n\", 0x5Elu);\n"
-"    printf(\"%b;\\[rs]n\", 0x5Eu);\n"
-"    printf(\"%hB;\\[rs]n\", 0x5Eu);\n"
-"    printf(\"%hhb;\\[rs]n\", 0x5Eu);\n"
-"    printf(\"%jb;\\[rs]n\", (uintmax_t)0x5E);\n"
-"    printf(\"%zb;\\[rs]n\", (size_t)0x5E);\n"
-"    printf(\"....----....----....----....----\\[rs]n\");\n"
-"    printf(\"%#b;\\[rs]n\", 0x5Eu);\n"
-"    printf(\"%#B;\\[rs]n\", 0x5Eu);\n"
-"    printf(\"....----....----....----....----\\[rs]n\");\n"
-"    printf(\"%10b;\\[rs]n\", 0x5Eu);\n"
-"    printf(\"%010b;\\[rs]n\", 0x5Eu);\n"
-"    printf(\"%.10b;\\[rs]n\", 0x5Eu);\n"
-"    printf(\"....----....----....----....----\\[rs]n\");\n"
-"    printf(\"%-10B;\\[rs]n\", 0x5Eu);\n"
-"    printf(\"....----....----....----....----\\[rs]n\");\n"
-"    printf(\"%\\[aq]B;\\[rs]n\", 0x5Eu);\n"
-"    printf(\"....----....----....----....----\\[rs]n\");\n"
-"    printf(\"....----....----....----....----\\[rs]n\");\n"
-"    printf(\"%#16.12b;\\[rs]n\", 0xAB);\n"
-"    printf(\"%-#\\[aq]20.12b;\\[rs]n\", 0xAB);\n"
-"    printf(\"%#\\[aq]020B;\\[rs]n\", 0xAB);\n"
-"    printf(\"....----....----....----....----\\[rs]n\");\n"
-"    printf(\"%#020B;\\[rs]n\", 0xAB);\n"
-"    printf(\"%\\[aq]020B;\\[rs]n\", 0xAB);\n"
-"    printf(\"%020B;\\[rs]n\", 0xAB);\n"
-"    printf(\"....----....----....----....----\\[rs]n\");\n"
-"    printf(\"%#021B;\\[rs]n\", 0xAB);\n"
-"    printf(\"%\\[aq]021B;\\[rs]n\", 0xAB);\n"
-"    printf(\"%021B;\\[rs]n\", 0xAB);\n"
-"    printf(\"....----....----....----....----\\[rs]n\");\n"
-"    printf(\"%#022B;\\[rs]n\", 0xAB);\n"
-"    printf(\"%\\[aq]022B;\\[rs]n\", 0xAB);\n"
-"    printf(\"%022B;\\[rs]n\", 0xAB);\n"
-"    printf(\"....----....----....----....----\\[rs]n\");\n"
-"    printf(\"%#023B;\\[rs]n\", 0xAB);\n"
-"    printf(\"%\\[aq]023B;\\[rs]n\", 0xAB);\n"
-"    printf(\"%023B;\\[rs]n\", 0xAB);\n"
-"    printf(\"....----....----....----....----\\[rs]n\");\n"
-"    printf(\"%-#\\[aq]19.11b;\\[rs]n\", 0xAB);\n"
-"    printf(\"%#\\[aq]019B;\\[rs]n\", 0xAB);\n"
-"    printf(\"%#019B;\\[rs]n\", 0xAB);\n"
-"    printf(\"....----....----....----....----\\[rs]n\");\n"
-"    printf(\"%\\[aq]019B;\\[rs]n\", 0xAB);\n"
-"    printf(\"%019B;\\[rs]n\", 0xAB);\n"
-"    printf(\"%#016b;\\[rs]n\", 0xAB);\n"
-"    printf(\"....----....----....----....----\\[rs]n\");\n"
-"\\&\n"
-"    return 0;\n"
-"}\n"
-"\\&\n"
-"static int\n"
-"b_printf(FILE *stream, const struct printf_info *info,\n"
-"         const void *const args[])\n"
-"{\n"
-"    char               bin[UINTMAX_WIDTH];\n"
-"    size_t             min_len, bin_len;\n"
-"    ssize_t            len, tmp;\n"
-"    struct Printf_Pad  pad = {0};\n"
-"\\&\n"
-"    len = 0;\n"
-"\\&\n"
-"    min_len = b_bin_repr(bin, info, args[0]);\n"
-"    bin_len = b_bin_len(info, min_len);\n"
-"\\&\n"
-"    pad.ch = pad_ch(info);\n"
-"    if (pad.ch == \\[aq] \\[aq])\n"
-"        pad.len = b_pad_len(info, bin_len);\n"
-"\\&\n"
-"    /* Padding with \\[aq] \\[aq] (right aligned) */\n"
-"    if ((pad.ch == \\[aq] \\[aq]) && !info-E<gt>left) {\n"
-"        tmp = pad_spaces(stream, pad.len);\n"
-"        if (tmp == EOF)\n"
-"            return EOF;\n"
-"        len += tmp;\n"
-"    }\n"
-"\\&\n"
-"    /* \"0b\"/\"0B\" prefix */\n"
-"    if (info-E<gt>alt) {\n"
-"        tmp = b_print_prefix(stream, info);\n"
-"        if (tmp == EOF)\n"
-"            return EOF;\n"
-"        len += tmp;\n"
-"    }\n"
-"\\&\n"
-"    /* Padding with \\[aq]0\\[aq] */\n"
-"    if (pad.ch == \\[aq]0\\[aq]) {\n"
-"        tmp = b_pad_zeros(stream, info, min_len);\n"
-"        if (tmp == EOF)\n"
-"            return EOF;\n"
-"        len += tmp;\n"
-"    }\n"
-"\\&\n"
-"    /* Print number (including leading 0s to fill precision) */\n"
-"    tmp = b_print_number(stream, info, bin, min_len, bin_len);\n"
-"    if (tmp == EOF)\n"
-"        return EOF;\n"
-"    len += tmp;\n"
-"\\&\n"
-"    /* Padding with \\[aq] \\[aq] (left aligned) */\n"
-"    if (info-E<gt>left) {\n"
-"        tmp = pad_spaces(stream, pad.len);\n"
-"        if (tmp == EOF)\n"
-"            return EOF;\n"
-"        len += tmp;\n"
-"    }\n"
-"\\&\n"
-"    return len;\n"
-"}\n"
-"\\&\n"
-"static int\n"
-"b_arginf_sz(const struct printf_info *info, size_t n, int argtypes[n],\n"
-"            [[maybe_unused]] int size[n])\n"
-"{\n"
-"    if (n E<lt> 1)\n"
-"        return -1;\n"
-"\\&\n"
-"    if (info-E<gt>is_long_double)\n"
-"        argtypes[0] = PA_INT | PA_FLAG_LONG_LONG;\n"
-"    else if (info-E<gt>is_long)\n"
-"        argtypes[0] = PA_INT | PA_FLAG_LONG;\n"
-"    else\n"
-"        argtypes[0] = PA_INT;\n"
-"\\&\n"
-"    return 1;\n"
-"}\n"
-"\\&\n"
-"static uintmax_t\n"
-"b_value(const struct printf_info *info, const void *arg)\n"
-"{\n"
-"    if (info-E<gt>is_long_double)\n"
-"        return *(const unsigned long long *)arg;\n"
-"    if (info-E<gt>is_long)\n"
-"        return *(const unsigned long *)arg;\n"
-"\\&\n"
-"    /* short and char are both promoted to int */\n"
-"    return *(const unsigned int *)arg;\n"
-"}\n"
-"\\&\n"
-"static size_t\n"
-"b_bin_repr(char bin[UINTMAX_WIDTH],\n"
-"           const struct printf_info *info, const void *arg)\n"
-"{\n"
-"    size_t     min_len;\n"
-"    uintmax_t  val;\n"
-"\\&\n"
-"    val = b_value(info, arg);\n"
-"\\&\n"
-"    bin[0] = \\[aq]0\\[aq];\n"
-"    for (min_len = 0; val; min_len++) {\n"
-"        bin[min_len] = \\[aq]0\\[aq] + (val % 2);\n"
-"        val E<gt>E<gt>= 1;\n"
-"    }\n"
-"\\&\n"
-"    return MAX(min_len, 1);\n"
-"}\n"
-"\\&\n"
-"static size_t\n"
-"b_bin_len(const struct printf_info *info, ptrdiff_t min_len)\n"
-"{\n"
-"    return MAX(info-E<gt>prec, min_len);\n"
-"}\n"
-"\\&\n"
-"static size_t\n"
-"b_pad_len(const struct printf_info *info, ptrdiff_t bin_len)\n"
-"{\n"
-"    ptrdiff_t  pad_len;\n"
-"\\&\n"
-"    pad_len = info-E<gt>width - bin_len;\n"
-"    if (info-E<gt>alt)\n"
-"        pad_len -= 2;\n"
-"    if (info-E<gt>group)\n"
-"        pad_len -= (bin_len - 1) / 4;\n"
-"\\&\n"
-"    return MAX(pad_len, 0);\n"
-"}\n"
-"\\&\n"
-"static ssize_t\n"
-"b_print_prefix(FILE *stream, const struct printf_info *info)\n"
-"{\n"
-"    ssize_t len;\n"
-"\\&\n"
-"    len = 0;\n"
-"    if (fputc(\\[aq]0\\[aq], stream) == EOF)\n"
-"        return EOF;\n"
-"    len++;\n"
-"    if (fputc(info-E<gt>spec, stream) == EOF)\n"
-"        return EOF;\n"
-"    len++;\n"
-"\\&\n"
-"    return len;\n"
-"}\n"
-"\\&\n"
-"static ssize_t\n"
-"b_pad_zeros(FILE *stream, const struct printf_info *info,\n"
-"            ptrdiff_t min_len)\n"
-"{\n"
-"    ssize_t    len;\n"
-"    ptrdiff_t  tmp;\n"
-"\\&\n"
-"    len = 0;\n"
-"    tmp = info-E<gt>width - (info-E<gt>alt * 2);\n"
-"    if (info-E<gt>group)\n"
-"        tmp -= tmp / 5 - !(tmp % 5);\n"
-"    for (ptrdiff_t i = tmp - 1; i E<gt> min_len - 1; i--) {\n"
-"        if (fputc(\\[aq]0\\[aq], stream) == EOF)\n"
-"            return EOF;\n"
-"        len++;\n"
-"\\&\n"
-"        if (!info-E<gt>group || (i % 4))\n"
-"            continue;\n"
-"        if (fputc(GROUP_SEP, stream) == EOF)\n"
-"            return EOF;\n"
-"        len++;\n"
-"    }\n"
-"\\&\n"
-"    return len;\n"
-"}\n"
-"\\&\n"
-"static ssize_t\n"
-"b_print_number(FILE *stream, const struct printf_info *info,\n"
-"               const char bin[UINTMAX_WIDTH],\n"
-"               size_t min_len, size_t bin_len)\n"
-"{\n"
-"    ssize_t  len;\n"
-"\\&\n"
-"    len = 0;\n"
-"\\&\n"
-"    /* Print leading zeros to fill precision */\n"
-"    for (size_t i = bin_len - 1; i E<gt> min_len - 1; i--) {\n"
-"        if (fputc(\\[aq]0\\[aq], stream) == EOF)\n"
-"            return EOF;\n"
-"        len++;\n"
-"\\&\n"
-"        if (!info-E<gt>group || (i % 4))\n"
-"            continue;\n"
-"        if (fputc(GROUP_SEP, stream) == EOF)\n"
-"            return EOF;\n"
-"        len++;\n"
-"    }\n"
-"\\&\n"
-"    /* Print number */\n"
-"    for (size_t i = min_len - 1; i E<lt> min_len; i--) {\n"
-"        if (fputc(bin[i], stream) == EOF)\n"
-"            return EOF;\n"
-"        len++;\n"
-"\\&\n"
-"        if (!info-E<gt>group || (i % 4) || !i)\n"
-"            continue;\n"
-"        if (fputc(GROUP_SEP, stream) == EOF)\n"
-"            return EOF;\n"
-"        len++;\n"
-"    }\n"
-"\\&\n"
-"    return len;\n"
-"}\n"
-"\\&\n"
-"static char\n"
-"pad_ch(const struct printf_info *info)\n"
-"{\n"
-"    if ((info-E<gt>prec != -1) || (info-E<gt>pad == \\[aq] \\[aq]) || info-E<gt>left)\n"
-"        return \\[aq] \\[aq];\n"
-"    return \\[aq]0\\[aq];\n"
-"}\n"
-"\\&\n"
-"static ssize_t\n"
-"pad_spaces(FILE *stream, size_t pad_len)\n"
-"{\n"
-"    ssize_t  len;\n"
-"\\&\n"
-"    len = 0;\n"
-"    for (size_t i = pad_len - 1; i E<lt> pad_len; i--) {\n"
-"        if (fputc(\\[aq] \\[aq], stream) == EOF)\n"
-"            return EOF;\n"
-"        len++;\n"
-"    }\n"
-"\\&\n"
-"    return len;\n"
-"}\n"
+"The B<io_destroy>()  system call will attempt to cancel all outstanding "
+"asynchronous I/O operations against I<ctx_id>, will block on the completion "
+"of all operations that could not be canceled, and will destroy the I<ctx_id>."
