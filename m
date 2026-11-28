@@ -1,62 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=142.132.201.35
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795875452;
-	b=iBgN2gLPmwAGWDuf5mAfJyDBVfmX9Mz2mR5kbpYfMHQw7BUn7vttYJ+0fxQS756rZ/YC
-	 QVzyrzBHRg1bRA3GnXCKFtEig1vY5ylzONhhhZ/MGsr54b37ddTl/d00O0bT8wXDpps9h
-	 lo99MpQtiPtzhQJ08b6alw9mRj+3G9yNaFB0GsBo6m+YYzkiM59F4XuXJu6aqhrkIvWkJ
-	 2635vK68qIzj9GaaXSPnRfOjpktiENAJvCUHykWX69du9kFq6UUojcQ0nr+98pF0ssRrm
-	 uqwbgxScMN9Kdy3Mu3HYYK0hpdejDCnBqb/FuQryH6P9j4gURUa5VWdEP3+oTXzSmbQ==
+	t=1795875453;
+	b=aYNidygId+yHsX6OELjOuSHG9UPtvhb2n2nLQQaxXqsHnQ2WFvuC6i9dnOHRbbrqElpK
+	 B/w0Fnbw3QuFwjVemWKcaTw0eETI76bk/wNGSleTu7I0TPh8U7xhPJv1zHuYs04vxLieA
+	 PAIw8RF/7oErOTXfdb1Pbn9ldw3vL7+6PSZu2OYcLSS7GwXTvPF0SZLtaUFJUQ2Hqf3zh
+	 rU692sOYMEmp/8mIkHxqlbVrbv2o6DuX9sEq+xKg8ZMDHCMNM/J9racEY3j4oAfjYpQ7v
+	 hW2/4TKWrhxSpWaOCJxm7EZ/tm9lY6lNHUMcfi9vPgs9iG5bPKzejCxYF1P9Ye9O/ow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795875452;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795875453;
 	h=DMARC-Filter:DKIM-Signature:Original-Subject:Author:Original-Cc:
-	 Received:Date:From:To:Cc:Subject:Message-ID:Mime-Version:Content-Type:
-	 Content-Transfer-Encoding:Content-Disposition:X-Public-Key-URL:
+	 Received:Date:From:To:Cc:Subject:Message-ID:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:X-Public-Key-URL:
 	 X-homepage;
-	bh=0PYYOcTOaAB2tKTIOPEOCpAw8o9vDUiaSeQ1ao/3ctg=;
-	b=grCq8B2iA6FofVD/W3IoVG/DDMt+TlAgBugFQWip+Acq1QsQDTPhIeLAkC+ZDLfRSjzC
-	 AI+Jd31wjzdknB40bJOOlJzM2undbw9nTyLgkhUDn9yMTKgiuCcEKNWlSxpMApRUWsq2y
-	 /EReQJWXTwgv96zXQWykcd37T7jyDSz8oCluiPgdS6mVB+RPcC+hV17lQKVtE9vushhG+
-	 pNXlP3RyE5IGn5p0H26BmIe5U3nuaYfiIgwYA7+mcaPDtRKlfju1ILyGOETjghZ/a4eCa
-	 wcOZs0STjYRUzL4TqmdOmFZ5EIkbklePweskC+3s3eQ9SKsPCYsFk0qAawb4YlkU6kg==
+	bh=jz1KYA4uyCkA4d0UcVgdXmSalzXLpnzHv0j6TkLFDIE=;
+	b=R2/OfQ19mjN/LTyuAiSjB5vYSjgyVVOoApfyJGj2pyPa52SBw4pi7ABqsAfIt0CAAJnL
+	 PfbUHztt3Ommc0789nkPBPZR3T6bm4LyoO6Wk4og/39wbIq4HOQmqeI21k33pr2XjOCP6
+	 b2jRT+tf3kp+QSGHL8nvDovu+ipIZia+bxTsioNA5f8nB7OjyBSII64yZU3IcKmKcFGyN
+	 okonF2QaWyuHUNf0LT7buyP/cG93KA7rz3MRheHEfbPaAB5nPt+fUO3JEFPIcBvVR2kTo
+	 LcOb6TQb3LQ8H31BRuBo8UYgiFRTx5houIe17q7lssg28Q2aVt9HySTM9x8WrWpb61g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=helgefjell.de;
 	spf=pass smtp.mailfrom=helgefjell.de;
-	dkim=pass header.d=helgefjell.de header.i=@helgefjell.de header.a=rsa-sha256 header.s=selector.helgefjell header.b=Mp1gU6kv;
+	dkim=pass header.d=helgefjell.de header.i=@helgefjell.de header.a=rsa-sha256 header.s=selector.helgefjell header.b=ChvC2qvr;
 	arc=none smtp.remote-ip=142.132.201.35
 Received: from mail.helgefjell.de (mail.helgefjell.de [142.132.201.35])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCCC3606A335
-	for <linux-man@vger.kernel.org>; Sat, 28 Nov 2026 14:17:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DCCC3606A335
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB57C606A338
+	for <linux-man@vger.kernel.org>; Sat, 28 Nov 2026 14:17:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB57C606A338
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=helgefjell.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=helgefjell.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=helgefjell.de header.i=@helgefjell.de header.a=rsa-sha256 header.s=selector.helgefjell header.b=Mp1gU6kv
+	dkim=pass (2048-bit key) header.d=helgefjell.de header.i=@helgefjell.de header.a=rsa-sha256 header.s=selector.helgefjell header.b=ChvC2qvr
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=helgefjell.de;
-	s=selector.helgefjell; t=1795875442;
-	bh=0PYYOcTOaAB2tKTIOPEOCpAw8o9vDUiaSeQ1ao/3ctg=;
+	s=selector.helgefjell; t=1795875443;
+	bh=jz1KYA4uyCkA4d0UcVgdXmSalzXLpnzHv0j6TkLFDIE=;
 	h=Date:From:To:Cc:Subject;
-	b=Mp1gU6kvE9iAd5rGFdFcr8+k0Vv/wTdLrTx4RPQWpy2ncIVIeVOR/6+OExDksqQYD
-	 CUehbVtvO7G9snGunSQceMlPEGoSlS5FMDE6TsdRdsD6Dp7qYDMUGGvpohfTrwAwT0
-	 5EQccnRi2HRORpxDNsDPXaUJzPwsVJOaM2YDXY4/CuxiLJuUEV8f0MTfjZznbiU/cE
-	 fs3RyJyOafqtXu5K7+LKhL8BYqWARJ3siMc/LGFTPiiR62ph34IkI03jYWRJL13BvH
-	 X6K68rYz7FPJM/W1I6hbYDOkJys3BclN4hKipL6z+yF5yPcBgE7rRLHUvX2G0BohKh
-	 7yuftJexTcu/Q==
-Original-Subject: Issue in man page ioctl_fat.2
+	b=ChvC2qvrWHT5Fng1w68xlVLhdKsXLfylQwqym/UZHRMLaNb0QxU6ogVX/MbNmWeED
+	 YnfEijjStDNyWQj4B4lty2dzqWT5b/GIbhpDygcASg2r7q1xe7xhHzfLiAc3CXG6IY
+	 wtW9DfFh7vYx8eqSeB9AXrWOXcNZ/1HjWD8YTXNPF45fcgEoWTS4uSuqxfcgd9Gztu
+	 KUjcZZkmX8cPQ+nVZenFiNRa+hx6/mReqH5QrbVZQ39IrpiNN9SDmdW5AISI5Pqni6
+	 oZ/2WahCLyuxZu0/cU+WXBXnzNv+gGfuldT+ftOImds5pedP3bXL6ZcQ8zKRzDvUOE
+	 va06aRuwtnBcw==
+Original-Subject: Issue in man page ld.so.conf.5
 Author: Helge Kreutzmann <debian@helgefjell.de>
 Original-Cc: mario.blaettermann@gmail.com, linux-man@vger.kernel.org
 Received: from localhost (localhost [127.0.0.1])
   (uid 1002)
   by mail.helgefjell.de with local
-  id 0000000000020771.000000006B0AE272.00232895; Sat, 28 Nov 2026 14:17:22 +0000
-Date: Sat, 28 Nov 2026 14:17:22 +0000
+  id 0000000000020F0F.000000006B0AE273.00232912; Sat, 28 Nov 2026 14:17:23 +0000
+Date: Sat, 28 Nov 2026 14:17:23 +0000
 From: Helge Kreutzmann <debian@helgefjell.de>
 To: alx@kernel.org
 Cc: mario.blaettermann@gmail.com, linux-man@vger.kernel.org
-Subject: Issue in man page ioctl_fat.2
-Message-ID: <awricuT_Wyto4DQf@meinfjell.helgefjelltest.de>
+Subject: Issue in man page ld.so.conf.5
+Message-ID: <awric3lbASx3Z_OO@meinfjell.helgefjelltest.de>
 X-Mailing-List: linux-man@vger.kernel.org
 List-Id: <linux-man.vger.kernel.org>
 List-Post: <mailto:linux-man@vger.kernel.org>
@@ -65,17 +65,15 @@ List-Subscribe: <mailto:linux-man+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-man+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-man+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
 X-Public-Key-URL: http://www.helgefjell.de/data/debian_neu.asc
 X-homepage: http://www.helgefjell.de/debian
 
 Without further ado, the following was found:
 
-Issue:    Colon at the end instead of fullstop?
+Issue:     B</etc/ld.so.conf> → I</etc/ld.so.conf>
 
-"The B<ioctl>(2)  system call can be used to read and write metadata of FAT "
-"filesystems that are not accessible using other system calls.  The following "
-"I<op> values are available."
+msgid "B</etc/ld.so.conf>\n"
