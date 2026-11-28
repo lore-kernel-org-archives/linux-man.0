@@ -1,62 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=142.132.201.35
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795875455;
-	b=RhiF78K1NnSZBgH9t42oVRoro5OjRTokQTmYTmxPi77gSQXKc+K3uKSO9gv44CRKAk5q
-	 tTYdiuDpK7Vw6JDqJXp6BGgwrSFYc4L92+8t3xtdUlbveUUv3PgXINCHeavZPDhY9//d1
-	 rY3qxnsuHxkVo9hbCoG+kwm9detYU1Jq/eRmYqwc1bB9Vc2t0dx9D35U+PYH4zo9sR2jA
-	 Mj6h9xyV/LAjIVcp/TQ8U9DS0Lhytgp01AmFzEBQWS4exbSxDTT4UGBREIiqKXLKRNXkQ
-	 TcrmsRhJW2zDpzCdeqDrJpXvbqc2GLHcMeeytT1m8atskh5OFfEb0ve1drCrfNXrt2w==
+	t=1795875460;
+	b=kQuQXG1weEPJGSypOi+WXW9HKs0M/z6GBRkaGfyqtdZrChr9gHeh8paEjUkJ3T2Gy5/y
+	 o53RyMW6+14Us36lE6y/+qlCLSZ+orfDcpX+Br6unQO5IoLc9GlR0aFyeL64NwGLAbiUN
+	 lTQ71kIvDRxJvK6UUebkpCzp1WFwTaW91Vyun+qjU7MGmi493V4aZRoYwxa+Lg7Ao9OUU
+	 VPdbvzOOcyNKyLhrdeToVG3wXF7hbuQasiJl08UrAT08iIshqcwK53inulsx188jQoY0Y
+	 8CAgzcJvYFEFD4uKicrRTJYkrVvkaEqBXxJJ2EXLIgYkDo5zSxYIRBq/UCxEaRmYzRA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795875455;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795875460;
 	h=DMARC-Filter:DKIM-Signature:Original-Subject:Author:Original-Cc:
-	 Received:Date:From:To:Cc:Subject:Message-ID:Mime-Version:Content-Type:
-	 Content-Transfer-Encoding:Content-Disposition:X-Public-Key-URL:
+	 Received:Date:From:To:Cc:Subject:Message-ID:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:X-Public-Key-URL:
 	 X-homepage;
-	bh=s7nxoPdDN0URgAU1HuIIuQhTFKNvsguf85Wy+hk4OkA=;
-	b=a5b3DljCIaviThdCWEqIx9wvlPX1I/L97y/suD0k69DGvWPzcUrdSiWWEZPKM7QmFg/B
-	 lauAo0new5EGz7ixxqn1pUP1ojpnxX+RMEREYkGDtRF09agkIFnju/uBfBifPdeXUz82I
-	 x1WS7JQ3tdEB29wqN9ryJ0KZ8excKMDx8CQuZBuaHGsLTxgjAvVMeZO5oC3cxL9Nk2Xx3
-	 CUCBgbuxRQ4eRTDI0u/Z74DPvTYV83ca6/F/+qODm60dt/C4X+u2FlC2PIYeQrW0xdo3j
-	 nixsDPz78lw8bClUmbYEVH4mTb7CmhDaMUnDnQ/BHcL3np1T7HB1rBeCwN1reQPxAFg==
+	bh=wAETf3KuvnHM0/OaSHAd6v3aXVsq98YtW4vE8G/OEYQ=;
+	b=4m4du2HWkxiHqdH/E9LJga5u2KzrVjFqiTEzGFh7yFltrqoUQytuoIzQcK90C0Mdn4qV
+	 cZbx0uYKMaEp2XCJbeaW/DPt853Fg88rN/G5dtCPdlDymw2T7eFUbSwqlMgzJmpp5SAuG
+	 JmOiAXNh8943MUHc7rJ6OzG69c85fcD3tSfCcvbfGMpRiouaHW7EDUGlVzrSTd+NT0HiU
+	 co8sSYGgzhB2DNizryRNnDBF0RtOfSc+TPx+FX2bJuiveBmNlgruzpcQ/EupZ4j6mH+qg
+	 Vrws6w1scbRUSJHv8KJyTtm5ekROItmjbsK3JE9A99g2Ue8X/2ktEjpJlBxX+EuVwdA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=helgefjell.de;
 	spf=pass smtp.mailfrom=helgefjell.de;
-	dkim=pass header.d=helgefjell.de header.i=@helgefjell.de header.a=rsa-sha256 header.s=selector.helgefjell header.b=RreEka7V;
+	dkim=pass header.d=helgefjell.de header.i=@helgefjell.de header.a=rsa-sha256 header.s=selector.helgefjell header.b=kE0ZhW7r;
 	arc=none smtp.remote-ip=142.132.201.35
 Received: from mail.helgefjell.de (mail.helgefjell.de [142.132.201.35])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10FAA606A338
-	for <linux-man@vger.kernel.org>; Sat, 28 Nov 2026 14:17:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 10FAA606A338
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7202E606A31F
+	for <linux-man@vger.kernel.org>; Sat, 28 Nov 2026 14:17:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7202E606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=helgefjell.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=helgefjell.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=helgefjell.de header.i=@helgefjell.de header.a=rsa-sha256 header.s=selector.helgefjell header.b=RreEka7V
+	dkim=pass (2048-bit key) header.d=helgefjell.de header.i=@helgefjell.de header.a=rsa-sha256 header.s=selector.helgefjell header.b=kE0ZhW7r
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=helgefjell.de;
-	s=selector.helgefjell; t=1795875443;
-	bh=s7nxoPdDN0URgAU1HuIIuQhTFKNvsguf85Wy+hk4OkA=;
+	s=selector.helgefjell; t=1795875446;
+	bh=wAETf3KuvnHM0/OaSHAd6v3aXVsq98YtW4vE8G/OEYQ=;
 	h=Date:From:To:Cc:Subject;
-	b=RreEka7VKwXawt6eVXRkBqwhxsrYe86E3HBObIW+OfLhtm6QgCqGkosXiqU6jAo1K
-	 COA7CQaLDLXnhCPZRNz22pvA7qjTYiHvXIduc0bji3LIljKcZSvhGqa87hIFZeYsiN
-	 Ywq5v49zNCSKU5QEVlXc/UqcPQ6qDqbWxs20fJHNEPliR05ZKO1DILW9lNQ38dBAqX
-	 INgY7r4gLXKrW7IcQCe2NpszxzhK7efoqFUC4ii31Sb+H1hFsVcjF5EJcO3ew4oMFX
-	 IzKxoHUbyN3Z26sDXcRmCDFCDp/9SqiH33FFeTPkqzd+6dNI7Fl5Py7IGKp2seL9vo
-	 mpwMYReYrrV9Q==
-Original-Subject: Issue in man page __ppc_get_timebase.3
+	b=kE0ZhW7rEUjal408iICdRfTtf8A+RrCCDXM2ro+p241gmhMQ9R9ozBfVgiupXnHmM
+	 qc50GYs1y7EgL3LNy2PL+jrK9QrgExoDmYyXwzvOhD88BRAH1LRQRT0HQNJBpsN5H+
+	 GHn8Cvo+M+pb35GHknh/rAmiMIU0aVaFCdQ4BKaa+RskiIEwOw5rbvO5TO0y/kqzkK
+	 kWv9NvYNFF/d8FgojRaxABWEWrLkUqVM8HHIv8/lJ99jeHXE9TgaXXijxCGuhU0eoz
+	 DCa2oxMEXSLmNRzG1cXl1kDPUFmAR8KCTl7+/WuFnfE1cYODaLk6GZ30UWD5vi6TJy
+	 A+4/9ynXRJ/uw==
+Original-Subject: Issue in man page PR_SET_UNALIGN.2const
 Author: Helge Kreutzmann <debian@helgefjell.de>
 Original-Cc: mario.blaettermann@gmail.com, linux-man@vger.kernel.org
 Received: from localhost (localhost [127.0.0.1])
   (uid 1002)
   by mail.helgefjell.de with local
-  id 00000000000214BA.000000006B0AE273.002329A8; Sat, 28 Nov 2026 14:17:23 +0000
-Date: Sat, 28 Nov 2026 14:17:23 +0000
+  id 000000000002171D.000000006B0AE276.00232BB6; Sat, 28 Nov 2026 14:17:26 +0000
+Date: Sat, 28 Nov 2026 14:17:26 +0000
 From: Helge Kreutzmann <debian@helgefjell.de>
 To: alx@kernel.org
 Cc: mario.blaettermann@gmail.com, linux-man@vger.kernel.org
-Subject: Issue in man page __ppc_get_timebase.3
-Message-ID: <awric_ajspgRR0LQ@meinfjell.helgefjelltest.de>
+Subject: Issue in man page PR_SET_UNALIGN.2const
+Message-ID: <awridsknW5Y_Zj0l@meinfjell.helgefjelltest.de>
 X-Mailing-List: linux-man@vger.kernel.org
 List-Id: <linux-man.vger.kernel.org>
 List-Post: <mailto:linux-man@vger.kernel.org>
@@ -65,16 +65,18 @@ List-Subscribe: <mailto:linux-man+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-man+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-man+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
 X-Public-Key-URL: http://www.helgefjell.de/data/debian_neu.asc
 X-homepage: http://www.helgefjell.de/debian
 
 Without further ado, the following was found:
 
-Issue:    No full stop in NAME
+Issue:    on Tru64 →  on Tru64 UNIX
 
-"__ppc_get_timebase, __ppc_get_timebase_freq - get the current value of the "
-"Time Base Register on Power architecture and its frequency."
+"Alpha also supports an additional flag with the value of 4 and no "
+"corresponding named constant, which instructs kernel to not fix up unaligned "
+"accesses (it is analogous to providing the B<UAC_NOFIX> flag in "
+"B<SSI_NVPAIRS> operation of the B<setsysinfo>()  system call on Tru64)."
