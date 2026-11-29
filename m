@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795950924;
-	b=V0fyE2W8+ETVj3YGR+SJpzIorxSrSoWgId0U/kKliSFzn7WW8p6+ntIHygQItB6q5Pha
-	 XzW6CmnIx61F0AC/meNLFBQvTHOv8qR817t/opRX8xY5+AR+5/Teuvi+WOGlBF3GJfiKf
-	 npz8UDnz12y3ft2f4aW7V6+Bso7cytUQszOwpcGRauAH0jdl37Z3/rCsUwNvXerUcMhG1
-	 UYPOr2myLqeXfSD2NUQHHcgvdV74PrfGTrwwWPouCEK3rN6VHQGUZ2n6Ki8acX8L759Ae
-	 egXsvZFKkuBwTyJ1gc6Q3TG0yvQrO410yz6hBXtF1M5zgIfWrsJrAo1Uv3GGCIGbdeg==
+	t=1795951051;
+	b=HI3rUMnySgdwW9DbQbSKdLElnpsxWIZz/smrWS2a/hMFjFHqJDJEsyHbXUt3R8OcIzy/
+	 G2mslBRU5JEhzcrBUPY+HvHw9GuRqMPLdU76XyfuG2imKoXsrg5cxGBmI285ica4wApg0
+	 K4kcIzYMU0uqncyvqagbFa1mbf77AUZ/SznIkPhC/C2RXkw/e0wc1Iq8mvQ1MCt+0UtTr
+	 +qGc7/VC5pMKXEuKj1Mbu6J/WP3doLnddBffTNqiLZRTnGe/O5P9PDBZKPv3RiGPr3hYc
+	 7g7oJ3giYnV6Ysp+3hcBZkmUHZz9oOmqKHhDe6rMzM0ImToydifAYG2w9iAh5J/PpYg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795950924;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795951051;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=PD53dGkARyaoum8S33KMcKhRf4NZ86IRU+ZyM35Ydgg=;
-	b=KRdIJSEAC+KWKjZ8Xl1Ia3xQMFCoKz3aw/7GOAvHAVd8TqtpJ2vYTjeW8g5wpDyM8cde
-	 x6XLMd7uxITc94cfxoFq5vN1bAo1ME1xNvbuqZB/zHWit5DZg4xtvN0v3RwG2Wir/xsih
-	 oJyk3MxwEQ5p6oFsT6ePSfDJ+hI29eqWXj2RzUF2rdyrHG2boO9W/XvMmI923nrPde1Rw
-	 CMaBgvrUUFdJhSnreiqEv4Zqq/GiWZrWQv6DhJsLuevEafgN9aoVJNR7YSZ1987n7Mopc
-	 fPSy1KYYvJtaQ5Y/24nMkDcf13vAoo3hulSO+vrL/DYeJFKjgSY8uhDx7N28X02wNjQ==
+	bh=AJtqHqaOm5akm4nxENIDokz4ROdhb7QSR5GYuOL6UE8=;
+	b=SaRGXhRgUuwS4cQBoFZrzeR5+82GnIoB1pjRKDvfsZbyvhXK9rfq13EfPDVosXkxsDBd
+	 /5C7hJKPYUVh6YmZ4k2CrwNsxiT/CAR2rhSyfMj1YV1DLhlge0oQAKE/hC4bv7h+TsbA2
+	 cYCakG4jx4GPYJSg7knf09NvjIcq1Cc6hBwG1nmCj9Em5MIq8chOdsGb1AmAJPvOuMHPp
+	 pRGW/x6oc1j3EvJsBWr9J8s9VRuHURTICOFCWkqd/HGw/Tdtr18NEcbJfv/rGxtir50Sl
+	 TRLgE532ghZMEIUEQjUJbP9SS1xJbJoCsqOpSbQ89bbNxFmbOCImNyaiyELmO8AOlgw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dfr0dWqn;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Km/1MXAD";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEE34606A325
-	for <linux-man@vger.kernel.org>; Sun, 29 Nov 2026 11:15:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10C4F606A31C
+	for <linux-man@vger.kernel.org>; Sun, 29 Nov 2026 11:17:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dfr0dWqn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 973A01F000C1;
-	Sun, 29 Nov 2026 11:15:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Km/1MXAD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9FF0E1F00896;
+	Sun, 29 Nov 2026 11:17:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795950924;
-	bh=PD53dGkARyaoum8S33KMcKhRf4NZ86IRU+ZyM35Ydgg=;
+	s=k20260515; t=1795951050;
+	bh=AJtqHqaOm5akm4nxENIDokz4ROdhb7QSR5GYuOL6UE8=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Dfr0dWqnHQ1Gr1puv3GX7NsT2ILlEt4QBdGrR6AXmtKoc1cIK+TVwmy3r+7UdUJfA
-	 I4a1/CLs7H/N0DwnHfPo9cxKbLegZ0yUTsBwYPLdRfDT9g9et0g+7eO0O11LA5GiQa
-	 8WIIeuhVe8mZuz5U0jejQ5CW1DtWVtVz3l/kDI2blrEb7xm3UXsLNXPwOwKTM04NzA
-	 TkHNFmBHVJDYhbd/qdcdDLKuUlr1pggMRy3PVM9u8WAUrMOiWNaj+Kh1S+kKD+gC1q
-	 gV6EdLpxRhVh6EwZCPzj8/dL6VaIPp+Zpfpnzca6csG+3yetz8Wdo8Rwj5PHZSZGYK
-	 3LfMyCc4l0fFQ==
-Date: Sun, 29 Nov 2026 12:15:18 +0100
+	b=Km/1MXADlBEQRusju8SVwvyU38cqGrF2j0vvLZ5v2IxBrdxqLrCi+fd9XsPC73tLK
+	 1m23OK9NZLbybS59ZoZq0HgLkmEf+c7Hkvqfod3LlL7oUFCqgIkT5cNS9JbLZhOpn1
+	 0Zdu0SwJX+US3Kh78QUBTTDtCgR0lAP7og0k6OaWG/hLV6MKA6yiBHzcT1ObZayAnr
+	 dZZhukYAoiHnO4JM5qkjTMG4RKEXs0JpgoOVZxd0K7ljH3a+IhTKXkvC/C7XznrmbO
+	 4kTWYzO5XHCZ5w7KKgicq9llffIYEu3GEKfP3n0ZVnvRxoQeOlUvZuHqPRasfKQhoR
+	 oiEBEeTqw+80w==
+Date: Sun, 29 Nov 2026 12:17:27 +0100
 From: Alejandro Colomar <alx+linux-man@kernel.org>
 To: Helge Kreutzmann <debian@helgefjell.de>
 Cc: mario.blaettermann@gmail.com, linux-man@vger.kernel.org
-Subject: Re: Issue in man page user_namespaces.7
-Message-ID: <awwJM4qtK7MM21BY@devuan>
-References: <awrieTLPV6Jprhzb@meinfjell.helgefjelltest.de>
+Subject: Re: Issue in man page capget.2
+Message-ID: <awwJtNlUzP33FlHI@devuan>
+References: <awriebmxsxBqum5R@meinfjell.helgefjelltest.de>
 X-Mailing-List: linux-man@vger.kernel.org
 List-Id: <linux-man.vger.kernel.org>
 List-Post: <mailto:linux-man@vger.kernel.org>
@@ -56,39 +56,36 @@ List-Owner: <mailto:linux-man+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="utyw3laotksd4baw"
+	protocol="application/pgp-signature"; boundary="2lsnkrr5rxdctimc"
 Content-Disposition: inline
-In-Reply-To: <awrieTLPV6Jprhzb@meinfjell.helgefjelltest.de>
+In-Reply-To: <awriebmxsxBqum5R@meinfjell.helgefjelltest.de>
 
 
---utyw3laotksd4baw
+--2lsnkrr5rxdctimc
 Content-Type: text/plain; protected-headers=v1; charset=utf-8
 Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
 From: Alejandro Colomar <alx+linux-man@kernel.org>
 To: Helge Kreutzmann <debian@helgefjell.de>
 Cc: mario.blaettermann@gmail.com, linux-man@vger.kernel.org
-Subject: Re: Issue in man page user_namespaces.7
-Message-ID: <awwJM4qtK7MM21BY@devuan>
-References: <awrieTLPV6Jprhzb@meinfjell.helgefjelltest.de>
+Subject: Re: Issue in man page capget.2
+Message-ID: <awwJtNlUzP33FlHI@devuan>
+References: <awriebmxsxBqum5R@meinfjell.helgefjelltest.de>
 MIME-Version: 1.0
-In-Reply-To: <awrieTLPV6Jprhzb@meinfjell.helgefjelltest.de>
-
-Hi Helge,
+In-Reply-To: <awriebmxsxBqum5R@meinfjell.helgefjelltest.de>
 
 > Date: 2026-11-28 14:17:29+0000
 > From: Helge Kreutzmann <debian@helgefjell.de>
 >
 > Without further ado, the following was found:
 >=20
-> Issue:    I<wchar_t>(3type) =E2=86=92 B<wchar_t>(3type)
+> Issue:    http =E2=86=92 https
 >=20
-> "I<wint_t> is a type used in functions that work with wide characters.  I=
-t is "
-> "capable of storing any valid I<wchar_t>(3type)  or B<WEOF>.  It is an "
-> "integer type."
+> "E<.UR http:\\://git.kernel.org/cgit\\:/linux\\:/kernel\\:/git\\:/morgan\=
+\:"
+> "\\:/libcap.git> E<.UE>"
 
-Thanks!  Fixed.
+Improved; thanks!
 
 
 Cheers,
@@ -97,24 +94,24 @@ Alex
 --=20
 <https://www.alejandro-colomar.es>
 
---utyw3laotksd4baw
+--2lsnkrr5rxdctimc
 Content-Type: application/pgp-signature; name="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iQIzBAABCgAdFiEES7Jt9u9GbmlWADAi64mZXMKQwqkFAmsMCUYACgkQ64mZXMKQ
-wqkWuQ//e26Bd3Y0/we8iAsakkIhXOkSZJP+wsZc3B7rzXnHNeqmhXaT6+OW4B/a
-d8IJXMwpT07J0ZMxlzZo5K7KHfRwHhs38McWMP4skqsMQNinSp2+IXa8YrL/xwOt
-HLdxU8h3WJ9IjrI5A7JZLUM5/5DKlH86T7DB89PVgR8xvjFaRQk9SPtrh1p/565v
-ir+mV9N7oK8YWUQQ7rdGIVo32cTsKIpmF/oHnSw4SqQgDFBuMvOewQic+LHnhwCK
-fgIA2p+9T3sYB9RVEoUr+xi/sKsw5AlBHIlezxWonSVPXDayOfJFiFhFGoDMHp6G
-bm84OwymRdFNbmD8epTO5eEkVshDoMAtycXUYv80UUya9DlMexvpRbZPrrUUaKtg
-Hy22mf9j5oh3qLbmY0ljCT/bcP0JalNPxbnpflZrO+dnOUhtkcTPgfzTKRD5eRlu
-1Q/fzBd4GQKT0534o6z495IWmSiM77p5hhrHTUKZWSE4XbIWjpu4w2R6L5DCgiRR
-S+C/QcaRamYgi5C6KIrnVxePwUAUPVZNnncmIfaZ05A8b1gOqhRWSwM9gn/vzoIN
-RTDzTFczSUj8FdpNJGLpw7dp62fIXh1uncExGfLInz0LN6aj94FIg9ZSGWo1hLPd
-+Eb6+sPMOEOpfFwGyKqWOAKsZBCxZkrTBXtrqo1Q7LAWU/DhP1U=
-=UM/5
+iQIzBAABCgAdFiEES7Jt9u9GbmlWADAi64mZXMKQwqkFAmsMCccACgkQ64mZXMKQ
+wqm55Q//fZrJC6l1Skd0AWZgdbkp6su0ksuAkIQIl4AjdUpw80D5WFC25exMdjSm
+OvzAG1UMnz+Y613X3NOt5sJlcBMVsXTld1QuRXFo1yUkjEc5lnIz4d/DhXRXMBGp
+jE4X5kQTVp9eVbOWlsZkAp9g70pCBba6Qq++sahlbTwFPcrbB/RWoRBu/gBfh0nE
+1bfs184wdWEHxVJBiExnPnYIa5+yq1JrGkI5UC+AUKU32NxWdpz+j5LsIJ1Vp0ZL
+33uZVQNfJIey6bje/Ga+afZqCpY5eALQk9xmWgxf8cX/t2CMLUHI0aYxUSQ1GVj6
+359SqvWkMAxwagm7Eofm96BvPIXwJswzu+4RlvWb5uPA6EaPb7pWhi5mOVQHS10U
+uWg55HKUuYXht22LS/I5kii0BEdcjr+lmFPiqkPNMCFUy73F9O7QsijwHIhTnxKE
+eFLMt6yny7PIlO8ENBxs57Zfyqw1Le0bRqRGHbViuAtPF2jpoBj7Z6Xf8u/z0Rwl
+yMcXZLs+2zvuvnCwbYLDMufsWQy1m6H9jR3P1IYG9pIZjzjL2cmkpiJv5CkeJT57
+6/yto0ccSWDG0j60x7IdZ2J+EWlKFvyeU032R8kL7kgW9wDvuX5nW0h+IxIeWgKm
+JQGGtr6isk84jZS5JXSgN1uuFSH/y9QacX0P4YHScNwYXL6R5Z0=
+=pVCB
 -----END PGP SIGNATURE-----
 
---utyw3laotksd4baw--
+--2lsnkrr5rxdctimc--
