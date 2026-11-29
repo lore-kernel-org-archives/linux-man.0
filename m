@@ -1,52 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=142.132.201.35
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795952574;
-	b=ypaoJaih1l4Uvlidb0UiEzzk4v9b3orPs6QxztXfvZ9gmNxch6AXBk6wcZikwitJyiR9
-	 r63NaYiTYnkyUyeq9g1YjXhH2IaqjxXhsME3txiNYtRa+6kMO5gevcc3aJ2r+0ttXluBU
-	 5wGM71IL+7M17JbXbjs2wiA9dLIoudqBhSt+bd2hKn6GJvR79YLT48Ep7Nu93wSVgP8zD
-	 lhHap0Se+RDMymyV5nxdBNoIh4znnnZFcPfheINDqGrwUKOHLZq0iNAX+hJqckRfEZXIP
-	 Vpl2rMEmJVEEKxB3+bvtj3Gr0hoc7C7XDIeCBQzUizk+i/unSheKo1diXdt6AzJbCWg==
+	t=1795955020;
+	b=L5AVPe8aodDfqs/k2kV+j2EGwva6MGVgD5rd1XIkDAC40ZLpWoZGbZRThakElcxxpTg8
+	 JHSCLC8MkJWaUNnJliyOPTngNyFH67/sr7mZ9V+tAjaLxth7/ia59L4GKfZQrU1j3wGU2
+	 OwMWC8PeEcnEbGQUK8vQD4DE8NiNF3P/U6H+i2VxAVThyUoUU0v4ilHGCFdGKfjS6CQ07
+	 dN2h4+81DjehtqpwvJdHJeK0Pf9/ce7Zvbq9a5EUcBlg+kH4K4yCzE0TUhm3P/eDYMfNA
+	 qXojW1HyQRjb0y/zqWty7v0WeglAPP6AT2rU3VX3sBltAGdcJ1ceezZUHebkHFXXTbQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795952574;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=OuDS7lYjRZB/zbRfguhz7WHmp1UeoiodqutKUTSueh8=;
-	b=Du/N/nEXWo1YaRd6otB+jjuP3BBz1pE5xUkiVux4vkvWyOITa4N0+y/4fMygHtIHv1J5
-	 QC2T1oLp4cM1Mz94cXdS1oVThKfrtx9e/8nNGEI1rzw7Ys0WHw105bhvdz7cp/v6XEreX
-	 MrrXPCG3h3v3ieht5gaCaTxDjtxDj6i73XdToids5LJyEuEkiia3c3aX0+nP6xwXWX0Kg
-	 ny2x3lSQ+F41k5pMSQMDioIg7tWQXnMD+kqsZyztZc0dcXgWZl72p0DWD5XwqEeLGVh1j
-	 c4tnsGDPy1qrNvOVVmVO9HeZI4AE7dhl0IJ+FytDcotbF+E3bLwbzX+EWg61/ZyN+Kg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795955020;
+	h=DMARC-Filter:DKIM-Signature:Original-Subject:Author:Original-Cc:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:Mime-Version:
+	 Content-Type:Content-Disposition:In-Reply-To:X-Public-Key-URL:
+	 X-homepage;
+	bh=Yzy3bd1DJndbsOQ+ZfkDSzpwPXk+CANSD4d485JU9JA=;
+	b=iESkbcDTFSiVcCs9TuvooiMYtORHC7njMGZLm5Z0i3giA2RqzfJxC+ladF9qbHtzP8WJ
+	 mV1ek1HVUFaHNm2fiK+0PEz5HFeQdvH1Xdde0Oa8pgw2wyW2pMh3LqBdKmToMfG8uWqVF
+	 3Y7VMz0LKCBE+TQBt+fyOBgHIWMboJtBCmtI67LRizpINAFQwp4J0/X55rLzljCJUnHSZ
+	 U6hqLzjdcg79woiDETZMkuRtF3MMgBx72YvVedkRIy83sIzw5HjhWxDo21BY6qqYUR2Fj
+	 Hejs3GsAkIyAsCkksyb85dvE2xyuk9jnbAipFAGOw9TWfTYejMZ2CyU9IzKLzCycXSQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VY3+j5uH;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=helgefjell.de;
+	spf=pass smtp.mailfrom=helgefjell.de;
+	dkim=pass header.d=helgefjell.de header.i=@helgefjell.de header.a=rsa-sha256 header.s=selector.helgefjell header.b="fE/e+hkv";
+	arc=none smtp.remote-ip=142.132.201.35
+Received: from mail.helgefjell.de (mail.helgefjell.de [142.132.201.35])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC056606A31C
-	for <linux-man@vger.kernel.org>; Sun, 29 Nov 2026 11:42:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42A30606A31C
+	for <linux-man@vger.kernel.org>; Sun, 29 Nov 2026 12:23:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42A30606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=helgefjell.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=helgefjell.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VY3+j5uH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 33FA91F00898;
-	Sun, 29 Nov 2026 11:42:53 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795952574;
-	bh=OuDS7lYjRZB/zbRfguhz7WHmp1UeoiodqutKUTSueh8=;
+	dkim=pass (2048-bit key, unprotected) header.d=helgefjell.de header.i=@helgefjell.de header.a=rsa-sha256 header.s=selector.helgefjell header.b=fE/e+hkv
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=helgefjell.de;
+	s=selector.helgefjell; t=1795955017;
+	bh=Yzy3bd1DJndbsOQ+ZfkDSzpwPXk+CANSD4d485JU9JA=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=VY3+j5uH14BYkOv1MEPgbWWczgxQ50/2yv6C+fU8FrMccNlMySBVOlCtHUbT/hY8D
-	 LpLAzsMKiZDFfeztGNZy8FUqhzJ6hsrz2btNT67RbSYHTs1xEUoLGuQej8e90OA3za
-	 Ud/BzktIQo94SR7kmUKBuduEu7yPVOnX73qbOUTW58yh6ayxTx2cVEO0lROQ5ajEB+
-	 l+C7Q0CrSZhNaAp0LqdcJZtY7GGpbFp6+7zyKxh/hTekuzghn85cd/x53GtcRhtb3R
-	 Kk4JUPqiuSJUWGQyJdQteR1fC/sP33AxMUBeQn1kNxjaVAQTX0LtyHdjp5hN59RMbO
-	 AN1U0loB8Ac7A==
-Date: Sun, 29 Nov 2026 12:42:51 +0100
-From: Alejandro Colomar <alx+linux-man@kernel.org>
-To: Helge Kreutzmann <debian@helgefjell.de>
-Cc: alx@kernel.org, mario.blaettermann@gmail.com, 
-	linux-man@vger.kernel.org
-Subject: Re: Issue in man page standards.7
-Message-ID: <awwPspp01wVmg-uc@devuan>
-References: <awrid7oX0LiXuqjo@meinfjell.helgefjelltest.de>
+	b=fE/e+hkvy2Mm3i3dkEm+kSwDUt6YlGr/5GxEICIGbWPXObt7EeyNJ63zYdQhC2lqm
+	 MkUEVcDQI4DWqDyk65DffhUKSXWdWL1D3tL9CwND+bvS7w3V6rgqZxpoqavoQn6T5f
+	 vUUjCXd2oE5BIEL1Znr3uB9iLZV8jJoi5eaKWa2FMGQlsRRL7Xvdc8uAF3GElS7nTb
+	 MuHxWiZEr2WDDDvakmDX2xSDc2ZszuAWcH2lCgwnJrVfpGVhFsEu2oPdy9KdhYdB0h
+	 Byexq5bp4yjRcNvbH7yD7of17giA3GusQL1MRkGCkKWlfSwu1Varg4aUVk93uBNG6G
+	 cmod5PsVy6ysA==
+Original-Subject: Re: Issue in man page console_codes.4
+Author: Helge Kreutzmann <debian@helgefjell.de>
+Original-Cc: alx@kernel.org, mario.blaettermann@gmail.com,
+  linux-man@vger.kernel.org
+Received: from localhost (localhost [127.0.0.1])
+  (uid 1002)
+  by mail.helgefjell.de with local
+  id 00000000000200B6.000000006B0C1949.001E3D35; Sun, 29 Nov 2026 12:23:37 +0000
+Date: Sun, 29 Nov 2026 12:23:37 +0000
+From: Helge Kreutzmann <debian@helgefjell.de>
+To: Alejandro Colomar <alx+linux-man@kernel.org>
+Cc: alx@kernel.org, mario.blaettermann@gmail.com,
+  linux-man@vger.kernel.org
+Subject: Re: Issue in man page console_codes.4
+Message-ID: <awwZSX9wPho8uLLo@meinfjell.helgefjelltest.de>
+References: <awried6DNrLLTYrG@meinfjell.helgefjelltest.de>
+ <awwH36Mex7Cze3Xv@devuan>
 X-Mailing-List: linux-man@vger.kernel.org
 List-Id: <linux-man.vger.kernel.org>
 List-Post: <mailto:linux-man@vger.kernel.org>
@@ -55,70 +69,66 @@ List-Subscribe: <mailto:linux-man+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-man+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-man+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="gsozmzvuu4fe5sky"
+Mime-Version: 1.0
+Content-Type: multipart/signed; micalg=pgp-sha256; protocol="application/pgp-signature"; boundary="=_meinfjell-1981749-1795955017-0001-2"
 Content-Disposition: inline
-In-Reply-To: <awrid7oX0LiXuqjo@meinfjell.helgefjelltest.de>
+In-Reply-To: <awwH36Mex7Cze3Xv@devuan>
+X-Public-Key-URL: http://www.helgefjell.de/data/debian_neu.asc
+X-homepage: http://www.helgefjell.de/debian
 
+This is a MIME-formatted message.  If you see this text it means that your
+E-mail software does not support MIME-formatted messages.
 
---gsozmzvuu4fe5sky
-Content-Type: text/plain; protected-headers=v1; charset=utf-8
+--=_meinfjell-1981749-1795955017-0001-2
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
-From: Alejandro Colomar <alx+linux-man@kernel.org>
-To: Helge Kreutzmann <debian@helgefjell.de>
-Cc: alx@kernel.org, mario.blaettermann@gmail.com, 
-	linux-man@vger.kernel.org
-Subject: Re: Issue in man page standards.7
-Message-ID: <awwPspp01wVmg-uc@devuan>
-References: <awrid7oX0LiXuqjo@meinfjell.helgefjelltest.de>
-MIME-Version: 1.0
-In-Reply-To: <awrid7oX0LiXuqjo@meinfjell.helgefjelltest.de>
 
-> Date: 2026-11-28 14:17:27+0000
-> From: Helge Kreutzmann <debian@helgefjell.de>
->
-> Without further ado, the following was found:
->=20
-> Issue:    0-13-951294-2) =E2=86=92 0-13-951294-2).
+Hello Alex,
+thanks for handling.
 
-Fixed; thanks!
+Am Sun, Nov 29, 2026 at 12:10:18PM +0100 schrieb Alejandro Colomar:
+> > Date: 2026-11-28 14:17:29+0000
+> > From: Helge Kreutzmann <debian@helgefjell.de>
+> >
+> > Without further ado, the following was found:
+> >=20
+> > Issue:    Why hard line wrapping?
+>=20
+> I don't see hard line wrapping in the source.  This seems an issue in
+> some software used by translators.
 
->=20
-> "This was the successor to SVr3, released in 1989.  This version of Syste=
-m V "
-> "is described in the \"Programmer's Reference Manual: Operating System AP=
-I "
-> "(Intel processors)\" (Prentice-Hall 1992, ISBN 0-13-951294-2)  This rele=
-ase "
-> "was formally described in the E<.UR https:\\://archive.org/\\:details/"
-> "\\:systemvinterface0001unse/> I<System V Interface Definition Third Edit=
-ion> "
-> "(I<SVID 3>)  E<.UE ,> and is considered the definitive System V release."
->=20
+I marked it as possible po4a bug.
+
+Greetings
+
+          Helge
+
 
 --=20
-<https://www.alejandro-colomar.es>
+      Dr. Helge Kreutzmann                     debian@helgefjell.de
+           Dipl.-Phys.                   http://www.helgefjell.de/debian.php
+        64bit GNU powered                     gpg signed mail preferred
 
---gsozmzvuu4fe5sky
+--=_meinfjell-1981749-1795955017-0001-2
 Content-Type: application/pgp-signature; name="signature.asc"
+Content-Transfer-Encoding: 7bit
 
 -----BEGIN PGP SIGNATURE-----
 
-iQIzBAABCgAdFiEES7Jt9u9GbmlWADAi64mZXMKQwqkFAmsMD7oACgkQ64mZXMKQ
-wqmxcw/+JArPPjZ6iu7PhtPzqMVHAEiVEqf8hIHky4/8qoLCpTRIsCCXpksXDnRG
-35LjGvxD7Rywo1ii5/r9fiaG39KIGoqgGubbv5PpQbjjV7/mOggWZcB7IuLuyYF9
-HRNyhAxGpa6sKaJV4nj7XDB124LCr7OrLo0ZcMUKP03KkEmtl0khFUEm7LhDu4aE
-tU91xuZhExi8XWzsGqn7k79tUMVRErgYnstabk72JVbNZpNB25ADbymWmt+R/1wD
-5lGeZ5VU02Q1cd3yF3ejNH/ObpXIcLliypi2cC2gaIjPWz+oNo746U2A15fexNpi
-V5qho43M68IsJIvxdiB9IAVrFjcmNPp4EZaGzWp8QynSdaXEbkl8mxC6CcNUXs2l
-n7oRwQV9KoB/GHFGQCUpCXor+f4PoHpWQBKhzRIrFqBSRdlhGFMeBg5sUqZ1i1VP
-BI0w73a6sTXGiAgsstSFO3aLVQ7D77mEL8SWRXHjSjg0C10StkqCe8kyzIBicaFs
-v6CLxB8eWEwaW7WVRMyk8fVTTAQHlQANUqBISkaNk1/36UYPKPQ28bnDq3mQ9Vmt
-v02Z5DaXOUrbiS8nuSyNBVDRSIkVlC42auFKah9Js+EcHCOwtwt8cU9AnpKVlMUG
-f/tGe7eF4X5NBeJRdi5gWiIVqa+h6odfcHfHv++agjoFZbHSlo8=
-=R2hd
+iQIzBAABCAAdFiEEbZZfteMW0gNUynuwQbqlJmgq5nAFAmsMGT4ACgkQQbqlJmgq
+5nAxgw/+MimVqnu6PM+0TddTpM/bnjvT0KOZHj8+m4Lqdy/Fu2b97rUBues58DYD
+GP6oWuN1Sd4bkieWzA/WfsrzX/bovB/9s7EqIIRBogPfRRgjySwpYGTj1Y8b1vAq
+ZHpiuMqAlYCkqOmbCn9db+3VAWiAvyRY12GDhvAoB+Fnl+Ylt/3P252dlHQd8Eo3
+9Po31p3lmbA63qTHXDRpsgLmFwQnVJ7ooxyIXgDdP5x9KYduwWNwKXMXFq+tlHHQ
+wEsLrEuGMTAlKac9kTRzDQX3mQgdk+qOjJfgLwUYhW2aLt+IP7V9E1p3RG0HHgrd
+RmMeqiiusfHyR3snKGlhmi8h/SLDmvIyQVdbvsIcydGXWWGxgd8ZH427SnHTXIpd
+f2p3p9zQVO/bitTB3h95e2eod0dBVo78n/7b7CrmJNZEcHZGjqmiBdUJTPN1Bilb
+n2KbYIqyZ+N/+jIiYQNLd1afBJ7KvZPnxyJjrZpEQKF7T8zndL6hupoBpQoIty02
+6kcMEOD/bKFFsg3gnQb1EmqlZq2LjK9JLgMS1pOYpB5w2X5gkExIkLOS0wp0bXm1
+43MwEKIF5o/LTstlLgmxHuH1dcKq5zNKqa+fGsM7B7DoPP8NuOsICumFTkYAI0i1
+F/+CQPhxTwQ5qwunZF9KjxG2CpN7+f/VkrkAaQWJ0ln3d5j76pk=
+=U5Yg
 -----END PGP SIGNATURE-----
 
---gsozmzvuu4fe5sky--
+--=_meinfjell-1981749-1795955017-0001-2--
