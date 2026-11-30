@@ -1,95 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.176
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796076924;
-	b=vH0ZzOJ5XXjjm20KdgS0OmdI5qEqXLb8rjzqwzmsA3S507ZiYP1e1hF0k09xBrf4/DQN
-	 DS8Suqpr/oeoEVGklgqiwco8ZGJa7SYTEb4zDx6yCQkHkYQ1QIMOO0mvMki781ysY5bYX
-	 eOyDHRFwMcq01yEE4gYlrA5n+5Cpf2E2VpdPrh1rbmIvJj3O5/1Z7C5V/LGfoLvNqBqoE
-	 Zv7NocRhIE/sI7g0qBKBFc6fcIXfFv/eov+F8y5h+EL5kIp06a9IJSi8G7l8mXZL3i8P/
-	 Ao0Detd6Cy1voFDXS/KioNp3VRLTGcgb/P28tmWbbMpAi+kmvWQHBAGQfuPZKkN80lg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796076924;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Content-Type;
-	bh=8nVDRcBbnklqWOZukEV5gspS+VvBd7IIvkk0VGS96uQ=;
-	b=YfI9NhCT9m7FbccCCJYck/2+AGQh9X9HeEV08nFOPyVHNsJqVgmCmcfDwjWr8NfR4hL3
-	 wiCIVsKAnFn8/SItLAiKEBWM6T1jIIXkspDK9rWiVVrDADiiJ3MjJyPxpA9oPIwKVsEah
-	 M8/Sy8TDT0+Yrf1DJpiDrDE5vWEMq4C3D89SqG3XLUePRxe/PvtKMuwBDQulHiRseKuub
-	 AloplCwaGe0m9mQ+Iy/wEUgQKXH8ZAmrul1sz335XCpUg/rbv1wc+V5/vqUwjEsWLklhs
-	 eaJVqAYbJdVil2jPgytVRkxc000dMPmUmt8soPF7bltB6L6MlGX9VYB3l7W47IeUu1Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=k6Pp1DdE;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.176
-Received: from mail-pl1-f176.google.com (mail-pl1-f176.google.com [209.85.214.176])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796077227;
+	b=yLss3HEZCsDp1Dr+hL+oUv7NvQosV+eeaDjMWNlvHG2UeORNXBn4QZw8z5fsWEDeKBA8
+	 9JoxkSkQTGbEMhK7+1WnM6OQH6C1T6Vnm42jAUxexN+Oz35IYEXBUU9CO5QTcXth+TWfP
+	 pwyeEyNOcP+2/gev4kAOqlNff8eFcd+M1//vHx+pwsn8tWVCbu/7Oqv7E4xhz+MSIhLWl
+	 zIK/YXaFC01gzRBmAizBaoIyRbYbt8NLQYYS0udm6Q9diWhsVNg62y6KUZcQu4IgUih3t
+	 viaOxsvFwgw/q+ezZUoDFav7Zt5BJ7O6Hc3/Aq18Aj0nJcoL/1c7DoxjWRVgmhfgFZg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796077227;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=i61eU3jNELmWMqFuSkpqWiAVAfxZsvFf6GWMAOsVfvU=;
+	b=FNTdQOyyK1Xe4ghfHcyCXBNktvxbrQPwpi9xM81TQcAYGp10W+zJJ/S6UGbAs49deNaR
+	 QFKuHEzB/hPXj0boejieRWW9xLO8w6J67cSbThGJoPI8YEKGxgtiqjyX8vlsR2BQ6rIB+
+	 4MQgkDxt3MaMvdH8XPGZKOuA721Hf0VBoVoRBORBsrm9QdfV2kFtVymuRIF7q39aWktXb
+	 kw37dQKeP1oUBQktjan8y9X+9ECjkfyoG/k0UC15+ehideSbc23ZPQkNojMdgC0JpMFrS
+	 ci1CsUMFsn4gGo8KUbiuz56VU3Pte8h7i6pbOndGMu8mh5pgoFLrmsYx1OpVtQy8Kew==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=covQVq67;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5948606A33A
-	for <linux-man@vger.kernel.org>; Mon, 30 Nov 2026 22:15:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C5948606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA556606A335
+	for <linux-man@vger.kernel.org>; Mon, 30 Nov 2026 22:20:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=k6Pp1DdE
-Received: by mail-pl1-f176.google.com with SMTP id d9443c01a7336-2f03eeda984so59932845ad.2
-        for <linux-man@vger.kernel.org>; Mon, 30 Nov 2026 14:15:23 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796076923; cv=none;
-        d=google.com; s=arc-20260327;
-        b=W19ZFG0XuVyc3W4ny3kTVOklQeu5ZGkbPhZtqbNoJtxOlVEu/yxJSbxCudrt45jNKX
-         xUlXemDXGHVAfulJCkUAMSQrzAkqQpw1dIBVY3t14eA3d7Xmwx7CLJ6+xEGBAvVjB7vx
-         /BPXVAudRaojoujl+sfYbUZapkuXazMruTnyVt+FUq9Qgaiqef0IpT0qI1R8huqmAkKx
-         9umTIpM+d54IGHWKc0vrlXoQf7C6ZamETbfBVsgSmuZaqq7pxR0S2Bfug/98clYVBumC
-         mKf7cvz7awM9oi02to6PgwMNqI2lWOig0sdl+1VlZt6P3EnJp4/UYOZpk0aq0if+qXxm
-         WkAg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=8nVDRcBbnklqWOZukEV5gspS+VvBd7IIvkk0VGS96uQ=;
-        fh=OclAtLKJTQTIvPXBcbgjquIcuF1L0TED2I15vb2Dds8=;
-        b=l3HhTxvXoh6voRT+gWL0TIxat+MNFYlZ/u6eqU2ICQICc7gO92WGNlT+s+Vt08eMGL
-         wEA2tkdzCLJi8Au7YYkqc/Amwos3An0V0LIiPC2Jx5Xay28KO+nnhp+Z7nLNNSFALHDw
-         yDnfUAGrJyr15F1czovJy4XcJqtxx8hdxeHxL5q+YRtRGazubc4xC3ZNMCfd9toVdw8f
-         iigNT920HVVIAycNrAY6nnRCiA0wX3ez7/FI1G09Z02us5keGrOpbJW8w/zpCjEdF7R2
-         sz06NAj2+gC2tlHpv5cFndIMFy1DmZ6q2N45+j2UEgsWX33DcwKvsUoyFlA7N6nVqHcz
-         vXZg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796076923; x=1796681723; darn=vger.kernel.org;
-        h=content-type:to:subject:message-id:date:from:mime-version:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=8nVDRcBbnklqWOZukEV5gspS+VvBd7IIvkk0VGS96uQ=;
-        b=k6Pp1DdEZz3JHHEhhsUN4RlihwbnFR8q5GM/dmmDiI4d4g2QE6rtgBU5KjdVsYPRoF
-         9Hmpblp/qi+8mI4N8gdbu5rTw7pEkyx/JFm2FYB8aVt2JFjmfyymEFeTT8ppob8kKYos
-         xMIz/QpvfWNn1FA6znFnlhnOxuJusgJe3+umwkn9n/hvBksxEXVeju0Olw4L0fiTO2P1
-         2p2hgoZM7ljsBoLKzo1xkC9HJIf02NFaBYoebRx81R6XLNPsr34zBgYmTiHrApnEZGjJ
-         Mjij9PbJrpH5BEPUNl9QTd7xhZjjAqyKYqudUW1XQWcbtLaex0JzExvYEjq72WOR3B46
-         xaMw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796076923; x=1796681723;
-        h=content-type:to:subject:message-id:date:from:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=8nVDRcBbnklqWOZukEV5gspS+VvBd7IIvkk0VGS96uQ=;
-        b=aRDr01GSXLMPr7+97IAkKYk+H9PXSxqWQEubCMEPLff9MuG5rXCB0dBwyA9BCXq0pB
-         2HoK7gzc+DgZnsRYPj9IAvFz20reIxL9WyC/5jEHUIvU8gdR9wKPERtn7HeAZPNFNSKy
-         J5mfKrbB/qcV+uvS+VYXT/loz6RDc2aXaCyDjDCPxyEVWbCz5Z3xUBImEp9Uw7g1lGhV
-         WVyrIly8O8hkGlc6sozN8siJYbXJacF0xAMzAbQNrP1e3rGvwSz7HBJryTNsKrkDoJHA
-         x4pHePbqyGDl/fIoLgbsgWWjP20IhsbF2GeL8dwvPt2rn/njz/IQhK7n2+we8blpfxRk
-         J+OQ==
-X-Gm-Message-State: APuU4Z/UI0wrUaeHR/UWqjp1MZUKKP2BlAlswhHPZqa994xHwW/aXkBV
-	UQ5md+lNliHO8mTZmu4YmQW1aY7EUfIU4INzJ6tr1DK+c2y8BJQczKI9WcZVR5Od+AcJ9jlkVRL
-	6g/7Z5HTTVLvoAz9/Ri8Leok4DhruPzkez1pJ
-X-Gm-Gg: AZFdTZcc3CGleXM03MsCFsAT4uW3cpHbEr0v4fDoT63IyH3zDDzf4xPHt5fNq77fZ6d
-	uFxTg726YqSqjPQqMxPGO0IB+NLIE++KsY3PcvVVF7pqVoQjTzKmD9ZUQaL0rpC9RipL450Fu/I
-	JaA22fkKuK0NaTZQnwpaSUzKuuqola3FYTzJK2IviZ8IBH1K2lx7v8Uh35Mn37QuApJzUJko+fD
-	NtZC0t3yMH1F3+tXTtA3ILEUgJ1bxvvA+rV9zWXqEZuZM7m8mFogVgfLOvsCzo7E90Vw/RpOLyt
-	0ymrPh9X082aFXpowEe+Sf7V58hazRvEUdUVgtdUi53tf0qykb2D3mpcNU9fVXjsYri1YsR1v8y
-	2sFfxTxFS8QMelJNCqY+aKiQqfC46idw7MaBP
-X-Received: by 2002:a17:902:e88d:b0:2e9:787c:8e68 with SMTP id
- d9443c01a7336-2f03edef73dmr358139515ad.0.1796076922321; Mon, 30 Nov 2026
- 14:15:22 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=covQVq67
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 93DE01F008A0;
+	Mon, 30 Nov 2026 22:20:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796077227;
+	bh=i61eU3jNELmWMqFuSkpqWiAVAfxZsvFf6GWMAOsVfvU=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=covQVq6710vYYhvt6DwnHPfiI9Jo+xqN5rvt5+n9/5NjG3XkcG+V5t0ncxUVDbQ5/
+	 FwtiB7nA0MWblkSVPpLTo/gdAd1xnZOr2hDvhP4tN2XY28RpzpPc4D6hll/JEPJTH/
+	 QevA90ZCk5LANFDO9Ifu22VTRIDQ+6TiJeJkQc7lY1TO0ILkC2vLhjJH8u/XPESqor
+	 +3zTyQHw5sgXMW3RL8v9ko1vXolrmnxWbTWlfgW0HBMVkWQGoegoStfz98ZuWbzey/
+	 WdamKTjnE6wRyJH8GvGiazT0Yp8ztGkkUTHFsurHR824Q2ePdkMGChd+oV2aEvbxIE
+	 sq9EJETJ0mHSw==
+Date: Mon, 30 Nov 2026 23:20:23 +0100
+From: Alejandro Colomar <alx+linux-man@kernel.org>
+To: Josh Marshall <joshua.r.marshall.1991@gmail.com>
+Cc: linux-man@vger.kernel.org
+Subject: Re: How do I add missing information to the BPF.2 manpage?
+Message-ID: <aw32XDaZRluIVys6@devuan>
+References: <CAFkJGRcLQUXbU3hn8nvmpqfp5RpXUSHUNkS1O_DDEak5PmQwTA@mail.gmail.com>
 X-Mailing-List: linux-man@vger.kernel.org
 List-Id: <linux-man.vger.kernel.org>
 List-Post: <mailto:linux-man@vger.kernel.org>
@@ -99,23 +55,81 @@ List-Unsubscribe: <mailto:linux-man+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-man+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: Josh Marshall <joshua.r.marshall.1991@gmail.com>
-Date: Mon, 30 Nov 2026 17:15:11 -0500
-X-Gm-Features: Aa3M54pjTGXPhzIp78wt0lw2BNqqc1ktAjtd-T4oOR4RgJ-8BD3AQqFZjuNaXik
-Message-ID: <CAFkJGRcLQUXbU3hn8nvmpqfp5RpXUSHUNkS1O_DDEak5PmQwTA@mail.gmail.com>
-Subject: How do I add missing information to the BPF.2 manpage?
-To: linux-man@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="tdvm2lv5hvkqgx6k"
+Content-Disposition: inline
+In-Reply-To: <CAFkJGRcLQUXbU3hn8nvmpqfp5RpXUSHUNkS1O_DDEak5PmQwTA@mail.gmail.com>
 
-Hello all,
 
-There are some important features involved with the eBPF syscall
-interface which is included in the source headers, but is omitted by
-the current manpage.
+--tdvm2lv5hvkqgx6k
+Content-Type: text/plain; protected-headers=v1; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+From: Alejandro Colomar <alx+linux-man@kernel.org>
+To: Josh Marshall <joshua.r.marshall.1991@gmail.com>
+Cc: linux-man@vger.kernel.org
+Subject: Re: How do I add missing information to the BPF.2 manpage?
+Message-ID: <aw32XDaZRluIVys6@devuan>
+References: <CAFkJGRcLQUXbU3hn8nvmpqfp5RpXUSHUNkS1O_DDEak5PmQwTA@mail.gmail.com>
+MIME-Version: 1.0
+In-Reply-To: <CAFkJGRcLQUXbU3hn8nvmpqfp5RpXUSHUNkS1O_DDEak5PmQwTA@mail.gmail.com>
 
-https://github.com/libbpf/libbpf/blob/master/include/uapi/linux/bpf.h#L174
-https://man7.org/linux/man-pages/man2/bpf.2.html
+Hi Josh,
 
-For example, the BPF_BTF_LOAD subcommand.
+> Date: 2026-11-30 17:15:11-0500
+> From: Josh Marshall <joshua.r.marshall.1991@gmail.com>
+>
+> Hello all,
+>=20
+> There are some important features involved with the eBPF syscall
+> interface which is included in the source headers, but is omitted by
+> the current manpage.
+>=20
+> https://github.com/libbpf/libbpf/blob/master/include/uapi/linux/bpf.h#L174
+> https://man7.org/linux/man-pages/man2/bpf.2.html
+>=20
+> For example, the BPF_BTF_LOAD subcommand.
+>=20
+> How can I go about updating things?
 
-How can I go about updating things?
+First thing would be to check the git(1) repository:
+
+<https://git.kernel.org/pub/scm/docs/man-pages/man-pages.git/>
+
+There, you'll want to check the contributing guidelines:
+
+<https://git.kernel.org/pub/scm/docs/man-pages/man-pages.git/tree/CONTRIBUT=
+ING>
+<https://git.kernel.org/pub/scm/docs/man-pages/man-pages.git/tree/CONTRIBUT=
+ING.d/>
+
+Feel free to ask for help if you need more!  :)
+
+
+Have a lovely night!
+Alex
+
+--=20
+<https://www.alejandro-colomar.es>
+
+--tdvm2lv5hvkqgx6k
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAABCgAdFiEES7Jt9u9GbmlWADAi64mZXMKQwqkFAmsN9qEACgkQ64mZXMKQ
+wqk5thAAlXv+5ELCPwhcZiEf4OLbi94HC0dWF7rVXy/trFTbSKL9dLKsjf9NRYhm
+9tT5scCXTOwfdieXcmZB9oGvB2syK7XdtkiSMhbO4DRi6L7T4gIOdr24NMXp4CPf
+yIrHcRHmUO3uJzTg9qBJHKM0rGLGeI3nkHQExMXW1PM/hJwW/qtSZTeE5ypN32Xs
+YcZ4N8vjNxKsGUijoW8huV2vwOaGrqgTJvTK40ahXFi1av/dYW6+CH7ZFfY64YP8
+fVRwYeaRs30d4Bk+6pYeHE7eWJOiX+AHW4pQQKLKyz91yQKj1GYPKG4z1GZCGvot
+yqLRHNqUBg6+CN/h6Lok0437NC3enf+2SiODNGYmWVwnHJyM1Zd8ZcX9/thLTqm1
+u+sBm52p/Xo/A2CBVA+9KDlPxdJ2Z2O/oR2fbdxqBkb5Ykb5xaqBLpaU5HHIeTKz
+Gy3XSxaYl6cIkM0GyfeKJofZXZJsoBo/Rb+l/KLEZbvWDiHf5BBpXYENCGRyeyGV
+tauJb3/hiasJyB1yf5qn7Qy2BXwcn+/DfCsWJqHPHyxOOkX2GDv0hMlzK9chlHTs
+oByzQxVtQZsScd8zZcUbR2CKHtGKKTVfF1K52rYaA+OjNiV3W0qk2Bf3sVArBcUa
+m7/gZYqj6ECMiPUgLuM/dlwzExoibTvZgSsDKooZASq4HmTpGUw=
+=qO2X
+-----END PGP SIGNATURE-----
+
+--tdvm2lv5hvkqgx6k--
