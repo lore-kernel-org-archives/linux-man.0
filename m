@@ -1,53 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795955984;
-	b=zOHCpNnFnXo/R3lSICu3UmTbYMhQDosqrRGS2VRGDHLCj+dnUcHWmyxqVVg4hL7EG8Ch
-	 RYBjOi6Kxz9jMhhCR5ZBtb23RdLgKEcVasd81Sv+1ycauYHVpLI3hAz75eseXuJMb7Brv
-	 NS5MvgdrAKHwAIRXlCwuKKsw7J50vk29PyO4EvGlx6T09LPDMOAa6dkGd/p93DnVeU4dv
-	 a4j5UTcxcAfNjxDxz4Dpzx9OijqLT45k+1siyqU3/SX9uBJ7mnEY+07BKaItDnmo135eF
-	 Peiq/V1Mq2e9qadyAmPkFNbWm/ygHe0zvG/K2zEVeYTWaGbvRxWk5P6h0s3yJwO56Tg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795955984;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=5ADYEAHR/t/osEG+g2ue6xdXKF0ixMpnfCdkVkKHYNo=;
-	b=Li8JeC0AD91SDbMpsVqyCbhSRrwnxrRDtwmvcDc+GgFFX9Hdj/YviuwC6rM8nGs9OZCc
-	 kL+/jUb0jMrNoqjHPq7Lh2AA7Ilh3vqjiKJR8OVdQliZWi5DfA0ZnMKuG5GCXVKVk7NGB
-	 QD923uqzBwHT9UBww5mbBQHJKDGxeyE1R/niWB67QxtLJficxO2Xkc1mOCCt4X/tfH7yf
-	 TsUmFvS0fTqxTXCI+7vDyWogI6qeZK6ngAssc9Gvg7+E8xZuUP5kU+Ro8Di0KwXGinAH6
-	 TpAQf1k0JbcYWFr3Qe5yy1/0Z/ucZTnYejtPqHfc4tbIEJL7hZwCRRQv/+d4TEglFwg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OPGOY5zs;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.176
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796076924;
+	b=vH0ZzOJ5XXjjm20KdgS0OmdI5qEqXLb8rjzqwzmsA3S507ZiYP1e1hF0k09xBrf4/DQN
+	 DS8Suqpr/oeoEVGklgqiwco8ZGJa7SYTEb4zDx6yCQkHkYQ1QIMOO0mvMki781ysY5bYX
+	 eOyDHRFwMcq01yEE4gYlrA5n+5Cpf2E2VpdPrh1rbmIvJj3O5/1Z7C5V/LGfoLvNqBqoE
+	 Zv7NocRhIE/sI7g0qBKBFc6fcIXfFv/eov+F8y5h+EL5kIp06a9IJSi8G7l8mXZL3i8P/
+	 Ao0Detd6Cy1voFDXS/KioNp3VRLTGcgb/P28tmWbbMpAi+kmvWQHBAGQfuPZKkN80lg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796076924;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Content-Type;
+	bh=8nVDRcBbnklqWOZukEV5gspS+VvBd7IIvkk0VGS96uQ=;
+	b=YfI9NhCT9m7FbccCCJYck/2+AGQh9X9HeEV08nFOPyVHNsJqVgmCmcfDwjWr8NfR4hL3
+	 wiCIVsKAnFn8/SItLAiKEBWM6T1jIIXkspDK9rWiVVrDADiiJ3MjJyPxpA9oPIwKVsEah
+	 M8/Sy8TDT0+Yrf1DJpiDrDE5vWEMq4C3D89SqG3XLUePRxe/PvtKMuwBDQulHiRseKuub
+	 AloplCwaGe0m9mQ+Iy/wEUgQKXH8ZAmrul1sz335XCpUg/rbv1wc+V5/vqUwjEsWLklhs
+	 eaJVqAYbJdVil2jPgytVRkxc000dMPmUmt8soPF7bltB6L6MlGX9VYB3l7W47IeUu1Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=k6Pp1DdE;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.176
+Received: from mail-pl1-f176.google.com (mail-pl1-f176.google.com [209.85.214.176])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FB6D606A31C
-	for <linux-man@vger.kernel.org>; Sun, 29 Nov 2026 12:39:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5948606A33A
+	for <linux-man@vger.kernel.org>; Mon, 30 Nov 2026 22:15:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C5948606A33A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OPGOY5zs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 481B31F00896;
-	Sun, 29 Nov 2026 12:39:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795955984;
-	bh=5ADYEAHR/t/osEG+g2ue6xdXKF0ixMpnfCdkVkKHYNo=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=OPGOY5zs8I9zuc4AOyw3SYmSmDifSBXaJT5bn+VBwdvyAk3EQklWsQu94F3Zl9XTg
-	 kwzv6oAOWavAEvbr198Gi38+rP8KLstnn2HLZ9bxip9wynSfq7XYOz0LeCcj8YZkWd
-	 T9jaNSaDbXr8RSaUETzj1NWdqbm5m13DOF3H8+J7svhfG+fE7uzjDNq5auu2Frg9Vj
-	 qqOo6pjG2DwW8S2l1R2FG18XeUzoQAcea2oNrCi2bJfuhzJco5U2HQ745g/anDfDpx
-	 tfqzER7YpZZ5/tjODgSpNa6bnievp7eGaie+dCJur1kOmaGCgmSPNiCFOYS1c+iA17
-	 hTm+EIMB0145Q==
-Date: Sun, 29 Nov 2026 13:39:41 +0100
-From: Alejandro Colomar <alx+linux-man@kernel.org>
-To: Helge Kreutzmann <debian@helgefjell.de>
-Cc: mario.blaettermann@gmail.com, linux-man@vger.kernel.org
-Subject: Re: Issue in man page strlcpy.3
-Message-ID: <awwc2jveMr_4PNBF@devuan>
-References: <awrieBZoWGkUZ9An@meinfjell.helgefjelltest.de>
- <awwNERqzETlYK-Mo@devuan>
- <awwabLkgAZJopq--@meinfjell.helgefjelltest.de>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=k6Pp1DdE
+Received: by mail-pl1-f176.google.com with SMTP id d9443c01a7336-2f03eeda984so59932845ad.2
+        for <linux-man@vger.kernel.org>; Mon, 30 Nov 2026 14:15:23 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796076923; cv=none;
+        d=google.com; s=arc-20260327;
+        b=W19ZFG0XuVyc3W4ny3kTVOklQeu5ZGkbPhZtqbNoJtxOlVEu/yxJSbxCudrt45jNKX
+         xUlXemDXGHVAfulJCkUAMSQrzAkqQpw1dIBVY3t14eA3d7Xmwx7CLJ6+xEGBAvVjB7vx
+         /BPXVAudRaojoujl+sfYbUZapkuXazMruTnyVt+FUq9Qgaiqef0IpT0qI1R8huqmAkKx
+         9umTIpM+d54IGHWKc0vrlXoQf7C6ZamETbfBVsgSmuZaqq7pxR0S2Bfug/98clYVBumC
+         mKf7cvz7awM9oi02to6PgwMNqI2lWOig0sdl+1VlZt6P3EnJp4/UYOZpk0aq0if+qXxm
+         WkAg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=8nVDRcBbnklqWOZukEV5gspS+VvBd7IIvkk0VGS96uQ=;
+        fh=OclAtLKJTQTIvPXBcbgjquIcuF1L0TED2I15vb2Dds8=;
+        b=l3HhTxvXoh6voRT+gWL0TIxat+MNFYlZ/u6eqU2ICQICc7gO92WGNlT+s+Vt08eMGL
+         wEA2tkdzCLJi8Au7YYkqc/Amwos3An0V0LIiPC2Jx5Xay28KO+nnhp+Z7nLNNSFALHDw
+         yDnfUAGrJyr15F1czovJy4XcJqtxx8hdxeHxL5q+YRtRGazubc4xC3ZNMCfd9toVdw8f
+         iigNT920HVVIAycNrAY6nnRCiA0wX3ez7/FI1G09Z02us5keGrOpbJW8w/zpCjEdF7R2
+         sz06NAj2+gC2tlHpv5cFndIMFy1DmZ6q2N45+j2UEgsWX33DcwKvsUoyFlA7N6nVqHcz
+         vXZg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796076923; x=1796681723; darn=vger.kernel.org;
+        h=content-type:to:subject:message-id:date:from:mime-version:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=8nVDRcBbnklqWOZukEV5gspS+VvBd7IIvkk0VGS96uQ=;
+        b=k6Pp1DdEZz3JHHEhhsUN4RlihwbnFR8q5GM/dmmDiI4d4g2QE6rtgBU5KjdVsYPRoF
+         9Hmpblp/qi+8mI4N8gdbu5rTw7pEkyx/JFm2FYB8aVt2JFjmfyymEFeTT8ppob8kKYos
+         xMIz/QpvfWNn1FA6znFnlhnOxuJusgJe3+umwkn9n/hvBksxEXVeju0Olw4L0fiTO2P1
+         2p2hgoZM7ljsBoLKzo1xkC9HJIf02NFaBYoebRx81R6XLNPsr34zBgYmTiHrApnEZGjJ
+         Mjij9PbJrpH5BEPUNl9QTd7xhZjjAqyKYqudUW1XQWcbtLaex0JzExvYEjq72WOR3B46
+         xaMw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796076923; x=1796681723;
+        h=content-type:to:subject:message-id:date:from:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=8nVDRcBbnklqWOZukEV5gspS+VvBd7IIvkk0VGS96uQ=;
+        b=aRDr01GSXLMPr7+97IAkKYk+H9PXSxqWQEubCMEPLff9MuG5rXCB0dBwyA9BCXq0pB
+         2HoK7gzc+DgZnsRYPj9IAvFz20reIxL9WyC/5jEHUIvU8gdR9wKPERtn7HeAZPNFNSKy
+         J5mfKrbB/qcV+uvS+VYXT/loz6RDc2aXaCyDjDCPxyEVWbCz5Z3xUBImEp9Uw7g1lGhV
+         WVyrIly8O8hkGlc6sozN8siJYbXJacF0xAMzAbQNrP1e3rGvwSz7HBJryTNsKrkDoJHA
+         x4pHePbqyGDl/fIoLgbsgWWjP20IhsbF2GeL8dwvPt2rn/njz/IQhK7n2+we8blpfxRk
+         J+OQ==
+X-Gm-Message-State: APuU4Z/UI0wrUaeHR/UWqjp1MZUKKP2BlAlswhHPZqa994xHwW/aXkBV
+	UQ5md+lNliHO8mTZmu4YmQW1aY7EUfIU4INzJ6tr1DK+c2y8BJQczKI9WcZVR5Od+AcJ9jlkVRL
+	6g/7Z5HTTVLvoAz9/Ri8Leok4DhruPzkez1pJ
+X-Gm-Gg: AZFdTZcc3CGleXM03MsCFsAT4uW3cpHbEr0v4fDoT63IyH3zDDzf4xPHt5fNq77fZ6d
+	uFxTg726YqSqjPQqMxPGO0IB+NLIE++KsY3PcvVVF7pqVoQjTzKmD9ZUQaL0rpC9RipL450Fu/I
+	JaA22fkKuK0NaTZQnwpaSUzKuuqola3FYTzJK2IviZ8IBH1K2lx7v8Uh35Mn37QuApJzUJko+fD
+	NtZC0t3yMH1F3+tXTtA3ILEUgJ1bxvvA+rV9zWXqEZuZM7m8mFogVgfLOvsCzo7E90Vw/RpOLyt
+	0ymrPh9X082aFXpowEe+Sf7V58hazRvEUdUVgtdUi53tf0qykb2D3mpcNU9fVXjsYri1YsR1v8y
+	2sFfxTxFS8QMelJNCqY+aKiQqfC46idw7MaBP
+X-Received: by 2002:a17:902:e88d:b0:2e9:787c:8e68 with SMTP id
+ d9443c01a7336-2f03edef73dmr358139515ad.0.1796076922321; Mon, 30 Nov 2026
+ 14:15:22 -0800 (PST)
 X-Mailing-List: linux-man@vger.kernel.org
 List-Id: <linux-man.vger.kernel.org>
 List-Post: <mailto:linux-man@vger.kernel.org>
@@ -57,93 +99,23 @@ List-Unsubscribe: <mailto:linux-man+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-man+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="g5i7x6jgwyrkha63"
-Content-Disposition: inline
-In-Reply-To: <awwabLkgAZJopq--@meinfjell.helgefjelltest.de>
+From: Josh Marshall <joshua.r.marshall.1991@gmail.com>
+Date: Mon, 30 Nov 2026 17:15:11 -0500
+X-Gm-Features: Aa3M54pjTGXPhzIp78wt0lw2BNqqc1ktAjtd-T4oOR4RgJ-8BD3AQqFZjuNaXik
+Message-ID: <CAFkJGRcLQUXbU3hn8nvmpqfp5RpXUSHUNkS1O_DDEak5PmQwTA@mail.gmail.com>
+Subject: How do I add missing information to the BPF.2 manpage?
+To: linux-man@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
+Hello all,
 
---g5i7x6jgwyrkha63
-Content-Type: text/plain; protected-headers=v1; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-From: Alejandro Colomar <alx+linux-man@kernel.org>
-To: Helge Kreutzmann <debian@helgefjell.de>
-Cc: mario.blaettermann@gmail.com, linux-man@vger.kernel.org
-Subject: Re: Issue in man page strlcpy.3
-Message-ID: <awwc2jveMr_4PNBF@devuan>
-References: <awrieBZoWGkUZ9An@meinfjell.helgefjelltest.de>
- <awwNERqzETlYK-Mo@devuan>
- <awwabLkgAZJopq--@meinfjell.helgefjelltest.de>
-MIME-Version: 1.0
-In-Reply-To: <awwabLkgAZJopq--@meinfjell.helgefjelltest.de>
+There are some important features involved with the eBPF syscall
+interface which is included in the source headers, but is omitted by
+the current manpage.
 
-Hi Helge,
+https://github.com/libbpf/libbpf/blob/master/include/uapi/linux/bpf.h#L174
+https://man7.org/linux/man-pages/man2/bpf.2.html
 
-> Date: 2026-11-29 12:28:28+0000
-> From: Helge Kreutzmann <debian@helgefjell.de>
->
-> Hello Alex,
-> Am Sun, Nov 29, 2026 at 12:33:57PM +0100 schrieb Alejandro Colomar:
-> > > Date: 2026-11-28 14:17:28+0000
-> > > From: Helge Kreutzmann <debian@helgefjell.de>
-> > >
-> > > Without further ado, the following was found:
-> > >=20
-> > > Issue:    Is section 9 correct here?
-> >=20
-> > It is correct.  Chapter 9 was added in man-pages-6.19.
-> >=20
-> > > (I cannot locate this man page in Debian atm)
-> >=20
-> > Perhaps there's a bug in the packaging of manpages-dev.
->=20
-> Ok, I report the problem there.
->=20
-> Btw., man9 used to be kernel internals (at least until a few years
-> ago), is this section repurposed now?
+For example, the BPF_BTF_LOAD subcommand.
 
-It is still kernel internals.  strscpy(9) is a kernel function.
-I documented it in the manual pages because it's especially interesting.
-
-
-Cheers,
-Alex
-
->=20
-> Greetings
->=20
->           Helge
->=20
-> --=20
->       Dr. Helge Kreutzmann                     debian@helgefjell.de
->            Dipl.-Phys.                   http://www.helgefjell.de/debian.=
-php
->         64bit GNU powered                     gpg signed mail preferred
-
-
-
---=20
-<https://www.alejandro-colomar.es>
-
---g5i7x6jgwyrkha63
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQIzBAABCgAdFiEES7Jt9u9GbmlWADAi64mZXMKQwqkFAmsMHQwACgkQ64mZXMKQ
-wqkoXg//SbGKI+N46zlM1pMy2ldQ8X1SbUSqmp6y3CB8aLXhJM+M5T1iQbuROwDV
-4+HuSbO7MFkPisvBhev4ZQYQ9EP/5gJDMCGkI7Xlq+WNNSMhiauqzikigV+yLRly
-fN7nBt0mpe+hsjjzXvVbNVNF0/sISeZGRTrCWeoJHDqI9J6ZzOxmP0sKMy3ZIynd
-hn/hVtr9+pzaqCbGzguYQJrK/JKzJgAXxGi3a4WFpf+Uf3EcTDX97ZtMyH3Rrtsj
-ca7YVWSdlTW3KMIw61sI1gKeBFHHWlE32uM3sWEXcaA/pjViFPhcVjqEQL8Ot5Yg
-DnYU94OMjuESqudbMimiGFq90nFhST1YrI9qCdmBfuOVsLiIMupyFl8YSZz6/3lS
-QzZWlti2/fyejZYjJlF16f5OA/E8KRej7m5vtvrm84HqBr3N1AlTlQUQz4EId5O8
-iQ6C/7GGIFBgTJptqs37/htRSlc2iKOyhkXzhGezubvVuFLOsMut6ltTlO3UupCh
-zBEiiPLUGUFDsygc1SkaEQP1uvHFut0ClRKc0U0p+pgmRpI0EaTjU7kpsQSvvRlj
-rfG1iDecvLZHbpSbUEWwoY9rgUZDJof/D2xrUgzkgwssrWfZJeT6oqhaiZ+X5V7B
-iB+jvrKMb5XwqrTLVYnsAFurlWtczkMju6LvUhM0G75cfEWIai0=
-=k2K/
------END PGP SIGNATURE-----
-
---g5i7x6jgwyrkha63--
+How can I go about updating things?
