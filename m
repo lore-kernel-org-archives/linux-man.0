@@ -1,57 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796136457;
-	b=LJ3plaOovCyvRb0gV7Sk8DopsPusBh7z3L6m3R+UG0FkX2ya2ynK1J3Gf9oLo8WVOeF5
-	 vGeNO77RpRgwYkU5RR7ieeYOt4QNYBkzGvXBPw04gQOgExddQEKn2GLlqSmW4e5Qt76UW
-	 a0PngtApAN0Dp4emCG+w9Xp/uTAFCK6To34j4aumhiBDxObCDjiadgss7zFYTl7XRDOvj
-	 KwajWYanxSVtQTTlyvqb+DL0buTT/kxQJ4erxWuq+ROCImXra+rQh59DVZiIbbeQzcIOi
-	 GluAd6C2quP8YzpPyfDWLvVy86kPpy61NsVnreQAhcmHzCYqM6RlXBdyrrNoUnFJzKQ==
+	t=1796141114;
+	b=sUbqcEJ50lvOLIHcVgTyzTG0+dcdSSZDLFUXg1nqNSi6SHpuUlOcmbZVbrEqlc+V/5Ar
+	 R8qTw0tnXEa5j6avMtjGGA76isNiaXJTC5K6zoFZittyKqPSeQOMOPOiYRFE8gSkXQOFK
+	 H2CoHpwMVNhd8PGZPAQIN++GVIWDeiYE1XpQM8m10kWB0y9yancPo5W+KDC/JyjLY787o
+	 mMDh6K8Oox20mIiQ8lwBD2SydfMgmsWk8QDQcZ+nxJpfuKbd0THj2zJsQHII+9UDVbeMX
+	 I5yKljg5Iov/H1dJmzdSyl6FJcD8+lzK1QH8q4Y42iWAzpkQduQPGsuKpKYV1ErSMZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796136457;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=60AlBzpL6wi4D45h2XUrYx6PF47Cg7PT5+XcpmIfylQ=;
-	b=0cPunoMQ3On0mYMfgUxUVewwRS/C/grlkXJDsnbPa43HQDRl/kZ8eQF+bZwOA88+IJq/
-	 3l989n8S47Xsuu7iKjcV3R3Y31QGKbQI0xlJTY9nIvrY1o/zD87n5ECVRK5CRjSvF0Has
-	 PLq7OSSV6U2OYnT5OriNRu1n4ri8KN5A5EIW1AWNiWOo/JjTu/YekFutNQEcNYjxHfBJq
-	 tdqf2R69Pu+mfal0aZOs5wUV/4JJsyOCNli1sIhPzBLfN6oLd9XZzh7d5HCwLUyM0rV4k
-	 rqywgjo/H2l5xDg81pyHvhIu1KpvPx+G4HomQjkSWM5+u9FxknvdBxYgDHwBDe/Qisg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796141114;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Subject:
+	 Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=k5lb1k5q1zzg6OwoZpA+7l12EwQuErjkHF2nHc1pn8E=;
+	b=hvPTD1KEYff/2mtZ61WgkNCBW7DPKTcQLwkteGK7ein4Eviz34OQ2LfvGEMaCtEtK1Yi
+	 E+RQ/Tmjz9dRheDiDyMn99RylorhZYp2AAua1OlcL/Whad6WMS4ZXNd2UejgppyVHXyWc
+	 0EFh9OE29uKH6J3VMiTYfSx0Bmkpj0fkVvrC9vGWr9ELXexeSC8YAyIVtForzIsyDwuJq
+	 Ue+U5Oge5i+WTPPDntJXCP6NeysMNFxYHg1WbmrrzqowUHLnm7RKnmYaQH43vQmIw+569
+	 6dGjEkc9iT6Rr9cs9crZsipAdShcb9ly+55wZY6/C0pNx5QP7qrGRqgaZK4yOkW5n5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M0iZOcui;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Lp+eu3FO;
+	arc=none smtp.remote-ip=209.85.128.169
+Received: from mail-yw1-f169.google.com (mail-yw1-f169.google.com [209.85.128.169])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A069606A31A
-	for <linux-man@vger.kernel.org>; Tue,  1 Dec 2026 14:47:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3673A606A322
+	for <linux-man@vger.kernel.org>; Tue,  1 Dec 2026 16:05:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3673A606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M0iZOcui
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8309C1F00898;
-	Tue,  1 Dec 2026 14:47:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796136456;
-	bh=60AlBzpL6wi4D45h2XUrYx6PF47Cg7PT5+XcpmIfylQ=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=M0iZOcuiNeINQM/fRJ4r0NcRyJHJ7GOo+dJ9t5KyxOca4wb5M81lgTwI+ISXNT0iK
-	 RVt0b8fA8wFOlO2CXIKH+SPHW5/CEB6l3EG0WWPII98zFfIqrOIy1AZjr5plGt98Cp
-	 ToYb3SvkGnAZ7tGs/vt4KvmTGI3F0MLZ0+Tq1XU37Q92S94k8t8h9eds2Ph4gQEW5u
-	 VlwdTotM+GuVW+LeShhxknCIwgwZ+xlNlvCmwD7acS2aRwkJRWatXzaQoYFrOn0uSh
-	 PYDJoVjsUzLHCdDRu68+WhXUCOYf21x9fHQj8gzmi1RcuWlQH/TIGHCpUpHX9IcYDm
-	 91hnKML0IqyAg==
-Date: Tue, 1 Dec 2026 15:47:32 +0100
-From: Alejandro Colomar <alx+linux-man@kernel.org>
-To: Carlos O'Donell <carlos@redhat.com>
-Cc: Alejandro Colomar <alx@kernel.org>, 
-	Xavier Leroy <Xavier.Leroy@inria.fr>, linux-man <linux-man@vger.kernel.org>, 
-	Michal Schorm <mschorm@redhat.com>
-Subject: Re: Two copyright notices missing in 6.20?
-Message-ID: <aw7da6d3idmbHvgf@devuan>
-References: <9d4eec62-bfab-4cf9-ac48-c77dd57b60ac@redhat.com>
- <aukT75oZFuvhwiEd@devuan>
- <0b9233b7-3c3f-4209-9d01-a1c94aaa8439@redhat.com>
- <aun6mEuYKQG-1IKv@devuan>
- <40697762-75d5-4d08-9740-4e68b379d80b@redhat.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Lp+eu3FO
+Received: by mail-yw1-f169.google.com with SMTP id 00721157ae682-8b4e2fcc300so106906657b3.2
+        for <linux-man@vger.kernel.org>; Tue, 01 Dec 2026 08:05:13 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796141113; x=1796745913; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id
+         :subject:to:from:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=k5lb1k5q1zzg6OwoZpA+7l12EwQuErjkHF2nHc1pn8E=;
+        b=Lp+eu3FOfWnPoLVH942IrV2PxFFM9GQb03OUV8gu8aRnS3zTVCRoD1D0JgYiVwNvG/
+         6tPkzHfWDN82GFhOs8irUrL+N1CR0q8HdN6BhKvi2nIaiQMzEUDwHYF9Yz0v+/N0n48k
+         NbZ+N1/tItjdtgtsQDZbfHlMIXtjVKeqAqLMjruUGNqzQZRqsg1t1Tl2Zj+w4iWIvd0j
+         8WPXaLtnthRlcSMdj7IyPhiZcNDAda8ygWdHQHKDSKmH/k849ASIJKdK10oN2cD6U9MR
+         VHF32OjkiVf0k+QYMnJsjnU4qGMtC3WJMikt4X7BeHem0a2Riy6PamlT8KrXbJ6KLMkK
+         N6cg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796141113; x=1796745913;
+        h=content-transfer-encoding:content-type:mime-version:message-id
+         :subject:to:from:date:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=k5lb1k5q1zzg6OwoZpA+7l12EwQuErjkHF2nHc1pn8E=;
+        b=tkAICJYY33qv5Q0lO+uj5ckXkvGyaEJGQpVAimdsAXFnXh+FFTD6IBvgAs6wmPxJej
+         gMBGC65mQbA3/meLQBiyS+in4i8l5sP5IfGj75YZBwPSP/0F5a8sPhKCEAIwXEVZ460I
+         T2c0Q3OWyboBLcVtGAAVJB5tM/tt+yM5k2IOlJ3XeWwVtcgjboorZDr+GDXQ0fznTXwk
+         T1u9UrDpR1VKIwMVMPCNPrqXCvEjugDMAyxRkwhgBjQQ5/+is9opfzQNUZa0EIlkRzTg
+         MO8OxN3WsLcu868A/Q08LOJpoPVGlU7XteHG4sj42gVHObk61adRavJc5T6gO4Y+oQfi
+         ppKg==
+X-Gm-Message-State: APuU4Z/4pmD9V8ZAkaSP8qJEQwroq3Anu0ZMabtgJz9foyuRxESpxrod
+	8yNo3dW6N6QaI3rFsnCFHEwXq0Ry7m0vGW6IJGd6SUokG0PYpE7XVz6g9PQBq5bH2Qw=
+X-Gm-Gg: AZFdTZfpN9cPQMzErWGofiL/zAMtaDS43EcdF/W5vi7HT3NG2AewIcF52VzywMhYtPP
+	99GvPzS7rcejadscqv/wIQ2h2P6aiTzdX2vocszaMsmsNnJhHDYBTLuSp/0pM1Uwc1sZsvm6TSP
+	zS3uEe4PQkL4p4+6AqzP1Q/M9/IsEXOF/m0uL4v1PkM+SpHaDRQPlMdAYRAHS4iFcfxmPvx2sYr
+	QppiGYBd59Xo/lMcnt2x67xDE6N04qm/0Bk23t0zl9gGVgOUAd9GP2JnYysGqV1SVXW6YFBIRp4
+	6aVAMrxyeic5ekyprx7+DlG2jkgswx3k9CBw4opiGsOy5znOXsCu8mYdK81O/jfdeCNM9KSRHzz
+	nJddECz4fBghpY717bPshz7P8B01svcXRoZgVjkjlNs2B5zDnnKEEGkurQ/6+HRGLK6DvrtKM0L
+	jtTVE9+HQIaIJwYMUpT90zHMmvsh2ZhReJUsnR+QKJaO2JNGsVNN+6RQ8z/GoHoaCJWynUQT0zj
+	u/KMOS616gl8P4Otb6pnfGwasnVqGD8L8cu7f+wuwmaDmAKKufvtyCpWn0APgtlZXePwvcDytCn
+	SXxKepZOtUIrsGDOdIBwtzE5+PLfghj1o/dHR6lzyc9kxdfF29rOHWXoBgGDcFQ+XT00s4Cp3zy
+	CGhZOtmOzsU11yQar+XQuPtF0crMd2ArPk8nuww==
+X-Received: by 2002:a05:690c:a409:20b0:8b1:8dae:e8a with SMTP id 00721157ae682-8b52043cd97mr88285357b3.20.1796141113025;
+        Tue, 01 Dec 2026 08:05:13 -0800 (PST)
+Received: from gmail.com ([2a02:4780:2b:1671:0:211d:dc44:1])
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b52033c2d4sm143519587b3.36.2026.12.01.08.05.12
+        for <linux-man@vger.kernel.org>
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 08:05:12 -0800 (PST)
+Date: Tue, 01 Dec 2026 21:05:10 +0500
+From: "Paul Shatyor" <paulshatyor@gmail.com>
+To: <linux-man@vger.kernel.org>
+Subject: Quick note: Brand mentions for your business
+Message-ID: <b08be9af44d99c9ad0711177@gmail.com>
 X-Mailing-List: linux-man@vger.kernel.org
 List-Id: <linux-man.vger.kernel.org>
 List-Post: <mailto:linux-man@vger.kernel.org>
@@ -61,150 +92,16 @@ List-Unsubscribe: <mailto:linux-man+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-man+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="axp6x6t4crqvdogo"
-Content-Disposition: inline
-In-Reply-To: <40697762-75d5-4d08-9740-4e68b379d80b@redhat.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
+Good day,
 
---axp6x6t4crqvdogo
-Content-Type: text/plain; protected-headers=v1; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-From: Alejandro Colomar <alx+linux-man@kernel.org>
-To: Carlos O'Donell <carlos@redhat.com>
-Cc: Alejandro Colomar <alx@kernel.org>, 
-	Xavier Leroy <Xavier.Leroy@inria.fr>, linux-man <linux-man@vger.kernel.org>, 
-	Michal Schorm <mschorm@redhat.com>
-Subject: Re: Two copyright notices missing in 6.20?
-Message-ID: <aw7da6d3idmbHvgf@devuan>
-References: <9d4eec62-bfab-4cf9-ac48-c77dd57b60ac@redhat.com>
- <aukT75oZFuvhwiEd@devuan>
- <0b9233b7-3c3f-4209-9d01-a1c94aaa8439@redhat.com>
- <aun6mEuYKQG-1IKv@devuan>
- <40697762-75d5-4d08-9740-4e68b379d80b@redhat.com>
-MIME-Version: 1.0
-In-Reply-To: <40697762-75d5-4d08-9740-4e68b379d80b@redhat.com>
+How are things on your side? I am Paul Shatyor. We help site owners expand their reach by getting mentioned on relevant blogs.
 
-Hi Carlos,
+Is link building part of your plan this month?
 
-> Date: 2026-11-03 13:02:01-0500
-> From: Carlos O'Donell <carlos@redhat.com>
->
-> On 11/3/26 10:28 AM, Alejandro Colomar wrote:
-> > Hi Carlos,
-> >=20
-> > > Date: 2026-11-03 09:55:31-0500
-> > > From: Carlos O'Donell <carlos@redhat.com>
-> > >=20
-> > [...]
-> > > > Did I miss any?
-> > >=20
-> > > Yes, 3, but I will also note the remaining 4 topics that came from th=
-e audit.
-> > >=20
-> > > (1) Copyright statements for Michael Kerrisk
-> > >=20
-> > > sync.2:
-> > > \" Copyright (c) 1992 Drew Eckhardt (drew@cs.colorado.edu), March 28,=
- 1992
-> > > .\" and Copyright (c) 2011 Michael Kerrisk <mtk.manpages@gmail.com>
-> > >=20
-> > > select.2:
-> > > .\" This manpage is copyright (C) 1992 Drew Eckhardt,
-> > > .\"     copyright (C) 1995 Michael Shields,
-> > > .\"     copyright (C) 2001 Paul Sheer,
-> > > .\"     copyright (C) 2006, 2019 Michael Kerrisk <mtk.manpages@gmail.=
-com>
-> > >=20
-> > > epoll_ctl.2:
-> > > .\"  Copyright (C) 2003  Davide Libenzi
-> > > .\"  Davide Libenzi <davidel@xmailserver.org>
-> > > .\" and Copyright 2009, 2014, 2016, 2018, 2019 Michael Kerrisk <tk.ma=
-npages@gmail.com>
-> > >=20
-> > > May you please add these 3 back for Michael?
-> >=20
-> > Sure; thanks!  Will do tonight.
-> >=20
-> > > (2) Removal of Linux Foundation copyright statements
-> > >=20
-> > > There were ~116 of Linux Foundation copyright notices present that we=
-re removed.
-> >=20
-> > I'm waiting for them to approve it formally.  I expect they will.
->=20
-> Thank you.
->=20
-> If you need any help there please just ask and I'll see what I can do.
+Besides that, I have a long list of sites by niche. Send me your niche and I will shortlist some.
 
-I haven't gotten any response from them.  If you can, please do your
-magic.  :)
-
->=20
-> > > e.g.
-> > > a1eaacb1a5 man7/signal.7     (Alejandro Colomar    2022-11-09 16:36:3=
-6 +0100    1) '\" t
-> > > ^fea681daf man7/signal.7     (Michael Kerrisk      2004-11-03 13:51:0=
-7 +0000    2) .\" Copyright (c) 1993 by Thomas Koenig (ig25@rz.uni-karlsruh=
-e.de)
-> > > f527d6fe30 man7/signal.7     (Michael Kerrisk      2020-11-12 16:36:3=
-4 +0100    3) .\" and Copyright (c) 2002, 2006, 2020 by Michael Kerrisk <mt=
-k.manpages@gmail.com>
-> > > 743bc3957a man7/signal.7     (Michael Kerrisk      2008-07-04 14:36:2=
-8 +0000    4) .\" and Copyright (c) 2008 Linux Foundation, written by Micha=
-el Kerrisk
-> > > 743bc3957a man7/signal.7     (Michael Kerrisk      2008-07-04 14:36:2=
-8 +0000    5) .\"     <mtk.manpages@gmail.com>
-> > >=20
-> > > a1eaacb1a5 man7/signal.7     (Alejandro Colomar    2022-11-09 16:36:3=
-6 +0100    1) '\" t
-> > > 73ec1f03be man/man7/signal.7 (Alejandro Colomar    2025-11-21 01:08:0=
-5 +0100    2) .\" Copyright 1993, Thomas Koenig <ig25@rz.uni-karlsruhe.de>
-> > > 73ec1f03be man/man7/signal.7 (Alejandro Colomar    2025-11-21 01:08:0=
-5 +0100    3) .\" Copyright 2002-2020, Michael Kerrisk <mtk.manpages@gmail.=
-com>
-> > > f99f884ddb man/man7/signal.7 (Alejandro Colomar    2025-05-17 15:18:2=
-6 +0200    4) .\" Copyright, the authors of the Linux man-pages project
-> > > ^fea681daf man7/signal.7     (Michael Kerrisk      2004-11-03 13:51:0=
-7 +0000    5) .\"
-> > >=20
-> > > Did the project get permission from the foundation for the removal?
-> >=20
-> > Not yet.
->=20
-> Until that approval arrives would you consider reinstating the copyright =
-notices
-> that belong to the Linux Foundation?
-
-Apart from this, could you remind me if there's any other issue
-remaining?
-
-
-Have a lovely day!
-Alex
-
---=20
-<https://www.alejandro-colomar.es>
-
---axp6x6t4crqvdogo
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQIzBAABCgAdFiEES7Jt9u9GbmlWADAi64mZXMKQwqkFAmsO3f4ACgkQ64mZXMKQ
-wqmypA//dWNh6OfmLYyq6+XcuVWwBEzwHyvQjsyPA7K/CiSh2e1RL2/SccpWFoQ9
-1tjxgYjA+rqm/nDNdwKH7zMZDXIYy92cTizzQRpExHqieVrgMZwcbGfSgVWRAQ4T
-l814xzpx0AqqiJMPKNDRC/QGxJGgWTXYfx5FqkNf9n7wyx7Faa2y9s5bTdTkrjY+
-IvnXi6CQLUspmtADdwssn9W26AZdjacXA4g0gkfcYKtciO3qNxugEtA9HurUeuxR
-jdHlj9RXyVl2Y65P1WgnJ+LI9HjN/8VdN2Ts72m+ASX+S99P/wVkipnFU2qMR7Z6
-8dvWXrPJBqOmqR/dlyjjJpvfoHWMQackJkfX8fTxu4oVLBVCfm5IeNI4GK/kFYh+
-Vu6LNCgYONv2639xzwERYgIUwS1MsCWX9xyQhqFzQT5kY1X+9hZrQsuYMhdSj8dA
-6NlVUPF3YI8bSc4CLKKVJmj3Hat1APTymRtS3nXFGWQpGmrj2bz6AR3wg4wNsV2h
-3ISIj5gT2rXzA8uoGEYFfwHxWSEtZoQRDdS0nCthMPnxZGyZWmgCyE1CYLY+A//J
-q1uochZO0YK8ezBzQWFqr7lwXb6mo3hXVisFkuucIGdVpACWuD74so+wV2T/sh/q
-fGiRvQu+H+Hch+JvIUOfZo9tVs3BSo4htvVnrTLkMWUrj4rRyR8=
-=l+FK
------END PGP SIGNATURE-----
-
---axp6x6t4crqvdogo--
+Thank you,
+Paul Shatyor
