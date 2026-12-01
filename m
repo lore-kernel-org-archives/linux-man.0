@@ -1,54 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=5.9.19.185
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796128640;
-	b=2FzsrVfcKJJrPBv3x5WZNneN3dRze1QBk2RAd8z8PFjfzlHZ7S8c6+YrZsGFLmbXF1ox
-	 O03DP5f9jMGsylJntRRfb00TKrDKY8i04gJYU3Qtpp8NGOQTyunLTwyQ0g8gqyMlucVLf
-	 u8bFd0UzyAtIpGrBMUnid2f7+yYJN9Cp4SgYjjZ7zJjIjEhyatWdi/fVlCTzNyTrDuT1m
-	 sHnqg99A9fr3ciS4BiajjLisSiafPH5RGwvxItVScJ6byqjYSiSOaVeZus1p1UT1b8agS
-	 36xc8h5yJi+tHD7l9hiOVY5qCg9Vo7svqXysJUHCeUdEHybGhz1tbLLW/YnBCUo6evw==
+	t=1796130337;
+	b=moAvbwhehWCNF0e1mm4+nUDc3rOSWtkNKyQLiQoLnmJdj8hhYxgM4GOHJOiOgx8ksTL0
+	 jlAN1q0YuEtLKlX49w7NObJiFZ8LSqZ9k1L1amKWmcTNn1MkpzL0lTQDzkzrI+xxBjKEL
+	 9wMc0y9Xx7DaZ31QFy6OwcF8Furje9/qv27RDNtdBI5QFRgglCFoORsCs35RNxt6LxROD
+	 m47yaUJv+qp0uJqoGE+C9QPM0KmjJqWmZZq5QGj3maijB/JMUg+sFS8Tu3XKnObdfWCbT
+	 UN+qijAhJLNTzh6m+62Bdj1QKeoSpi3GcK1q1oS/p1mGcYjHvu0oEpUQAz3uRcOadUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796128640;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:X-Mailer:
-	 MIME-Version:Content-Type:Content-Disposition;
-	bh=e5KiNtROTje3dOt4XhZDJEri6DW2jtg0dLShSWGIXto=;
-	b=a699khvhOHgbA03ZFxNEB3p2i6i8GR+aM91DkVtBRnuQmW9+K98PxwAfNfUMwyt1CI27
-	 ieA4cDoYFMaxgGbQujlGOsBBIzBFAJj7L17mjI/au/XKqtBQE0AEZ7Wo3+VwSiJBD0hWh
-	 k4Gvej1qPxqkmIjwuc633/O1X7hi5XV+iWiCaTkUPg09IlEsm1g8eN0Qk9Iqi3FeBCp2A
-	 cnHWPEtkZ6waJTdJOUu23U3Hj+sEcbGiTgbR/uHP9JPv9DAgZhP29AGGsbXRDxvtI17pj
-	 ceR1xPp4gyL2ycEwBpRSev8tCrTd+NZD9xT+Mm2CmaXr1tcPOEYB3mo3wQKCojaenkQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796130337;
+	h=DMARC-Filter:DKIM-Signature:Received:X-Virus-Scanned:Received:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Content-Language:To:
+	 Cc:From:Subject:Content-Type;
+	bh=CGNvAxCDM0UUmph2EHKSJG9vgGHeu7Mrv+btAb8UW9A=;
+	b=Jg8iccua0AAm2AAvcCzJrMpIBOuSFC5wCwfMT/gUug8Y+4U+TlOT+OZShURnoH+Z9mrz
+	 ggfsaNSytL7eHfwzvVF7MXLiY9GF8KJq8pj4X0luxQPEdERWL2aacVJ55sKSGsGQOtYcS
+	 PNERk73WGc1VP0/cJsSLFlO6loOhqDhBhZnlZ8gp8rNAu8peMdijQor3D0uHvd+HgHM1U
+	 tUcikbR1eeKpDDk8cKacW3j2/XJKufx2AJ3w+Crc69M5pNqpZHJnCgtWYdn+4TKEZjFbA
+	 P/dz00PkRoh6FV0Oih9Q5xEUyrb6UcYyCQj49Hb/GQ6irui3ZJTD491R+GqZnKeicIA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VE0ueC4l;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=atsec.com;
+	spf=pass smtp.mailfrom=atsec.com;
+	dkim=pass header.d=atsec.com header.i=@atsec.com header.a=rsa-sha256 header.s=mx header.b=eAZmG2AH;
+	arc=none smtp.remote-ip=5.9.19.185
+Received: from mx.atsec.com (mx.atsec.com [5.9.19.185])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E1B1606A327;
-	Tue,  1 Dec 2026 12:37:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 126EB606A320;
+	Tue,  1 Dec 2026 13:05:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 126EB606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=atsec.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=atsec.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VE0ueC4l
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 328031F00893;
-	Tue,  1 Dec 2026 12:37:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796128639;
-	bh=e5KiNtROTje3dOt4XhZDJEri6DW2jtg0dLShSWGIXto=;
-	h=Date:From:To:Cc:Subject;
-	b=VE0ueC4lq2/PePU+rqxAKZrps6uytqplSnGTOel6EEicahyNoVX9PZQE1AmtvDyHY
-	 h5kuEadWnnOI3JJnil5j47eadTsunWMWIMryHiKU4X6dLvRhsSl76jetNv+2vgSFAD
-	 R/U7oE8eHbz+E0mVy/hpUsgTXGDtEczSsSM15b4w4cPVTuVegDRgNwoA0DFaHVnm6o
-	 GD1qF3rSdMyakHnRlPkR2fgK8je9cOGe+xCOOLorIVyzz5bRAz2TISrtF6q02pO3mG
-	 qXmLc5tmfSZDcscK7KRSpIC7CyKTCYxBmdQjAzf/SJ6lpF1oX1dBhLsv0q5dlozBLJ
-	 gjbk0fLcCTg+A==
-Date: Tue, 1 Dec 2026 13:37:15 +0100
-From: Alejandro Colomar <alx@kernel.org>
-To: Christian Brauner <brauner@kernel.org>, linux-fsdevel@vger.kernel.org
-Cc: Alejandro Colomar <alx@kernel.org>, linux-api@vger.kernel.org, 
-	linux-man@vger.kernel.org, Jan Kara <jack@suse.cz>, 
-	Alexander Viro <viro@zeniv.linux.org.uk>
-Subject: [RFC v1] include/uapi/linux/sched.h: Add UNSHARE_* flags for
- consistency
-Message-ID: <331f241755a20df4801e3545514c1dbdaaf908ba.1796128105.git.alx@kernel.org>
-X-Mailer: git-send-email 2.55.0
+	dkim=pass (2048-bit key, unprotected) header.d=atsec.com header.i=@atsec.com header.a=rsa-sha256 header.s=mx header.b=eAZmG2AH
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=atsec.com; s=mx;
+	t=1796130329; bh=CGNvAxCDM0UUmph2EHKSJG9vgGHeu7Mrv+btAb8UW9A=;
+	h=Date:To:Cc:From:Subject:From;
+	b=eAZmG2AHdvoqHnu/mBQSx9AwUDSvjCOUqW17vWNATQZc2LAdqc+YpLuAb1nkgtZmw
+	 Fg/7Dz8nsIwn3+3SlEha/sG8bOdqmgvEDwLjZ/mL0vcJ3iGOM3QAzMLVdLZGaNn7Uw
+	 mnd76cYssdscZvBCOWW3awdXMEcN4ILmDXBZfkUHCZWs/1RIHL39bZ0aazZ2a6zrAl
+	 d36sEYa4nNe2pzG+gdbhu3tZdn2+LPfvTu2Ez2CoYfIXcoj80jVzwAz2JIvFXI7JjR
+	 Si0MndxZLVj5RlOhRWvjXHeDL0nBKwa02WFEgv7TsHdE+F7Ho+7+I1atcp2bfMsNG/
+	 ZnX0dZgg2ekbA==
+Received: from localhost (localhost.localdomain [127.0.0.1])
+	by mx.atsec.com (Postfix) with ESMTP id 9FED6BBEEC9;
+	Tue,  1 Dec 2026 14:05:29 +0100 (CET)
+X-Virus-Scanned: Debian amavis at atsec.com
+Received: from mx.atsec.com ([127.0.0.1])
+ by localhost (mx.atsec.com [127.0.0.1]) (amavis, port 10026) with ESMTP
+ id Vqc9gCdqJjvv; Tue,  1 Dec 2026 14:05:29 +0100 (CET)
+Received: from [10.254.2.3] (hades.atsec.com [82.135.111.36])
+	by mx.atsec.com (Postfix) with ESMTPSA id 6993DBBD1B4;
+	Tue,  1 Dec 2026 14:05:29 +0100 (CET)
+Message-ID: <e5bf3143-20f3-4eff-80de-bff8d40ffd93@atsec.com>
+Date: Tue, 1 Dec 2026 14:05:28 +0100
 X-Mailing-List: linux-man@vger.kernel.org
 List-Id: <linux-man.vger.kernel.org>
 List-Post: <mailto:linux-man@vger.kernel.org>
@@ -58,115 +63,102 @@ List-Unsubscribe: <mailto:linux-man+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-man+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="yhbde733jrddheza"
-Content-Disposition: inline
+User-Agent: Mozilla Thunderbird
+Content-Language: en-US, de-DE
+To: Alejandro Colomar <alx+linux-man@kernel.org>
+Cc: linux-man@vger.kernel.org, linux-kernel@vger.kernel.org
+From: Raphael Bauer <raphael.bauer@atsec.com>
+Subject: sigwaitinfo.2: sigtimedwait() fails with EINTR, without a signal
+ handler, when another thread accepts a process-directed signal
+Content-Type: multipart/signed; micalg=pgp-sha256;
+ protocol="application/pgp-signature";
+ boundary="------------kb0f2B2OPpVLxfFNPDyaHy0Q"
 
-
---yhbde733jrddheza
-Content-Type: text/plain; protected-headers=v1; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-From: Alejandro Colomar <alx@kernel.org>
-To: Christian Brauner <brauner@kernel.org>, linux-fsdevel@vger.kernel.org
-Cc: Alejandro Colomar <alx@kernel.org>, linux-api@vger.kernel.org, 
-	linux-man@vger.kernel.org, Jan Kara <jack@suse.cz>, 
-	Alexander Viro <viro@zeniv.linux.org.uk>
-Subject: [RFC v1] include/uapi/linux/sched.h: Add UNSHARE_* flags for
- consistency
-Message-ID: <331f241755a20df4801e3545514c1dbdaaf908ba.1796128105.git.alx@kernel.org>
+This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
+--------------kb0f2B2OPpVLxfFNPDyaHy0Q
+Content-Type: multipart/mixed; boundary="------------t4J5RI184xvGNvyIfz2GxaZm";
+ protected-headers="v1"; hp="clear"
+Message-ID: <e5bf3143-20f3-4eff-80de-bff8d40ffd93@atsec.com>
+Date: Tue, 1 Dec 2026 14:05:28 +0100
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Content-Language: en-US, de-DE
+To: Alejandro Colomar <alx+linux-man@kernel.org>
+Cc: linux-man@vger.kernel.org, linux-kernel@vger.kernel.org
+From: Raphael Bauer <raphael.bauer@atsec.com>
+Subject: sigwaitinfo.2: sigtimedwait() fails with EINTR, without a signal
+ handler, when another thread accepts a process-directed signal
 
-These are just aliases for the same bits from CLONE_* flags (except for
-UNSHARE_EMPTY_MNTNS), but they make unshare(2) read consistently, and
-make it easier to document.
+--------------t4J5RI184xvGNvyIfz2GxaZm
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: base64
 
-User-space doesn't need to worry about implementation-details concerning
-bits shared between system calls.
+SGkgQWxlamFuZHJvLA0KDQpXaGVuIHR3byB0aHJlYWRzIG9mIGEgcHJvY2VzcyB3YWl0IGlu
+IHNpZ3RpbWVkd2FpdCgpIGZvciB0aGUgc2FtZSBzaWduYWwgDQphbmQgdGhhdCBzaWduYWwg
+aXMgc2VudCB0byB0aGUgcHJvY2VzcyAoaGVyZSBieSBhbGFybSgpKSwgb25lIHRocmVhZCAN
+CmFjY2VwdHMgaXQsIGFuZCB0aGUgb3RoZXIgZmFpbHMgd2l0aCBFSU5UUiBhdCB0aGF0IHNh
+bWUgbW9tZW50IGluc3RlYWQgDQpvZiBmYWlsaW5nIHdpdGggRUFHQUlOIGF0IGl0cyB0aW1l
+b3V0LiBObyBzaWduYWwgaGFuZGxlciBpcyBpbnN0YWxsZWQuIA0KVGhlIEVJTlRSIGVudHJ5
+IGluIHNpZ3dhaXRpbmZvLjIgKHRoZSBwYWdlIGZvciBzaWd0aW1lZHdhaXQoMikpIG5hbWVz
+IA0Kb25seSBhIHNpZ25hbCBoYW5kbGVyIGFzIHRoZSBjYXVzZSwgYW5kIEkgZm91bmQgbm90
+aGluZyBlbHNlIGluIHRoYXQgDQpwYWdlIG9yIGluIHNpZ25hbCg3KSB0aGF0IGNvdmVycyB0
+aGlzIGNhc2UuIEkgcmVhZCB0aGlzIGluIG1hbi1wYWdlcyANCjYuMTMgYXMgaW5zdGFsbGVk
+OyB0aGUgY3VycmVudCBwYWdlIGluIG1hbi1wYWdlcy5naXQgaGFzIHRoZSBzYW1lIHdvcmRp
+bmcuDQoNCkkgY2FuJ3QgdGVsbCB3aGV0aGVyIHRoZSBwYWdlIG9yIHRoZSBrZXJuZWwgc2hv
+dWxkIGNoYW5nZSwgc28gSSdtIA0KY29weWluZyBMS01MLiBDb3VsZCB5b3UsIG9yIHNvbWVv
+bmUgb24gTEtNTCwgc2F5IHdoaWNoIGl0IGlzPw0KDQpSZXByb2R1Y2VyOiBib3RoIHRocmVh
+ZHMgYmxvY2sgU0lHQUxSTSBhbmQgd2FpdCBmb3IgaXQgd2l0aCBhIHRpbWVvdXQgb2YgDQoy
+LjUgczsgbWFpbiBjYWxscyBhbGFybSgxKS4NCg0KI2RlZmluZSBfR05VX1NPVVJDRQ0KI2lu
+Y2x1ZGUgPGVycm5vLmg+DQojaW5jbHVkZSA8cHRocmVhZC5oPg0KI2luY2x1ZGUgPHNpZ25h
+bC5oPg0KI2luY2x1ZGUgPHN0ZGlvLmg+DQojaW5jbHVkZSA8c3RyaW5nLmg+DQojaW5jbHVk
+ZSA8dGltZS5oPg0KI2luY2x1ZGUgPHVuaXN0ZC5oPg0KDQpzdGF0aWMgcHRocmVhZF9iYXJy
+aWVyX3QgYmFycmllcjsNCg0Kc3RhdGljIHZvaWQgKndhaXRlcih2b2lkICpuYW1lKQ0Kew0K
+ICAgICAgICAgc2lnc2V0X3Qgc2V0Ow0KICAgICAgICAgc3RydWN0IHRpbWVzcGVjIHRpbWVv
+dXQgPSB7IDIsIDUwMDAwMDAwMCB9OyAgICAgLyogMi41IHMgKi8NCiAgICAgICAgIGludCBz
+aWc7DQoNCiAgICAgICAgIHNpZ2VtcHR5c2V0KCZzZXQpOw0KICAgICAgICAgc2lnYWRkc2V0
+KCZzZXQsIFNJR0FMUk0pOw0KICAgICAgICAgcHRocmVhZF9iYXJyaWVyX3dhaXQoJmJhcnJp
+ZXIpOw0KICAgICAgICAgc2lnID0gc2lndGltZWR3YWl0KCZzZXQsIE5VTEwsICZ0aW1lb3V0
+KTsNCiAgICAgICAgIHByaW50ZigiJS02czogc2lndGltZWR3YWl0KCkgPSAlZCVzJXNcbiIs
+IChjaGFyICopIG5hbWUsIHNpZywNCiAgICAgICAgICAgICAgICBzaWcgPT0gLTEgPyAiLCBl
+cnJubyAiIDogIiIsIHNpZyA9PSAtMSA/IA0Kc3RyZXJyb3JuYW1lX25wKGVycm5vKSA6ICIi
+KTsNCiAgICAgICAgIHJldHVybiBOVUxMOw0KfQ0KDQppbnQgbWFpbih2b2lkKQ0Kew0KICAg
+ICAgICAgc2lnc2V0X3Qgc2V0Ow0KICAgICAgICAgcHRocmVhZF90IHRocmVhZDsNCg0KICAg
+ICAgICAgc2lnZW1wdHlzZXQoJnNldCk7DQogICAgICAgICBzaWdhZGRzZXQoJnNldCwgU0lH
+QUxSTSk7DQogICAgICAgICBzaWdwcm9jbWFzayhTSUdfQkxPQ0ssICZzZXQsIE5VTEwpOyAg
+ICAgLyogaW5oZXJpdGVkIGJ5IHRoZSANCnRocmVhZCAqLw0KDQogICAgICAgICBwdGhyZWFk
+X2JhcnJpZXJfaW5pdCgmYmFycmllciwgTlVMTCwgMik7DQogICAgICAgICBwdGhyZWFkX2Ny
+ZWF0ZSgmdGhyZWFkLCBOVUxMLCB3YWl0ZXIsICJ0aHJlYWQiKTsNCiAgICAgICAgIGFsYXJt
+KDEpOw0KICAgICAgICAgd2FpdGVyKCJtYWluIik7DQogICAgICAgICBwdGhyZWFkX2pvaW4o
+dGhyZWFkLCBOVUxMKTsNCiAgICAgICAgIHJldHVybiAwOw0KfQ0KDQpPdXRwdXQgb24gU1VT
+RSBMaW51eCBFbnRlcnByaXNlIFNlcnZlciAxNi4wIChrZXJuZWwgDQo2LjEyLjAtMTYwMDAw
+LjUtZGVmYXVsdCksIHRoZSBzYW1lIGluIGVhY2ggb2YgMTAgcnVuczsgYm90aCBsaW5lcyBh
+cHBlYXIgDQphZnRlciAxLjAgcywgYW5kIDE0IGlzIFNJR0FMUk06DQoNCm1haW4gIDogc2ln
+dGltZWR3YWl0KCkgPSAxNA0KdGhyZWFkOiBzaWd0aW1lZHdhaXQoKSA9IC0xLCBlcnJubyBF
+SU5UUg0KDQpXaXRob3V0IHRoZSBhbGFybSgxKSwgYm90aCB0aHJlYWRzIGZhaWwgd2l0aCBF
+QUdBSU4gYWZ0ZXIgMi41IHMuIEkgaGF2ZSANCm5vdCB0cmllZCBvdGhlciBrZXJuZWxzLg0K
+DQpUaGFua3MsDQpSYXBoYWVsIEJhdWVyDQo=
 
-Signed-off-by: Alejandro Colomar <alx@kernel.org>
----
+--------------t4J5RI184xvGNvyIfz2GxaZm--
 
-Hi!
-
-This patch only adds the macros, and doesn't change the implementation
-of unshare(2), which remains compatible with the old flags, to reduce
-churn.
-
-I've only added UNSHARE_* flags for those CLONE_* flags that are
-documented in the unshare(2) manual page to have some effect.  If there
-are missing flags that have effects, we should also add them, and also
-document them as having effect for unshare(2).
-
-
-Cheers,
-Alex
-
-
- include/uapi/linux/sched.h | 20 ++++++++++++++------
- 1 file changed, 14 insertions(+), 6 deletions(-)
-
-diff --git a/include/uapi/linux/sched.h b/include/uapi/linux/sched.h
-index 19ffeba89428..22cf9e26a0bc 100644
---- a/include/uapi/linux/sched.h
-+++ b/include/uapi/linux/sched.h
-@@ -42,16 +42,24 @@
- #define CLONE_EMPTY_MNTNS	(1ULL << 37) /* Create an empty mount namespace.=
- */
-=20
- /*
-- * cloning flags intersect with CSIGNAL so can be used with unshare and cl=
-one3
-+ * cloning flags intersect with CSIGNAL so can be used with clone3
-  * syscalls only:
-  */
- #define CLONE_NEWTIME	0x00000080	/* New time namespace */
-=20
--/*
-- * unshare flags share the bit space with clone flags but only apply to the
-- * unshare syscall:
-- */
--#define UNSHARE_EMPTY_MNTNS 0x00100000 /* Unshare an empty mount namespace=
-=2E */
-+/* Flags for the unshare() syscall.  */
-+#define UNSHARE_NEWTIME		0x00000080  /* New time namespace for children */
-+#define UNSHARE_FS		0x00000200  /* Reverse effect of CLONE_FS */
-+#define UNSHARE_FILES		0x00000400  /* Reverse effect of CLONE_FILES */
-+#define UNSHARE_NEWNS		0x00020000  /* New mount namespace group */
-+#define UNSHARE_SYSVSEM		0x00040000  /* Reverse effect of CLONE_SYSVSEM */
-+#define UNSHARE_EMPTY_MNTNS	0x00100000  /* Unshare an empty mount namespac=
-e */
-+#define UNSHARE_NEWCGROUP	0x02000000  /* New cgroup namespace */
-+#define UNSHARE_NEWUTS		0x04000000  /* New utsname namespace */
-+#define UNSHARE_NEWIPC		0x08000000  /* New ipc namespace */
-+#define UNSHARE_NEWUSER		0x10000000  /* New user namespace */
-+#define UNSHARE_NEWPID		0x20000000  /* New pid namespace */
-+#define UNSHARE_NEWNET		0x40000000  /* New network namespace */
-=20
- #ifndef __ASSEMBLER__
- /**
---=20
-2.55.0
-
-
---yhbde733jrddheza
-Content-Type: application/pgp-signature; name="signature.asc"
+--------------kb0f2B2OPpVLxfFNPDyaHy0Q
+Content-Type: application/pgp-signature; name="OpenPGP_signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="OpenPGP_signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iQIzBAABCgAdFiEES7Jt9u9GbmlWADAi64mZXMKQwqkFAmsOv3oACgkQ64mZXMKQ
-wqmbvQ/9HcWpHAyj6HGuWV1eqvQAYCEFRKYlWxarfc06l9vQZshzjcucbWCNGrjR
-YWJoEZ0DkaJtVZ1Dv+gLCwgN/oOhU4+v9dHYhndQQPRre4cN1aenVdCFjNYH1nrp
-/cHDTBN54HYb062WEFyXU4sBhimIUkIumpyKR9Pk1rPi3oBwqXyKnAIZ5jqPnlAY
-MDcEysNtz9iwh3LJngXicLkYxbCBMa1fdBEoyudt82qs2ATtzGxkPa+6vCaufsna
-Q8Shk90CZN/fQTKysrY41BVQRLdgPxSgHE/i0iM9c/MRowNPqxx4vQFH50EX7kRe
-C0ucoNYksYhnI4HCJluxmNCfIEbxc8AHPbkX6KDAetqjnMIR6SUWYzHFraLKvHXs
-NocSxblXsCei6YgxzerWEsh63kSvALjUC+//6GIrW9ZP1ur8HKORBEW30GJPkQ6s
-zu5HikoEiYGvuaCboWhGC44vIRaiVM5is04YaefzXfMy5bm9uZsePECKyCPkrvdQ
-UdpiT52bs2i0WghetLQ3cQpsVLNyRZHS6ZWSuusTkiQinm7GnZKwaSCmkToBzaCc
-MTIkM6AsN6SIxqZydhVf1IQL09xb7+WxYfzXEbCjlLZDcTKcR5m7dN1RgdFnt90F
-qsE5pfAwXB2xPfrsd3BqYKBtz0hn7RfoSLym3Njq9xUQ1RPdyeE=
-=wEqH
+wsF5BAABCAAjFiEEeaInl3ge6z/oR4HyoaNQmSAV7DAFAmsOxhgFAwAAAAAACgkQoaNQmSAV7DB1
+XQ//URyw/062JJ6Dk24E16nPGzj1zEIsIoeSv1KSotzjUkT+hoX4V/nROhUcvs+DCuaSCz/f+SPF
+l8WQhbwy3rZRj7PLcrjdVbd+07NyLhX1B4tupUKrNVYgLTCRqJNQDD86hmNeCsOPLDJ5XUTwamdr
+J2oiOjuJ+fDe4egGztCe0i14iB6gzBh/dhLPEJWiyITDclfbXd0uJbnDWjr0f2rlJt32NyuxU4YR
+dooJHhyZmkhnbMOIORwkr5DIBD6YSfrFO6voDXmCTwq/Zk3gU9d1Os/LiTwfM+RHQDSHX+nLXBwC
+lgFKFnNwY/AS1JgjfQvYHHMNIJt10x27l2rqjdca1wo/JmqR74P+JJxlN7Utrq43NB5MPlnHfY07
+nKZx2ZFbN1/vJ65jCPx6Je9+HUFjRAQ1EN+z/W/R4ugO1mrnElMN7oXZsV/8UmoBUc/B8pqcjHnN
+C+ZU7TnR6wsvPsVIH5Tbyoi0BsEDQ1n50mnUq5sMsfsKFXR4FAzBjF7SW6DxbbluL7kt1zmW4rUl
+3rd2neZ25eEWJs0Oq4o7RJ2XELEbels3pSDMkt8vY+TsGugm+q5mZZc1pLbYWVaQAVAVWjrccrtd
+TwQTJy0qkHr5/0/6XQOc01eN/Nb7CPQsaIkUtuuLKusxkXbeHAfIWkxl0tOJx/qb9+mc0WtFsZe/
+dl0=
+=2ym3
 -----END PGP SIGNATURE-----
 
---yhbde733jrddheza--
+--------------kb0f2B2OPpVLxfFNPDyaHy0Q--
