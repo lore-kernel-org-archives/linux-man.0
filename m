@@ -1,59 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=5.9.19.185
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.89.155
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796130337;
-	b=moAvbwhehWCNF0e1mm4+nUDc3rOSWtkNKyQLiQoLnmJdj8hhYxgM4GOHJOiOgx8ksTL0
-	 jlAN1q0YuEtLKlX49w7NObJiFZ8LSqZ9k1L1amKWmcTNn1MkpzL0lTQDzkzrI+xxBjKEL
-	 9wMc0y9Xx7DaZ31QFy6OwcF8Furje9/qv27RDNtdBI5QFRgglCFoORsCs35RNxt6LxROD
-	 m47yaUJv+qp0uJqoGE+C9QPM0KmjJqWmZZq5QGj3maijB/JMUg+sFS8Tu3XKnObdfWCbT
-	 UN+qijAhJLNTzh6m+62Bdj1QKeoSpi3GcK1q1oS/p1mGcYjHvu0oEpUQAz3uRcOadUw==
+	t=1796136046;
+	b=MrRqQJrBlEL8yFhSSe6ybkFf+pd9HrPB4vsdHGnuof6UmWLfnA0BFGCKukxq1+nHReQH
+	 zDs5ZKYvZ+5G9ZEK9CRCYhb+DgbobB1EGa2OwgQgmPskgznHquyH1JOSqd11jKsTo1ehq
+	 jYZzBG1qCBzPj0HGRlFf5gUSUBmYxU6Qw6l0LZB4rkDCMKjhjzduu13RMkdf+QOwPvcw4
+	 n1fnqZKuDABjK9R+dee9lMCU+HUtQyTNbvroS3jtciWCskrr2nWtGTA5rUyvtpFe9o5V3
+	 6H4Kni4aSywE76Gbp/bGNlKt5gqXgYgPZFqc84Zx6UkBudLjvLkD+8TbOejCaC5dBew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796130337;
-	h=DMARC-Filter:DKIM-Signature:Received:X-Virus-Scanned:Received:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Content-Language:To:
-	 Cc:From:Subject:Content-Type;
-	bh=CGNvAxCDM0UUmph2EHKSJG9vgGHeu7Mrv+btAb8UW9A=;
-	b=Jg8iccua0AAm2AAvcCzJrMpIBOuSFC5wCwfMT/gUug8Y+4U+TlOT+OZShURnoH+Z9mrz
-	 ggfsaNSytL7eHfwzvVF7MXLiY9GF8KJq8pj4X0luxQPEdERWL2aacVJ55sKSGsGQOtYcS
-	 PNERk73WGc1VP0/cJsSLFlO6loOhqDhBhZnlZ8gp8rNAu8peMdijQor3D0uHvd+HgHM1U
-	 tUcikbR1eeKpDDk8cKacW3j2/XJKufx2AJ3w+Crc69M5pNqpZHJnCgtWYdn+4TKEZjFbA
-	 P/dz00PkRoh6FV0Oih9Q5xEUyrb6UcYyCQj49Hb/GQ6irui3ZJTD491R+GqZnKeicIA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796136046;
+	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:Received:
+	 Content-Type:Content-Transfer-Encoding:From:Mime-Version:Date:Subject:
+	 Message-Id:Cc:To:X-Mailer:X-Authority-Info-Out:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-ORIG-GUID:X-JNJ;
+	bh=8OZMvNpDtp28MFYJ0LLDs8nCAnWzkn2BJqW/6tcGX5Q=;
+	b=1hP+HWREVBSKFJdXd3qFLKe1ScgzpHG44Bi3b4U9xjnXMo/Ag+Iq8zEeWOJppWrpM0Fj
+	 9KTaOQPlMmcWYpTAzZjCB3tR1+zjwMraApfZiHrV79T7y2F08AEVwx4OT9CvKh9E9gCOr
+	 6NTggLyGxBXuRBpW1PF4QY/8z2g9LNG5Rzp1seeR/E0AJGhIvkjGjx3YeYTC4PqeZ4bot
+	 N+bfkwOzICJK6TLrzaycdt8rmloJSyUbwRkdeUp6vpRYigrTdx3gcX9E2FDBYBAAt9/jX
+	 6cnSDl+NI8hxobJKltGm8gxQ6nmq9ow8BvsTVkX5k6AbxpQoc9SXi4ETe9CxubQLZ3A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=atsec.com;
-	spf=pass smtp.mailfrom=atsec.com;
-	dkim=pass header.d=atsec.com header.i=@atsec.com header.a=rsa-sha256 header.s=mx header.b=eAZmG2AH;
-	arc=none smtp.remote-ip=5.9.19.185
-Received: from mx.atsec.com (mx.atsec.com [5.9.19.185])
+	dmarc=pass header.from=icloud.com;
+	spf=pass smtp.mailfrom=icloud.com;
+	dkim=pass header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=iEVjg52b;
+	arc=none smtp.remote-ip=57.103.89.155
+Received: from outbound.ci.icloud.com (ci-2005c-snip4-4.eps.apple.com [57.103.89.155])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 126EB606A320;
-	Tue,  1 Dec 2026 13:05:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 126EB606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=atsec.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=atsec.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18C17606A31A
+	for <linux-man@vger.kernel.org>; Tue,  1 Dec 2026 14:40:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18C17606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=icloud.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=icloud.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=atsec.com header.i=@atsec.com header.a=rsa-sha256 header.s=mx header.b=eAZmG2AH
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=atsec.com; s=mx;
-	t=1796130329; bh=CGNvAxCDM0UUmph2EHKSJG9vgGHeu7Mrv+btAb8UW9A=;
-	h=Date:To:Cc:From:Subject:From;
-	b=eAZmG2AHdvoqHnu/mBQSx9AwUDSvjCOUqW17vWNATQZc2LAdqc+YpLuAb1nkgtZmw
-	 Fg/7Dz8nsIwn3+3SlEha/sG8bOdqmgvEDwLjZ/mL0vcJ3iGOM3QAzMLVdLZGaNn7Uw
-	 mnd76cYssdscZvBCOWW3awdXMEcN4ILmDXBZfkUHCZWs/1RIHL39bZ0aazZ2a6zrAl
-	 d36sEYa4nNe2pzG+gdbhu3tZdn2+LPfvTu2Ez2CoYfIXcoj80jVzwAz2JIvFXI7JjR
-	 Si0MndxZLVj5RlOhRWvjXHeDL0nBKwa02WFEgv7TsHdE+F7Ho+7+I1atcp2bfMsNG/
-	 ZnX0dZgg2ekbA==
-Received: from localhost (localhost.localdomain [127.0.0.1])
-	by mx.atsec.com (Postfix) with ESMTP id 9FED6BBEEC9;
-	Tue,  1 Dec 2026 14:05:29 +0100 (CET)
-X-Virus-Scanned: Debian amavis at atsec.com
-Received: from mx.atsec.com ([127.0.0.1])
- by localhost (mx.atsec.com [127.0.0.1]) (amavis, port 10026) with ESMTP
- id Vqc9gCdqJjvv; Tue,  1 Dec 2026 14:05:29 +0100 (CET)
-Received: from [10.254.2.3] (hades.atsec.com [82.135.111.36])
-	by mx.atsec.com (Postfix) with ESMTPSA id 6993DBBD1B4;
-	Tue,  1 Dec 2026 14:05:29 +0100 (CET)
-Message-ID: <e5bf3143-20f3-4eff-80de-bff8d40ffd93@atsec.com>
-Date: Tue, 1 Dec 2026 14:05:28 +0100
+	dkim=pass (2048-bit key) header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=iEVjg52b
+Received: from outbound.ci.icloud.com (unknown [127.0.0.2])
+	by p00-icloudmta-asmtp-us-central-1k-100-percent-7 (Postfix) with ESMTPS id A0A5218001B1;
+	Tue, 01 Dec 2026 14:40:44 +0000 (UTC)
+X-ICL-RepId: 01a2320d-086a-7f44-af5d-0755f529bc9e
+Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=icloud.com; s=1a1hai; t=1796136045; x=1827672045; bh=8OZMvNpDtp28MFYJ0LLDs8nCAnWzkn2BJqW/6tcGX5Q=; h=Content-Type:From:Mime-Version:Date:Subject:Message-Id:To:x-icloud-hme; b=iEVjg52bW3ccZi5AE4S62rrB/8+B2YooCSy9KP6/dCrbxh5vG9UWRJ64QA7ZZMgq+nB5au1HsMC1jW5KsxiB/JZ/JmaH+Gc8OLoKgFrWlF8tRniV8VmPT/mEix4q0PyA9JMnZg8Qp+tjhp6EcgrE9vCeQ3nytamz9DSunT8kyThX7lNx3R0fykMsazWu6bk34nv9jvM4clxLKgHmJDWSjwTnXM05djN3r/t7kUNwTIFHBKxILr53JkqCq5GhSrdUesnkKaiN7kglP+yx/aGXhH6xht+rxJxHOlv7yOMFUb/dgGkUswVZGTbxbJwpPvzKuDvSqIUMd/bNVyb1AAHP7Q==
+Received: from smtpclient.apple (unknown [17.57.156.36])
+	by p00-icloudmta-asmtp-us-central-1k-100-percent-7 (Postfix) with ESMTPSA id 4DF4A180084C;
+	Tue, 01 Dec 2026 14:40:44 +0000 (UTC)
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
+From: fiizemanperez02@icloud.com
 X-Mailing-List: linux-man@vger.kernel.org
 List-Id: <linux-man.vger.kernel.org>
 List-Post: <mailto:linux-man@vger.kernel.org>
@@ -62,103 +54,50 @@ List-Subscribe: <mailto:linux-man+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-man+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-man+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Content-Language: en-US, de-DE
-To: Alejandro Colomar <alx+linux-man@kernel.org>
-Cc: linux-man@vger.kernel.org, linux-kernel@vger.kernel.org
-From: Raphael Bauer <raphael.bauer@atsec.com>
-Subject: sigwaitinfo.2: sigtimedwait() fails with EINTR, without a signal
- handler, when another thread accepts a process-directed signal
-Content-Type: multipart/signed; micalg=pgp-sha256;
- protocol="application/pgp-signature";
- boundary="------------kb0f2B2OPpVLxfFNPDyaHy0Q"
+Mime-Version: 1.0 (1.0)
+Date: Tue, 1 Dec 2026 08:40:31 -0600
+Subject: Re: Status of restoration of copyright statements to the man-pages source files?
+Message-Id: <4B5ADE6F-FC20-43A7-B85A-005CFA9D703A@icloud.com>
+Cc: aeb@cwi.nl, carlos@redhat.com, linux-man@vger.kernel.org,
+ vincent@vinc17.net
+To: alx@kernel.org
+X-Mailer: iPhone Mail (24B156)
+X-Authority-Info-Out: v=2.4 cv=Qt3LTlyd c=1 sm=1 tr=0 ts=6b0edc6c
+ cx=c_apl:c_pps:t_out a=2G65uMN5HjSv0sBfM2Yj2w==:117
+ a=2G65uMN5HjSv0sBfM2Yj2w==:17 a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10
+ a=x7bEGLp0ZPQA:10 a=USEUNg7xlNMA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=wbbCu9YnSpm8ZdSLOl1R:22 a=AAKO-It69yxVJjVG_j8g:22 a=efEzIF6mFrS9CXDtgdAA:9
+ a=CjuIK1q_8ugA:10
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDA1OCBTYWx0ZWRfXx5dmjWeoZ2Nb
+ rHs6j/WMiiprhE6ck1Ykkjm6NgKNfxbKSMqGjRS7p+VxXo8w6G1HRutcGglPb3hNfM2gBvC/tcb
+ 4n9nOxka417wH93K4RZcuG6R9qlyQ0k=
+X-Proofpoint-GUID: z2NFxvd4xyAWOxbnkYidEYGpwRMkAnj8
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDA1OCBTYWx0ZWRfXyyFBirla/mVR
+ bT8VC/qZou7PSLw8dHvczUlkXT5UQOSwtiK5kzQeRw1VodazTBgz344gaTNm+rlWL9N1pqt8jic
+ zgdTOyjcOBijLlKk2wtw9CnsAl0fgFWx0ImgbAkxkLZHg4jRP0IR86TXYBgr2scnBSwrmVKXWG5
+ lojDokN1q6qh0B+fMxUsvKEWEc84baB6Bqh0ZZkWmGDBqHDxm9C3xpYAYvXC0yPH5s18P9udjdY
+ M8ugoRX8zEQJwRlP2QMmPu/6RtqdzpeLoEyv66bXgQR2IVf2SgIHhKcHH7H/soz8KUOMAMiq/hL
+ 19lb/Sb6DWhJDmkrdFCI1wR75PBIvqlkjYT/O6JZdyaI8F5jc9Zs5TA3p1aOao=
+X-Proofpoint-ORIG-GUID: z2NFxvd4xyAWOxbnkYidEYGpwRMkAnj8
+X-JNJ: AAAAAAABEGsRoYI/vE6r8BmbHG7oCAfW0Pb06GM0tebv2BjxXcMKadFGqjqWLmJbdd2yff
+ wujpfAvx6Yaozm20qB3w8+2fU1pePIcovN6OCIRs2pXUUMEGchewzampTJpXvYHRp6PZ25
+ +pgpt8RRz/yagFvdDFixWiCYvZDDkBRkg1EOGI0LECbS4QfRKvfdMDiLznoqjzj7Qif4NQ
+ a1zUQ5EwfvueLVeg+WjG/7lIoFUUzBdWG0ZmnT8YrXuhGD2rqdSefrgeVELqBn591zg1sy
+ WizqDfQmVAV25BoQCKl4vOSWHJerHNHzxye1wJ0WlMA9u/DlBWIgJjjGUchjq0nT2pFiyQ
+ WCqk/tn0koADEeeHbM5HszR/v3OO/RLjNWqTuB6BDt+L4Q+oh84bxnYhc6B69bwlzD8LHd
+ PKBfXwcw3KpxOygZNMlcpDpSxQfsHxj+oYVe7LibpZUjr1icpQwxiZyXRGYgHr5Kh9urOD
+ biOMql67JTlWDVO50eAP8UIoJNHuzBk+QgIMc3VKEO9SGShqd+oFwtuU+mi9ehrn3oD+nP
+ tbsVIv2cNqJmBt+uixWRYC3SCd/9qtglZ4wg2JjR82B5UcmZEESxPdUSQjFJJ47LqF2+ED
+ 7LQfz95qVDrUUICC0LIrDlEW8ew0hvEqoSLFf8CDWq7i7NFBLx/MEiFkyDlqEwBdXcfbWE
+ OvqlxcniamPzlp/ffXWvmBXJnRq23WhHihkjEAwkzcIjG7EvUXvEI6HnR2Zhg+HLx+1qZq
+ JAwRJJKjNDuU7g5nVFUVN/ZdDrZnFQWVDp236H/cHZ7YzjfaDRxQDDCLTyPYFEE0FuC/WD
+ 4tnGkK6esIOjaR+6OkZWgT3VqnIF+i2usuveOPSz/jUvUq5leJVq1AA1DVpOdNaEWILRvL
+ FXOSPOZGH8yha0K9HJs6x0wr63QNVlkJ+TEBjhm8qE30ia183kAl+3QyZfn5KGvmufAvpi
+ d5eMbx0fuYQpOv4v5Kv48pnJPrRbYAk30EToklFbTzOraKGRRg0qr1il6BiIkV7eu6zxzg
+ 8VPZu3zKK9vUS6EVqPcdMAVl1LITVe3TwiQwfwBu4cp1PkO6QNPJJP89cdh0bZQ8L/qKiz
+ Y6BcvAl8eEWbybVuBoH0Lt7pCXqGpVXMOkBfOQtipfzD26cJH3QQJ9O3R4/SDq3WW9uFSf
+ KBDtjJSDOKMfDDWlrtIuO26A1vXthK/ksYVmH+kc7oBOCdxcmgYvDBoajEsv7d5bbV9RKd
+ pCI4+tll478=
 
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---------------kb0f2B2OPpVLxfFNPDyaHy0Q
-Content-Type: multipart/mixed; boundary="------------t4J5RI184xvGNvyIfz2GxaZm";
- protected-headers="v1"; hp="clear"
-Message-ID: <e5bf3143-20f3-4eff-80de-bff8d40ffd93@atsec.com>
-Date: Tue, 1 Dec 2026 14:05:28 +0100
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Content-Language: en-US, de-DE
-To: Alejandro Colomar <alx+linux-man@kernel.org>
-Cc: linux-man@vger.kernel.org, linux-kernel@vger.kernel.org
-From: Raphael Bauer <raphael.bauer@atsec.com>
-Subject: sigwaitinfo.2: sigtimedwait() fails with EINTR, without a signal
- handler, when another thread accepts a process-directed signal
-
---------------t4J5RI184xvGNvyIfz2GxaZm
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: base64
-
-SGkgQWxlamFuZHJvLA0KDQpXaGVuIHR3byB0aHJlYWRzIG9mIGEgcHJvY2VzcyB3YWl0IGlu
-IHNpZ3RpbWVkd2FpdCgpIGZvciB0aGUgc2FtZSBzaWduYWwgDQphbmQgdGhhdCBzaWduYWwg
-aXMgc2VudCB0byB0aGUgcHJvY2VzcyAoaGVyZSBieSBhbGFybSgpKSwgb25lIHRocmVhZCAN
-CmFjY2VwdHMgaXQsIGFuZCB0aGUgb3RoZXIgZmFpbHMgd2l0aCBFSU5UUiBhdCB0aGF0IHNh
-bWUgbW9tZW50IGluc3RlYWQgDQpvZiBmYWlsaW5nIHdpdGggRUFHQUlOIGF0IGl0cyB0aW1l
-b3V0LiBObyBzaWduYWwgaGFuZGxlciBpcyBpbnN0YWxsZWQuIA0KVGhlIEVJTlRSIGVudHJ5
-IGluIHNpZ3dhaXRpbmZvLjIgKHRoZSBwYWdlIGZvciBzaWd0aW1lZHdhaXQoMikpIG5hbWVz
-IA0Kb25seSBhIHNpZ25hbCBoYW5kbGVyIGFzIHRoZSBjYXVzZSwgYW5kIEkgZm91bmQgbm90
-aGluZyBlbHNlIGluIHRoYXQgDQpwYWdlIG9yIGluIHNpZ25hbCg3KSB0aGF0IGNvdmVycyB0
-aGlzIGNhc2UuIEkgcmVhZCB0aGlzIGluIG1hbi1wYWdlcyANCjYuMTMgYXMgaW5zdGFsbGVk
-OyB0aGUgY3VycmVudCBwYWdlIGluIG1hbi1wYWdlcy5naXQgaGFzIHRoZSBzYW1lIHdvcmRp
-bmcuDQoNCkkgY2FuJ3QgdGVsbCB3aGV0aGVyIHRoZSBwYWdlIG9yIHRoZSBrZXJuZWwgc2hv
-dWxkIGNoYW5nZSwgc28gSSdtIA0KY29weWluZyBMS01MLiBDb3VsZCB5b3UsIG9yIHNvbWVv
-bmUgb24gTEtNTCwgc2F5IHdoaWNoIGl0IGlzPw0KDQpSZXByb2R1Y2VyOiBib3RoIHRocmVh
-ZHMgYmxvY2sgU0lHQUxSTSBhbmQgd2FpdCBmb3IgaXQgd2l0aCBhIHRpbWVvdXQgb2YgDQoy
-LjUgczsgbWFpbiBjYWxscyBhbGFybSgxKS4NCg0KI2RlZmluZSBfR05VX1NPVVJDRQ0KI2lu
-Y2x1ZGUgPGVycm5vLmg+DQojaW5jbHVkZSA8cHRocmVhZC5oPg0KI2luY2x1ZGUgPHNpZ25h
-bC5oPg0KI2luY2x1ZGUgPHN0ZGlvLmg+DQojaW5jbHVkZSA8c3RyaW5nLmg+DQojaW5jbHVk
-ZSA8dGltZS5oPg0KI2luY2x1ZGUgPHVuaXN0ZC5oPg0KDQpzdGF0aWMgcHRocmVhZF9iYXJy
-aWVyX3QgYmFycmllcjsNCg0Kc3RhdGljIHZvaWQgKndhaXRlcih2b2lkICpuYW1lKQ0Kew0K
-ICAgICAgICAgc2lnc2V0X3Qgc2V0Ow0KICAgICAgICAgc3RydWN0IHRpbWVzcGVjIHRpbWVv
-dXQgPSB7IDIsIDUwMDAwMDAwMCB9OyAgICAgLyogMi41IHMgKi8NCiAgICAgICAgIGludCBz
-aWc7DQoNCiAgICAgICAgIHNpZ2VtcHR5c2V0KCZzZXQpOw0KICAgICAgICAgc2lnYWRkc2V0
-KCZzZXQsIFNJR0FMUk0pOw0KICAgICAgICAgcHRocmVhZF9iYXJyaWVyX3dhaXQoJmJhcnJp
-ZXIpOw0KICAgICAgICAgc2lnID0gc2lndGltZWR3YWl0KCZzZXQsIE5VTEwsICZ0aW1lb3V0
-KTsNCiAgICAgICAgIHByaW50ZigiJS02czogc2lndGltZWR3YWl0KCkgPSAlZCVzJXNcbiIs
-IChjaGFyICopIG5hbWUsIHNpZywNCiAgICAgICAgICAgICAgICBzaWcgPT0gLTEgPyAiLCBl
-cnJubyAiIDogIiIsIHNpZyA9PSAtMSA/IA0Kc3RyZXJyb3JuYW1lX25wKGVycm5vKSA6ICIi
-KTsNCiAgICAgICAgIHJldHVybiBOVUxMOw0KfQ0KDQppbnQgbWFpbih2b2lkKQ0Kew0KICAg
-ICAgICAgc2lnc2V0X3Qgc2V0Ow0KICAgICAgICAgcHRocmVhZF90IHRocmVhZDsNCg0KICAg
-ICAgICAgc2lnZW1wdHlzZXQoJnNldCk7DQogICAgICAgICBzaWdhZGRzZXQoJnNldCwgU0lH
-QUxSTSk7DQogICAgICAgICBzaWdwcm9jbWFzayhTSUdfQkxPQ0ssICZzZXQsIE5VTEwpOyAg
-ICAgLyogaW5oZXJpdGVkIGJ5IHRoZSANCnRocmVhZCAqLw0KDQogICAgICAgICBwdGhyZWFk
-X2JhcnJpZXJfaW5pdCgmYmFycmllciwgTlVMTCwgMik7DQogICAgICAgICBwdGhyZWFkX2Ny
-ZWF0ZSgmdGhyZWFkLCBOVUxMLCB3YWl0ZXIsICJ0aHJlYWQiKTsNCiAgICAgICAgIGFsYXJt
-KDEpOw0KICAgICAgICAgd2FpdGVyKCJtYWluIik7DQogICAgICAgICBwdGhyZWFkX2pvaW4o
-dGhyZWFkLCBOVUxMKTsNCiAgICAgICAgIHJldHVybiAwOw0KfQ0KDQpPdXRwdXQgb24gU1VT
-RSBMaW51eCBFbnRlcnByaXNlIFNlcnZlciAxNi4wIChrZXJuZWwgDQo2LjEyLjAtMTYwMDAw
-LjUtZGVmYXVsdCksIHRoZSBzYW1lIGluIGVhY2ggb2YgMTAgcnVuczsgYm90aCBsaW5lcyBh
-cHBlYXIgDQphZnRlciAxLjAgcywgYW5kIDE0IGlzIFNJR0FMUk06DQoNCm1haW4gIDogc2ln
-dGltZWR3YWl0KCkgPSAxNA0KdGhyZWFkOiBzaWd0aW1lZHdhaXQoKSA9IC0xLCBlcnJubyBF
-SU5UUg0KDQpXaXRob3V0IHRoZSBhbGFybSgxKSwgYm90aCB0aHJlYWRzIGZhaWwgd2l0aCBF
-QUdBSU4gYWZ0ZXIgMi41IHMuIEkgaGF2ZSANCm5vdCB0cmllZCBvdGhlciBrZXJuZWxzLg0K
-DQpUaGFua3MsDQpSYXBoYWVsIEJhdWVyDQo=
-
---------------t4J5RI184xvGNvyIfz2GxaZm--
-
---------------kb0f2B2OPpVLxfFNPDyaHy0Q
-Content-Type: application/pgp-signature; name="OpenPGP_signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="OpenPGP_signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-wsF5BAABCAAjFiEEeaInl3ge6z/oR4HyoaNQmSAV7DAFAmsOxhgFAwAAAAAACgkQoaNQmSAV7DB1
-XQ//URyw/062JJ6Dk24E16nPGzj1zEIsIoeSv1KSotzjUkT+hoX4V/nROhUcvs+DCuaSCz/f+SPF
-l8WQhbwy3rZRj7PLcrjdVbd+07NyLhX1B4tupUKrNVYgLTCRqJNQDD86hmNeCsOPLDJ5XUTwamdr
-J2oiOjuJ+fDe4egGztCe0i14iB6gzBh/dhLPEJWiyITDclfbXd0uJbnDWjr0f2rlJt32NyuxU4YR
-dooJHhyZmkhnbMOIORwkr5DIBD6YSfrFO6voDXmCTwq/Zk3gU9d1Os/LiTwfM+RHQDSHX+nLXBwC
-lgFKFnNwY/AS1JgjfQvYHHMNIJt10x27l2rqjdca1wo/JmqR74P+JJxlN7Utrq43NB5MPlnHfY07
-nKZx2ZFbN1/vJ65jCPx6Je9+HUFjRAQ1EN+z/W/R4ugO1mrnElMN7oXZsV/8UmoBUc/B8pqcjHnN
-C+ZU7TnR6wsvPsVIH5Tbyoi0BsEDQ1n50mnUq5sMsfsKFXR4FAzBjF7SW6DxbbluL7kt1zmW4rUl
-3rd2neZ25eEWJs0Oq4o7RJ2XELEbels3pSDMkt8vY+TsGugm+q5mZZc1pLbYWVaQAVAVWjrccrtd
-TwQTJy0qkHr5/0/6XQOc01eN/Nb7CPQsaIkUtuuLKusxkXbeHAfIWkxl0tOJx/qb9+mc0WtFsZe/
-dl0=
-=2ym3
------END PGP SIGNATURE-----
-
---------------kb0f2B2OPpVLxfFNPDyaHy0Q--
+AULA gob.mx
+Enviado desde mi iPhone
