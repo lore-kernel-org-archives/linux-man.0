@@ -1,56 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.16.66.31
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796167596;
-	b=llCVUrpwhsimIOMun/KWQy4sYdMCRHiXsE4WKzLXs/RCdTlLJgC5J9mzTYUbptp5H4zb
-	 pbESnNIPLkt0a4zN+1GT48Tizbc9al8NoEV9cnubxdz94yEMUwsqsZfkRzi2+xnBBvr9T
-	 7R1nWCT2I7idFYZISNN6kdsrDBUmmV2dKuEA5xPclEIVMuOgqfA0aeRj0F4kq8VTzB7Dh
-	 1WO6i4WezMnb1iqMAQNd9r3hHa1fMP0rKUSpKIQPeO8/VxAndYHReicqYf5tR5RWZqyPe
-	 Ilc4FlQlIxrHchOU86pvb1Uafnheb8/Cv6ioxrVf/pApN4rVMbSjzD5hQxg6CAt02OA==
+	t=1796254525;
+	b=WyrGpe602akDgrtRzd+Jtjpq3Ht1WrFbLKOOWOB1f7TYkKZzGeFuq1uskmL36Tyvsi+c
+	 yPt8Sn1zgeuZXZL3Mllv1e+ebYqGSIX02CVI74XBbko+GUPIZsEnLtGVuP39HW5ACocuy
+	 deiuiTi+DVd6RDXodOBEJMDiSoOBEtE3uCpQ4H+Jmhy0OzkHMBz6Qnvkboc9xhMHeqO9u
+	 ojpdbO/dwXenJH46xepmxLWcjir/zf+18IxjbhL/bVW15Mb4OZvyq30LBV/EkpSEQL+Ts
+	 Yudo1kCebh+vdpnKYFh7ramlSsw/ZPkfqn3gz6eIWHAGqlOC/9x3boMh7+23ONSRWcg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796167596;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=tYJEqGOPPLf45uxbumuTw+PaplRFrBLEghL8pGQHY8k=;
-	b=YYyt9Cx7ZNGHlaE1NppIQHXjRzpuwQCEWwlK+fht1Sxa2VTtpSjNW1fAhT5laiHV+uHv
-	 6co522vNk8g3IKnRpcz+IDAmx+vOScmfnm6QUPQ8qUbnhV46OFiBww9NV7CDquNx6irZs
-	 C1AfFOv3MEKgxsCOxfhagjp7oPI5mGRRihw9DqbUwaQISiP5WDv4x7ZM5Cn5NGfffw2Mx
-	 Jh8btd82cTn3a9JFZiVgWewseVZ5fVLogzTXvNbnznwAO8yIbojwytxRVFJhFhsfJhMyd
-	 D+zpUDobJPO2sW0Az9id/VD57Qno9oBZFs55uzKCyVlJg3Pk4whOXcIvFkoRvKCNb6A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796254525;
+	h=DMARC-Filter:Received:DKIM-Signature:Content-Transfer-Encoding:
+	 X-Listid:MIME-Version:List-Unsubscribe-Post:List-Unsubscribe:
+	 X-Ip-Auth:From:To:Subject:Message-ID:Date:Content-Type;
+	bh=+c3hsSJed0td+v+YNhzHV8dTk8edo8QQwueMDFYXLVg=;
+	b=T1xWaalyL3UFfDKoJOwUbOT094Y6201pl1UVY342woeINkAWNHM3XAlB/OeZ6y2oZiHs
+	 2bIh++j0daka5s13Pmguo6KGjUC/3FybbstAk8ED8X2MGrY3Qdjfy6t0O45YN02p8n8cO
+	 4SVOiVKXpw581An6fH3MXD6TCurFVr/Vp2yiS6jmYBXBDzZAZFo1q5mN6uYed1mbENPMJ
+	 I+lsbCovrFBnIirwRpdtJCJlCc648tpLixyd/72qoYiFepbApgwe3BPhEEf2W90KkBNc8
+	 xI6xj/xWcC6gS7PnwUG7JQhNqcbMamN8XqZ2JlAGBBegj4QZgDn2gMnTugCdIb9Qecw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="OnN4A9n/";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=knowledgelink-corp.jp;
+	spf=pass smtp.mailfrom=blh4s.4307087.manager.combzmail.jp;
+	dkim=pass header.d=trust.mailmsg.net header.i=@trust.mailmsg.net header.a=rsa-sha256 header.s=tps-dkim header.b="Dfinslx/";
+	arc=none smtp.remote-ip=160.16.66.31
+Received: from blh4s.4307087.manager.combzmail.jp (blh4s.4307087.manager.combzmail.jp [160.16.66.31])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C03CB606A320;
-	Tue,  1 Dec 2026 23:26:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A68E606A322
+	for <linux-man@vger.kernel.org>; Wed,  2 Dec 2026 23:35:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A68E606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=knowledgelink-corp.jp
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=blh4s.4307087.manager.combzmail.jp
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OnN4A9n/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 466531F000C1;
-	Tue,  1 Dec 2026 23:26:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796167596;
-	bh=tYJEqGOPPLf45uxbumuTw+PaplRFrBLEghL8pGQHY8k=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=OnN4A9n/s7mD4gRK7dtbGUNlJGotw9k2vsI7igwlrEjRidWFjOAL3kMQ+1pKCrysR
-	 kOvPn7moW+5QfRS2OC32yb/pV6IE3qCWBPTORjqWK52v0Ch74A+XvgJZT8zZLyayoE
-	 ahQHsbfU5g1QuuXuiVsCeNXCyyrTpVbi1+wW8EBC6b+lwCA5Y0KLK79tGzBdnLhwFp
-	 l4AfH6LZVs11QcTn0t1hfqag0QH+fMtPU3hgVMC+pWVXFQuUlKNVPJDENoZ/vuY3BK
-	 oGwYK3SBXMpPyVKcijJrP6mAK/zlmw7y9cDRwlfwYtpoI+oxnMjs5Mw8zUFQVxkB78
-	 eXmDwEPsRoBnw==
-Date: Wed, 2 Dec 2026 00:26:30 +0100
-From: Alejandro Colomar <alx+linux-man@kernel.org>
-To: Raphael Bauer <raphael.bauer@atsec.com>
-Cc: linux-man@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Oleg Nesterov <oleg@redhat.com>, Tejun Heo <tj@kernel.org>, 
-	Matt Fleming <matt.fleming@linux.intel.com>, "Eric W. Biederman" <ebiederm@xmission.com>, 
-	Arnd Bergmann <arnd@arndb.de>, Thomas Gleixner <tglx@kernel.org>, 
-	Peter Zijlstra <peterz@infradead.org>
-Subject: Re: sigwaitinfo.2: sigtimedwait() fails with EINTR, without a signal
- handler, when another thread accepts a process-directed signal
-Message-ID: <aw9WCJ0-HQBfwM_c@devuan>
-References: <e5bf3143-20f3-4eff-80de-bff8d40ffd93@atsec.com>
+	dkim=pass (2048-bit key, unprotected) header.d=trust.mailmsg.net header.i=@trust.mailmsg.net header.a=rsa-sha256 header.s=tps-dkim header.b=Dfinslx/
+Received: by blh4s.4307087.manager.combzmail.jp (ESMTPstandard, from userid 0)
+	id 4jfvJ550hCz1V; Wed,  2 Dec 2026 23:35:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=trust.mailmsg.net;
+ h=Content-Type: Date: Message-ID: Subject: To: From: List-Unsubscribe:
+ List-Unsubscribe-Post: MIME-Version: Content-Transfer-Encoding: from:
+ sender: sender: reply-to: reply-to: subject: date: message-id: to: cc: cc:
+ bcc: bcc: mime-version: content-type: content-transfer-encoding:
+ content-id: content-id: content-description: content-description:
+ resent-date: resent-date: resent-from: resent-from: resent-sender:
+ resent-sender: resent-to: resent-to: resent-cc: resent-cc:
+ resent-message-id: resent-message-id: in-reply-to: in-reply-to:
+ references: references: list-id: list-id: list-help: list-help:
+ list-unsubscribe: list-unsubscribe-post: list-subscribe: list-subscribe:
+ list-post: list-post: list-owner: list-owner: list-archive: list-archive;
+ q=dns/txt; s=tps-dkim; t=1796254422; x=1796283222;
+ bh=+c3hsSJed0td+v+YNhzHV8dTk8edo8QQwueMDFYXLVg=;
+ b=Dfinslx/DUQBYxWN06avoVQ6LCIYkPc2667b/uUen2KCiVIxdM3UB6LYp9OGWHR3yLQfcEuQG
+ bao8Zfz7lHbiL9Bk2VjlWlm4GGoSPS1M4VEWPyl4hAoSLDdfLXq57aFWWOUozprKVibP5/uVON3
+ vJOs0BtTmhkOLEshlrcPj/0RkedsnfCHWbeRt1fp0ytwmahA4OPZv9tuEW5lsUGzkpFfdJkSdKW
+ PHfA2nQY1WeVIhJLFjfmHrsnsFUkiBgY/HY+uSv38fKXIWZp//doWEiSPfeKFJiK019EMfy079V
+ oEMuxlj//x5jJQBfWcX0ZcYT8aTYT3Hfbt+esHkJZYVw==
+Content-Transfer-Encoding: base64
+X-Listid: Publication-627314e62ed443fdb840897e4608e4a2
 X-Mailing-List: linux-man@vger.kernel.org
 List-Id: <linux-man.vger.kernel.org>
 List-Post: <mailto:linux-man@vger.kernel.org>
@@ -60,161 +65,64 @@ List-Unsubscribe: <mailto:linux-man+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-man+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="sokndyeyzrko7nmy"
-Content-Disposition: inline
-In-Reply-To: <e5bf3143-20f3-4eff-80de-bff8d40ffd93@atsec.com>
+List-Unsubscribe-Post: List-Unsubscribe=One-Click
+X-Ip-Auth:
+ 1d0u26fb9na0a7e7a7aa782dfbfce979d88x2a83b7fb0a55idc1f97cl-281b4df2278f
+From: =?UTF-8?B?56We55Sw772c5LiA6Iis56S+5Zuj5rOV5Lq644OK?=
+ =?UTF-8?B?44Os44OD44K444Oq44Oz44Kv?= <info@knowledgelink-corp.jp>
+To: linux-man@vger.kernel.org
+Subject: =?UTF-8?B?56S+6ZW344Gu5Lya56S+44Gu44CM44Ko44O844K5?=
+ =?UTF-8?B?44CN44CB44GE44Gk6L6e44KB44G+44GZ44GL77yf?=
+ =?UTF-8?B?44CQ57WM5Za26ICF6ZmQ5a6a44K744Of44OK44O8?= =?UTF-8?B?44CR?=
+Message-ID: <3nAuH2V1BkhPaBATpx9lYW-1796254359870@knowledgelink-corp.jp>
+Date: Wed, 02 Dec 2026 23:32:39 +0000
+Content-Type: text/plain; charset=utf-8
 
-
---sokndyeyzrko7nmy
-Content-Type: text/plain; protected-headers=v1; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-From: Alejandro Colomar <alx+linux-man@kernel.org>
-To: Raphael Bauer <raphael.bauer@atsec.com>
-Cc: linux-man@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Oleg Nesterov <oleg@redhat.com>, Tejun Heo <tj@kernel.org>, 
-	Matt Fleming <matt.fleming@linux.intel.com>, "Eric W. Biederman" <ebiederm@xmission.com>, 
-	Arnd Bergmann <arnd@arndb.de>, Thomas Gleixner <tglx@kernel.org>, 
-	Peter Zijlstra <peterz@infradead.org>
-Subject: Re: sigwaitinfo.2: sigtimedwait() fails with EINTR, without a signal
- handler, when another thread accepts a process-directed signal
-Message-ID: <aw9WCJ0-HQBfwM_c@devuan>
-References: <e5bf3143-20f3-4eff-80de-bff8d40ffd93@atsec.com>
-MIME-Version: 1.0
-In-Reply-To: <e5bf3143-20f3-4eff-80de-bff8d40ffd93@atsec.com>
-
-Hi Raphael,
-
-> Date: 2026-12-01 14:05:28+0100
-> From: Raphael Bauer <raphael.bauer@atsec.com>
->
-> Hi Alejandro,
->=20
-> When two threads of a process wait in sigtimedwait() for the same signal =
-and
-> that signal is sent to the process (here by alarm()), one thread accepts =
-it,
-> and the other fails with EINTR at that same moment instead of failing with
-> EAGAIN at its timeout. No signal handler is installed. The EINTR entry in
-> sigwaitinfo.2 (the page for sigtimedwait(2)) names only a signal handler =
-as
-> the cause, and I found nothing else in that page or in signal(7) that cov=
-ers
-> this case. I read this in man-pages 6.13 as installed; the current page in
-> man-pages.git has the same wording.
->=20
-> I can't tell whether the page or the kernel should change, so I'm copying
-> LKML.
-
-I have CCd a few people that have been involved in implementing
-sigtimedwait(2) --according to git-blame(1)--.
-
-> Could you, or someone on LKML, say which it is?
-
-I don't know much about this API, so can't answer.  But unless someone
-considers this a bug, I guess we should document what happens at the
-moment (it's good to CC them just in case).
-
-Would you mind preparing a patch for the manual page?
-
->=20
-> Reproducer: both threads block SIGALRM and wait for it with a timeout of =
-2.5
-> s; main calls alarm(1).
->=20
-> #define _GNU_SOURCE
-> #include <errno.h>
-> #include <pthread.h>
-> #include <signal.h>
-> #include <stdio.h>
-> #include <string.h>
-> #include <time.h>
-> #include <unistd.h>
->=20
-> static pthread_barrier_t barrier;
->=20
-> static void *waiter(void *name)
-> {
->         sigset_t set;
->         struct timespec timeout =3D { 2, 500000000 };     /* 2.5 s */
->         int sig;
->=20
->         sigemptyset(&set);
->         sigaddset(&set, SIGALRM);
->         pthread_barrier_wait(&barrier);
->         sig =3D sigtimedwait(&set, NULL, &timeout);
->         printf("%-6s: sigtimedwait() =3D %d%s%s\n", (char *) name, sig,
->                sig =3D=3D -1 ? ", errno " : "", sig =3D=3D -1 ?
-> strerrorname_np(errno) : "");
->         return NULL;
-> }
->=20
-> int main(void)
-> {
->         sigset_t set;
->         pthread_t thread;
->=20
->         sigemptyset(&set);
->         sigaddset(&set, SIGALRM);
->         sigprocmask(SIG_BLOCK, &set, NULL);     /* inherited by the thread
-> */
->=20
->         pthread_barrier_init(&barrier, NULL, 2);
->         pthread_create(&thread, NULL, waiter, "thread");
->         alarm(1);
->         waiter("main");
->         pthread_join(thread, NULL);
->         return 0;
-> }
->=20
-> Output on SUSE Linux Enterprise Server 16.0 (kernel
-> 6.12.0-160000.5-default), the same in each of 10 runs; both lines appear
-> after 1.0 s, and 14 is SIGALRM:
->=20
-> main  : sigtimedwait() =3D 14
-> thread: sigtimedwait() =3D -1, errno EINTR
-
-Thanks!  Please keep this reproducer in the commit message of the patch,
-if you send one.  (Indent it so that git(1) doesn't consider the
-'#include' lines to be comments.)
-
-
-Have a lovely night!
-Alex
-
->=20
-> Without the alarm(1), both threads fail with EAGAIN after 2.5 s. I have n=
-ot
-> tried other kernels.
->=20
-> Thanks,
-> Raphael Bauer
-
-
-
-
---=20
-<https://www.alejandro-colomar.es>
-
---sokndyeyzrko7nmy
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQIzBAABCgAdFiEES7Jt9u9GbmlWADAi64mZXMKQwqkFAmsPV6UACgkQ64mZXMKQ
-wqmD8Q/+Jbr73PbPKCI1E6Bk9KLNNYmU6i+NdhEehsqZ2C9Xcms6ncLhKFPqB2sc
-OQHqE0eMSYghr3f+J8W/d6s0IxEPR5CSo2zMJJS5zVN+HJNo+reH2YaHWVtwjDpG
-Fc6yRV1tBYGh7bdHAYOsUiWj3hlXceAQ/czDcsXiB9hHmJ/ctASWf76SZaImiNfS
-MM33xe3xz3vh3PQpn3AwT1k5eHSXUewS7Bo+0if6hxDT4gpntwzg4uAIAt8sjBB7
-OJ5sIKzc01pq9Veegv8O2SVmZXwRatfA1GZmbOKJ4OUCYnlAuYvYEJNm0hb9DnMY
-PjpJJYMCAgoTixbUx5KaiZcU4nQKk2J0bw+8OqBEZ+rH33VDNcGpS0NbrZqsbvVb
-FMT8rH/ZNa5EyPqqg4/o+keL1PTbBar344QAn7tYF7394716cBFU+V7lCVho/f3b
-PcAyQCZp+CJprYeOMram75gb7S2a8dyzem3StRDpaHVHZ5rxdLe+UvfmQ1ULEKp8
-rc2wbvoCW8JL2bgdfmltiZ/xXC4vK2Tn+iw/wpoLE69KbPlakg5SV74kCcyJjpr5
-dWy83Q/2X8REuf5T8OjEny+qOL2KkyGa02s3X6iWrdC8gMY/JJJTcVrf8y0IPtKI
-z25TJ99D42lCOq534W0DngboIgjwn8CT/SH1qOjEBFHTf+wi4pk=
-=/lvh
------END PGP SIGNATURE-----
-
---sokndyeyzrko7nmy--
+44CACuOAgOODq+ODvOODq+OCkuaxuuOCgeOBn+OCieOAgeekvuWToeOBr+i+nuOCgeOCi+OBqeOB
+k+OCjeOBiwrjgIDjgIzov7fjgo/jgarjgY/jgI3jgarjgaPjgZ/jgIIK44CACuOAgOOBk+OCjOOB
+vuOBp+OBqzQsODAw56S+5Lul5LiK44G444Gu5pSv5o+044GL44KJ5YiG44GL44Gj44GfCuOAgArj
+gIDigJzlh6HkurrigJ3jgpLluLjli53pm4blm6PjgavlpInjgYjjgosK44CA44Or44O844Or44Gu
+44Gk44GP44KK5pa544KSCuOAgArjgIDmrKHjga7mnJ3npLzjgYvjgonlrp/ot7XjgafjgY3jgovl
+vaLjgacK44CA5YiG44GL44KK44KE44GZ44GP5LiB5a+n44Gr44GK5Lyd44GI44GX44G+44GZ44CC
+CgrilI/igKYgT3ZlcnZpZXcg4oCm4oCm4oCm4oCm4oCm4oCm4oCm4oCm4oCm4oCm4oCm4oCm4oCm
+4oCm4oCm4oCm4pSTCuOAgArjgIDjgIzjgYLjgYTjgaTjgYzovp7jgoHjgZ/jgonjgIHjgYbjgaHj
+ga/lm57jgovjga7jgYvvvJ/jgI0K44CACuOAgOOAgOOCqOODvOOCueOBq+mgvOOCieOBmuKAnOWH
+oeS6uuKAneOCkgrjgIDjgIDluLjli53pm4blm6PjgavlpInjgYjjgovjg6vjg7zjg6vjga7jgaTj
+gY/jgormlrkKCuOAgOOAgOOAgOOAgOOAgOOAgOOAgOOAgOKAleKAleKAlQrjgIDjgIDml6XjgIDm
+mYLjgIAxMuaciDnml6XvvIjmsLTvvIkxMzowMC0xNTowMArjgIDjgIDjgIDjgIDjgIDjgIAxMuac
+iDIz5pel77yI5rC077yJMTM6MDAtMTU6MDAK44CA44CA44CA44CA44CA44CA4oC75YaF5a6544Gv
+5ZCM44GY44Gn44GZ44CCCuOAgArjgIDjgIDkvJrjgIDloLTjgIBab29t54Sh5paZ6ZaL5YKs77yP
+5a6a5ZOhMTAw5ZCNCuOAgOOAgOS6i+WLmeWxgOOAgOODiuODrOODg+OCuOODquODs+OCr+OCu+OD
+n+ODiuODvOeqk+WPowrjgIAK44CA44CA6Kmz57Sw44Gv44GT44Gh44KJCuOAgOOAgGh0dHBzOi8v
+a25vd2xlZGdlLWNvLmpwL3J1bGUvCgrilJfigKbigKbigKbigKbigKbigKbigKbigKbigKbigKbi
+gKbigKbigKbigKbigKbigKbigKbigKbigKbigKbigKbigKbigKbilJsK44CACuOAgArjgIDlpJrj
+gY/jga7npL7plbfjgajjgYroqbHjgZfjgZnjgovkuK3jgacK44CA44GT44Gu44KI44GG44Gq44GK
+5oKp44G/44KS44KI44GP5Ly644GE44G+44GZ44CCCuOAgArjgIDjgIDjg7vjgqjjg7zjgrnjgYzo
+vp7jgoHjgZ/jgonjgIHlo7LkuIrjgYzlpKfjgY3jgY/okL3jgaHjgosK44CA44CA44O75pyd56S8
+44Gr6YGF44KM44Gm44GP44KL56S+5ZOh44GM44GE44Gm44KC44CB6Kqw44KC5L2V44KC6KiA44KP
+44Gq44GECuOAgOOAgOODu+WQjOOBmOODn+OCueOBq+OAgeavjuWbnuiqrOaVmeOAguOBneOBruW+
+jOOAgeiHquW3seWrjOaCquOBq+OBquOCiwoK44CA56CU5L+u44KC44CB44Kv44Os44OJ44KC44CB
+6KmV5L6h5Yi25bqm44KC6Kmm44GX44Gf44CCCuOAgOOBneOCjOOBp+OCguaUueWWhOOBr+e2muOB
+i+OBmuOAjOe1kOWxgOOBr+S6uuasoeesrOOBquOBruOBi+OAjeOBqOaEn+OBmOOBpuOBhOOCi+OA
+ggrjgIAK44CACuOAgOOBneOCk+OBquOBiuaCqeOBv+OCkuino+axuuOBl+OAgeaIkOaenOOCkueU
+n+OBv+WHuuOBmeS8muekvuOBq+S4gOWkieOBleOBm+OCiwrjgIDmnKzos6rjgpLjgaTjgYTjgZ/j
+gIHjg6vjg7zjg6vjgaXjgY/jgorjgpLjgYrkvJ3jgYjjgZfjgb7jgZnjgIIKCuOAgArigJUg44K7
+44Of44OK44O844Gn5b6X44KJ44KM44KL44GT44GoIOKAlQoK44CA44O744Or44O844Or44KS5aKX
+44KE44GZ44Go56S+5ZOh44Gv6L6e44KB44KL44Gu44GL77yf44G444Gu562U44GICuOAgOODu+OA
+jOWnv+WLouOBruODq+ODvOODq+OAjeOBruaxuuOCgeaWuQrjgIDjg7vjgIzlrozlhajntZDmnpzj
+gI3jga7mjIfnpLrjgavmm7jjgY3mj5vjgYjjgovmlrnms5UK44CA44O744Ko44Op44O85pmC44Gr
+5LiK5Y+444GM44GL44GR44KL44CM5LiA6KiA44CNCuOAgArjgIAK44CA44GE44Ga44KM44KC44CB
+57+M5pel44Gu5pyd56S844GL44KJ6Kmm44GX44Gm44GE44Gf44Gg44GR44KL5YaF5a6544Gn44GZ
+44CCCuOAgArjgIDoh6rnpL7jga7ntYTnuZTjgavluIzmnJvjgpLmjIHjgaTjgZ/jgoHjga7msJfj
+gaXjgY3jgpLlvpfjgonjgozjgosK44CA5YaF5a6544Go44Gq44Gj44Gm44GK44KK44G+44GZ44Gu
+44Gn44CB44Gc44Gy44GU6KaW6IG044GP44Gg44GV44GE44CC44CACuOAgArjgIAKXy9fL18vXy9f
+L18vXy9fL18vXy9fL18vXy9fL18vXy9fL18vXy9fL18vXy9fLwoK44CA5LiA6Iis56S+5Zuj5rOV
+5Lq644OK44Os44OD44K444Oq44Oz44KvCuOAgOadseS6rOmDveWNg+S7o+eUsOWMuuelnueUsOWw
+j+W3neeUujEtOC0zCuOAgOOCu+ODn+ODiuODvOeqk+WPo++8mjAzLTUyNTYtNzYzOAoK4oCm4oCm
+4oCm4oCm4oCm4oCm4oCm4oCm4oCm4oCm4oCm4oCm4oCm4oCm4oCm4oCm4oCm4oCm4oCm4oCm4oCm
+4oCm4oCm4oCm4oCm4oCmCuOAgOODoeODvOODq+ahiOWGheOBjOS4jeimgeOBquaWueOBq+OBr+OB
+lOi/t+aDkeOCkuOBiuaOm+OBkeOBl+OBvuOBl+OBpgrjgIDlpKflpInnlLPjgZfoqLPjgZTjgZbj
+gYTjgb7jgZvjgpPjgIIK44CA44GK5omL5pWw44Gn44GZ44GM5LiL6KiYVVJM44KI44KK5omL57aa
+44GN44KS44GK6aGY44GE6Ie044GX44G+44GZ44CCCuOAgArjgIDphY3kv6Hjga7op6PpmaTkvp3p
+oLzjga/jgZPjgaHjgokK44CAaHR0cHM6Ly9mYy1rbm93bGVkZ2VsaW5rLWNvcnAuanAvbWFpbC8K
+Cl8vXy9fL18vXy9fL18vXy9fL18vXy9fL18vXy9fL18vXy9fL18vXy9fL18vXy8K
