@@ -1,74 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=166.70.13.231
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796404450;
-	b=sDQqFVKeoU5/HPEpFNwxC12kxcZplKlcAou7gnd7qovfkJd9V7VTyl73xy12vOyMrDGo
-	 vovbaCsS5Thw70IRAZMH+VMHAkhRbvOAWCBCZ626OmsxEePtV7mkXc9ldwTaxBxG4jTVb
-	 /+ZtSDLJ6+KZoxW6H1IcIO0o9CQoVMMxqj3FQxT18WAqGfTPiLeZ6KRTdZbb65MSMFjJB
-	 pVu6yMd2ApAHYYyxIney7dqc5hzwnyUPozI5h6Beqss/yMuTqYrfFZOHYdbGI6zqZMuIM
-	 XemMlwGpJnw51mVqk3Kd2p3TzsR6nGlq9URKuUDVhw+oP6n9zmuJHFhm8f2vJpzlfPg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796404450;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:In-Reply-To:
-	 References:Date:Message-ID:User-Agent:MIME-Version:Content-Type:
-	 X-XM-SPF:X-XM-AID:X-Spam-Checker-Version:X-Spam-Level:X-Spam-Status:
-	 X-Spam-Report:X-Spam-DCC:X-Spam-Combo:X-Spam-Relay-Country:
-	 X-Spam-Timing:Subject:X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:
-	 X-SA-Exim-Mail-From:X-SA-Exim-Scanned;
-	bh=hbRhfADEps+vSSrpdLvyPOGzZMmE6CFw4TWBskedTKo=;
-	b=j+n/w9PM/ZAmB0ql4I/grvcFmYhPc25jRN+BS03pKuKjGx2dKN5Cqsm3JaS01rMS2kMx
-	 cVW8x6t3E0vfYhX3NsfO9Y9iUnLH6l/0SgHKrJpxqiW+T11C6BWtg0FhXk7qcfF1CUDej
-	 Aw6umaEXXhSTjQ63Msg/Roh9MiUUhYktYMsAViM4tiasr03f7UTg3ybj6mG7NTfMRShN6
-	 NcZqiiEjc9cNnvnBmWDoGQviND8Ng5cXZG7xBMe+tBGR9P7EalcQhgkUiq9aZ19TL0T1q
-	 kGmQXUugzp0ef75I/+R1hAfUXNWcOujhjO0o2Gnn/kAas64I+1ECSc4gxTasNDpVyqw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=xmission.com;
-	spf=pass smtp.mailfrom=xmission.com;
-	dkim=pass header.d=xmission.com header.i=@xmission.com header.a=rsa-sha256 header.s=xmission header.b=caBgNGZk;
-	arc=none smtp.remote-ip=166.70.13.231
-Received: from out01.mta.xmission.com (out01.mta.xmission.com [166.70.13.231])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.175
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796408675;
+	b=mQbny+/IK7sdgHfCCsXZmRpnh1HxtLCp1jxgEuara2YEAPrKxDF3iJ3rsY4xXJTN5yVp
+	 g39MFi8QDyvj1aAu5e6886+xNBzl8Pqm7Vu8yoAu+IeB5Z+WkG/PlmtnS4l+89gZ/3/fP
+	 qHXAjLasn+xN5v/s/ZZAg2VEVxN0K5j7Gr468rlbmcv0/1QgeiYCeLFpa9FerlMNYS/ZN
+	 aaAmwofRc2PcIHNjlEE4KN8nyjnbIly6yZBGsa2q+hCuB/G1c9swHhg4gt/X6sLlI+dMf
+	 sZqVS3SjWaotU0Vxschisf6p7cbbfda8YRjixK6KTOlm88rIIWxvvfWwKBK3cX8rEgQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796408675;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
+	bh=QjG15UZK63Uv5572r77XBAxq2Ehv1wnrn0yj5GHfxvc=;
+	b=30UgCs69EV4nDvUH6VtGVjGd/dVm64GJxa/fpDDmzKLOH/nVMBu4HwEOtZBdDTpVaxS4
+	 NywRpA6SzjOmfK0M2hxXZTg7f6cEbakjQ3Hl/KLmyK1t007saDMdZrZdWOBPl0O/D/5IZ
+	 q2FJD5Ze9glra5g1/XbSsE6b3ep0pSY6uxByRWWdekUC6cN5e2kMcp/Rx9EY2JE38rBrD
+	 tnc4LKLPH6N3I6BYt0vCMRniDxU3u8w0u6ibh8FoAHjEc5SS0Ie4l3faMnlJj17vEIpHh
+	 rGT+7xnnG5rFJtFrGTlDnJREPKiNNsMZvqYNXRtA/u247rYbAIHv71AkyhHA+MzY42g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IpqjRgW2;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.175
+Received: from mail-lj1-f175.google.com (mail-lj1-f175.google.com [209.85.208.175])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57D8C606A338;
-	Fri,  4 Dec 2026 17:14:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57D8C606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=xmission.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xmission.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A018606A32F
+	for <linux-man@vger.kernel.org>; Fri,  4 Dec 2026 18:24:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A018606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=xmission.com header.i=@xmission.com header.a=rsa-sha256 header.s=xmission header.b=caBgNGZk
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=simple/simple; d=xmission.com;
-	 s=xmission; h=Subject:Content-Type:MIME-Version:Message-ID:Date:References:
-	In-Reply-To:Cc:To:From:Sender:Reply-To:Content-Transfer-Encoding:Content-ID:
-	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
-	:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Subscribe:
-	List-Post:List-Owner:List-Archive;
-	bh=fIrtKH4FyNzgnLS3GHqtb/ZSwB4uG4Ae1VrybeuLoqs=; b=caBgNGZkE9z9qrHENdERSqWZD6
-	CVQYREZGc/1eeuVrxUcmQp//Q5V3bFyMjML3qEMM6wrXJTuHXXAZqDRq7KOu5ZUOsXjznESPtnXgM
-	ADu2332m+WAlyEj6d8MAF+xlWXqni1kN/j/qrCzMM2Fbb9QCMOFGdwdsJZTknyiSyRPs=;
-Received: from in01.mta.xmission.com ([166.70.13.51]:53586)
-	by out01.mta.xmission.com with esmtps  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.93)
-	(envelope-from <ebiederm@xmission.com>)
-	id 1xZWrD-00DHTW-2v; Fri, 04 Dec 2026 10:14:03 -0700
-Received: from ip72-198-196-98.om.om.cox.net ([72.198.196.98]:33476 helo=email.froward.int.ebiederm.org.xmission.com)
-	by in01.mta.xmission.com with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.93)
-	(envelope-from <ebiederm@xmission.com>)
-	id 1xZWrB-00FKif-VK; Fri, 04 Dec 2026 10:14:02 -0700
-From: "Eric W. Biederman" <ebiederm@xmission.com>
-To: Alejandro Colomar <alx+linux-man@kernel.org>
-Cc: Raphael Bauer <raphael.bauer@atsec.com>,  linux-man@vger.kernel.org,
-  linux-kernel@vger.kernel.org,  Oleg Nesterov <oleg@redhat.com>,  Tejun
- Heo <tj@kernel.org>,  Matt Fleming <matt.fleming@linux.intel.com>,  Arnd
- Bergmann <arnd@arndb.de>,  Thomas Gleixner <tglx@kernel.org>,  Peter
- Zijlstra <peterz@infradead.org>
-In-Reply-To: <aw9WCJ0-HQBfwM_c@devuan> (Alejandro Colomar's message of "Wed, 2
-	Dec 2026 00:26:30 +0100")
-References: <e5bf3143-20f3-4eff-80de-bff8d40ffd93@atsec.com>
-	<aw9WCJ0-HQBfwM_c@devuan>
-Date: Fri, 04 Dec 2026 11:13:55 -0600
-Message-ID: <87a4mlezos.fsf@email.froward.int.ebiederm.org>
-User-Agent: Gnus/5.13 (Gnus v5.13)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IpqjRgW2
+Received: by mail-lj1-f175.google.com with SMTP id 38308e7fff4ca-3ae1fd4252fso13235821fa.0
+        for <linux-man@vger.kernel.org>; Fri, 04 Dec 2026 10:24:35 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796408673; cv=none;
+        d=google.com; s=arc-20260327;
+        b=V3WFB6c4CQpkzQSYot+9uUF1eG1S5xPzL1XJPtBymBjm6dWE7fSnYyySNln79OC4UB
+         RDNHT2azxDVNSeK8yIuuC2hVI8h23IM4+6yZDuXrJNKOIl5/yII8LfhbRWiDqM2ShAnt
+         +koV0Jkia/xQ0kSF1q/0wYmlLEOBWZ8UKNl0QuFK4S0UqUEUt2xz35G7TUeuH9V3KCmE
+         okFbM5uvAVblKPPNf6D8CQc4mCqrSpgd3eJaQp4R2e6I8TqOLLNym/EIx2fRzHe0wMGK
+         OyyJLN1kfn+vPDY6Hknf1hVfLKkgnjn2RNSu6F6MIO3XC1bmUxbSgqgi+/fOTfzX8O5H
+         9AXA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=QjG15UZK63Uv5572r77XBAxq2Ehv1wnrn0yj5GHfxvc=;
+        fh=HQrAeJGtoj0mrk18UcVkFyZbpURbuUn9DSibLkpCvQs=;
+        b=SJJlm8UEH/b4jUyLnXYF7cY0fExU6WIvw9jDBjYVNWOJNVxThs23b4hZUeEY4Wlc2c
+         KiUiNlrIJ/ARbeyGkb+9Eg3EYFuydPCBbxHaxoKNZmdi7Tvy8DRAFI6TERGij8m/sPJ/
+         4AgsB2Vsan44hFNsw/yoXnOWHpxNlqOUUK/h7xdZC0aDJhYdvIqRft5aBdk440PP6A23
+         aI0kuGcx28ZljuHR6toD/cw9n3U7Pnajsn1W0FTcUQO7vztjEMlDObTdPmVpmgFc0sUV
+         9y37H8JSFdOPDVQUMVbbitTHNiiNLotWzHJrlcvnRMvTfqh8o4pZvhxo62xaSsIs/PJg
+         YL0g==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796408673; x=1797013473; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=QjG15UZK63Uv5572r77XBAxq2Ehv1wnrn0yj5GHfxvc=;
+        b=IpqjRgW2njwxd2xZbJKf+AJLJrIbO6ZEvrlcuCsAS08UolpD9nKnlWm16AhMQLMyHY
+         SgdpSmqF0dtVSy+iNfxybCMkKxO/Ut4Mfx8x0u3up2mguV/g7YkBEugThPNUSqtFLG3l
+         tQXeLJx/UylyuyXyM6rOIYJtx3Yfx/9T8MEY/XbqbAmAR9PgefxqnV0dN1IMqA3NkW7D
+         xQzy5OVFaiqabs+dOVg605NZ/0T4WvAuSqIdyscN9rWtMbZkdk13b/qSn2lXH+ip2Cnr
+         NlNXgCIzLx5xSPHi/eLIpr7yGvUwfs+r7KihTs5JXu5RMtVFgRfffFZMc29qiquwcPnB
+         vsHw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796408673; x=1797013473;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=QjG15UZK63Uv5572r77XBAxq2Ehv1wnrn0yj5GHfxvc=;
+        b=bDRt6XPgxAG9ULDimiLl85PNyl5IMuUSTPmlwRIbf/YGzW/jqTZOEHoiXMNQssFZ4U
+         ByUnqw9BSzvNHWjmqldnTYsdDqXgosjy0lAgiurQ8KoQ506L8qL0FizPE9EydIls3mDP
+         KlLvwXo21hYwXpMVSIPCkAQ3LlPwCLyLoaUpSRof7FDNisLzCBY0p3CReg0edCBYKjok
+         6qyPnglsK454ZeSoPrN5eGKXqsAWfPO1oI1y9P63UlFgb4tCy6F1kjjE+Kf9fSo0uNNl
+         mlmHh9HBiHQdUXQn1KCq5tIQLWjpCSMYeHovZfHBRvwIFFHZLy2g5OI1oiFJYXFRg8Fh
+         ukMw==
+X-Gm-Message-State: APuU4Z9zZHyIbPIaITVURrBxiZNmcwEpYIZH86oBwgwHtAIEt6i3NAAk
+	0Wg7N3erKIPpLzX6HyI+IGPzGRR6UPZ02sLWcSZIcn+dsznaurk6ciw72MI33Giptbx85uQGdsH
+	Vzdpop4jdh4WbTOcJE2VPs+NAsnvz4UP01MZy
+X-Gm-Gg: AZFdTZef4km8Zos3CGzlhPTnr5ljQvZ6jdY/UUxj2IBye8GD6iNPNSst5lmcFy7lIE2
+	kjfErHJamqCRH0K7wBwtQ2Pp/HmeG/ORxWe+TtyBKtePF4ORQtxN2kkr2PnF14yF2WJ+lDralSn
+	mQoxuGx27Mn5B0QbDF36UyJIr3IokzFsiqEaQUMzP+KYbMSmuGEgeCwvPNMlgF0Re/AQqRu0hYX
+	iNc9c9pSchqHlozgAdqR0T2CLjTuyAS3PDPkDMpTCWfuAxyU+5EIL0BRITh5vKXWG/zZlQsGvk0
+	8mWNXaa00AvN4KLmMSMdqP3+2rFFxVW0PI0ZjFLGPoWUblX8KUfmePFCyrCLeV4jESXo3TQJFFi
+	cKGHl7UKZPvEPxJdnrFdbTAFdoDstxoz1uUs7
+X-Received: by 2002:a05:651c:c016:20b0:3b0:841:8ca9 with SMTP id
+ 38308e7fff4ca-3b008418df7mr4108931fa.4.1796408673221; Fri, 04 Dec 2026
+ 10:24:33 -0800 (PST)
 X-Mailing-List: linux-man@vger.kernel.org
 List-Id: <linux-man.vger.kernel.org>
 List-Post: <mailto:linux-man@vger.kernel.org>
@@ -78,161 +99,41 @@ List-Unsubscribe: <mailto:linux-man+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-man+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
-X-XM-SPF: eid=1xZWrB-00FKif-VK;;;mid=<87a4mlezos.fsf@email.froward.int.ebiederm.org>;;;hst=in01.mta.xmission.com;;;ip=72.198.196.98;;;frm=ebiederm@xmission.com;;;spfnum=0;;;sPf=pass
-X-XM-AID: U2FsdGVkX19PDR+zZmEWViD1aEJUi7Ob1cJSry5+Nr0=
-X-Spam-Level: 
-X-Spam-Report: 
-	* -1.0 ALL_TRUSTED Passed through trusted hosts only via SMTP
-	* -0.5 BAYES_40 BODY: Bayes spam probability is 20 to 40%
-	*      [score: 0.3864]
-	*  0.7 XMSubLong Long Subject
-	*  0.0 T_TM2_M_HEADER_IN_MSG BODY: No description available.
-	* -0.0 DCC_CHECK_NEGATIVE Not listed in DCC
-	*      [sa07 1397; Body=1 Fuz1=1 Fuz2=1]
-	*  0.0 T_TooManySym_02 5+ unique symbols in subject
-	*  0.4 XMBrknScrpt_02 Possible Broken Spam Script
-	*  0.0 T_TooManySym_01 4+ unique symbols in subject
-	*  0.0 XM_B_AI_SPAM_COMBINATION Email matches multiple AI-related
-	*      patterns
-X-Spam-DCC: XMission; sa07 1397; Body=1 Fuz1=1 Fuz2=1 
-X-Spam-Combo: ;Alejandro Colomar <alx+linux-man@kernel.org>
-X-Spam-Relay-Country: 
-X-Spam-Timing: total 547 ms - load_scoreonly_sql: 0.04 (0.0%),
-	signal_user_changed: 8 (1.4%), b_tie_ro: 7 (1.2%), parse: 0.86 (0.2%),
-	extract_message_metadata: 11 (2.1%), get_uri_detail_list: 2.3 (0.4%),
-	tests_pri_-2000: 5 (0.9%), tests_pri_-1000: 2.5 (0.5%),
-	tests_pri_-950: 1.13 (0.2%), tests_pri_-900: 0.80 (0.1%),
-	tests_pri_-90: 88 (16.2%), check_bayes: 87 (15.8%), b_tokenize: 10
-	(1.8%), b_tok_get_all: 8 (1.5%), b_comp_prob: 4.1 (0.7%),
-	b_tok_touch_all: 60 (10.9%), b_finish: 1.16 (0.2%), tests_pri_0: 409
-	(74.8%), check_dkim_signature: 0.73 (0.1%), check_dkim_adsp: 3.8
-	(0.7%), poll_dns_idle: 1.04 (0.2%), tests_pri_10: 3.2 (0.6%),
-	tests_pri_500: 13 (2.4%), rewrite_mail: 0.00 (0.0%)
-Subject: Re: sigwaitinfo.2: sigtimedwait() fails with EINTR, without a
- signal handler, when another thread accepts a process-directed signal
-X-SA-Exim-Connect-IP: 166.70.13.51
-X-SA-Exim-Rcpt-To: peterz@infradead.org, tglx@kernel.org, arnd@arndb.de, matt.fleming@linux.intel.com, tj@kernel.org, oleg@redhat.com, linux-kernel@vger.kernel.org, linux-man@vger.kernel.org, raphael.bauer@atsec.com, alx+linux-man@kernel.org
-X-SA-Exim-Mail-From: ebiederm@xmission.com
-X-SA-Exim-Scanned: No (on out01.mta.xmission.com); SAEximRunCond expanded to false
+From: ALIREZA MD <alirezamasih1383@gmail.com>
+Date: Fri, 4 Dec 2026 21:54:21 +0330
+X-Gm-Features: Aa3M54p53eNmdvLFdQjJlKduq0msDCxIRjMyLGnvTo4tvtF6g7ZD3V1KD5ON_A4
+Message-ID: <CAEVcp+Q=5FhqAu+3NoRDAgW-D=JhJ4KzPMsVuma+cGHzvsBHPg@mail.gmail.com>
+Subject: [RFC] namespaces.7: clarify ambiguous wording about visibility of
+ changes Hi Alejandro,
+To: alx@kernel.org
+Cc: linux-man@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Alejandro Colomar <alx+linux-man@kernel.org> writes:
+Hi Alejandro,
 
-> Hi Raphael,
->
->> Date: 2026-12-01 14:05:28+0100
->> From: Raphael Bauer <raphael.bauer@atsec.com>
->>
->> Hi Alejandro,
->> 
->> When two threads of a process wait in sigtimedwait() for the same signal and
->> that signal is sent to the process (here by alarm()), one thread accepts it,
->> and the other fails with EINTR at that same moment instead of failing with
->> EAGAIN at its timeout. No signal handler is installed. The EINTR entry in
->> sigwaitinfo.2 (the page for sigtimedwait(2)) names only a signal handler as
->> the cause, and I found nothing else in that page or in signal(7) that covers
->> this case. I read this in man-pages 6.13 as installed; the current page in
->> man-pages.git has the same wording.
->> 
->> I can't tell whether the page or the kernel should change, so I'm copying
->> LKML.
->
-> I have CCd a few people that have been involved in implementing
-> sigtimedwait(2) --according to git-blame(1)--.
->
->> Could you, or someone on LKML, say which it is?
->
-> I don't know much about this API, so can't answer.  But unless someone
-> considers this a bug, I guess we should document what happens at the
-> moment (it's good to CC them just in case).
+While reviewing namespaces(7), I noticed a potential ambiguity in the
+description:
 
-There is an issue with the test program.  It only blocks SIG_ALARM.
+    "Changes to the global resource are visible to other processes
+     that are members of the namespace, but are invisible to other
+     processes."
 
-Any other signal can come in and cause the other thread to say -EINTR.
+The phrase "the global resource" here is ambiguous: it could be read
+as the underlying global system resource (which is not what processes
+actually modify) or the isolated instance they share within the
+namespace.
 
-So this looks like it could be exactly the documented behavior in the
-manpage.
+A clearer phrasing would be:
 
-I don't see anything obvious that would generate another signal, but
-some more sleuthing needs to be done to rule out another signal before
-we can say anything.
+    "Changes made by processes within the same namespace are visible
+     to other processes in that namespace, but are invisible to
+     processes outside it."
 
-If there is no other signal then it is likely a bug in the kernel as all
-of the wakeups I see only wake up a single thread.
+This avoids the apparent tension with the preceding sentence about
+"isolated instance" and makes the scope of visibility explicit.
 
-I suspect a quick run of the test program under gdb or strace (following
-all of the threads) would show what is going on.
+I'm happy to submit this as a formal patch if the wording is
+acceptable. Please let me know.
 
-Eric
-
->> Reproducer: both threads block SIGALRM and wait for it with a timeout of 2.5s;
->> main calls alarm(1).
->> 
->> #define _GNU_SOURCE
->> #include <errno.h>
->> #include <pthread.h>
->> #include <signal.h>
->> #include <stdio.h>
->> #include <string.h>
->> #include <time.h>
->> #include <unistd.h>
->> 
->> static pthread_barrier_t barrier;
->> 
->> static void *waiter(void *name)
->> {
->>         sigset_t set;
->>         struct timespec timeout = { 2, 500000000 };     /* 2.5 s */
->>         int sig;
->> 
->>         sigemptyset(&set);
->>         sigaddset(&set, SIGALRM);
->>         pthread_barrier_wait(&barrier);
->>         sig = sigtimedwait(&set, NULL, &timeout);
->>         printf("%-6s: sigtimedwait() = %d%s%s\n", (char *) name, sig,
->>                sig == -1 ? ", errno " : "", sig == -1 ?
->> strerrorname_np(errno) : "");
->>         return NULL;
->> }
->> 
->> int main(void)
->> {
->>         sigset_t set;
->>         pthread_t thread;
->> 
->>         sigemptyset(&set);
->>         sigaddset(&set, SIGALRM);
->>         sigprocmask(SIG_BLOCK, &set, NULL);     /* inherited by the thread
->> */
->> 
->>         pthread_barrier_init(&barrier, NULL, 2);
->>         pthread_create(&thread, NULL, waiter, "thread");
->>         alarm(1);
->>         waiter("main");
->>         pthread_join(thread, NULL);
->>         return 0;
->> }
->> 
->> Output on SUSE Linux Enterprise Server 16.0 (kernel
->> 6.12.0-160000.5-default), the same in each of 10 runs; both lines appear
->> after 1.0 s, and 14 is SIGALRM:
->> 
->> main  : sigtimedwait() = 14
->> thread: sigtimedwait() = -1, errno EINTR
->
-> Thanks!  Please keep this reproducer in the commit message of the patch,
-> if you send one.  (Indent it so that git(1) doesn't consider the
-> '#include' lines to be comments.)
->
->
-> Have a lovely night!
-> Alex
->
->> 
->> Without the alarm(1), both threads fail with EAGAIN after 2.5 s. I have not
->> tried other kernels.
->> 
->> Thanks,
->> Raphael Bauer
-
-Eric
+Best regards,
+Alireza Masih
