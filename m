@@ -1,91 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796569287;
-	b=M9opvG7Q1jZLIcmb9JSJjrxXqwEaDA8wnt4KB01sdPvTm0fpoB45x1ZO0/ZJuGpttRIj
-	 TUzyJ0j+b+XBTEOk+54Hcd8Ji/6sgvq7vwuMj2honMEkshfIUJRrXmTpsfLiMNaGPPiN2
-	 1RbvFyLUs/R7RDVDtGf8LGNseggplCIeyGaw8pXKgfAQ6F4tefu1fr0XvrHr98IgRsat8
-	 PNhtaE2QbZiWIdaQ1+pKceo5bbg5aqDZwo7e81ZFys15Vyb0uUG9osDT8MtAjZAiWyr3J
-	 N85JXfreyu57boZYpX1X9AEc/38VNiaPV3d2mJsdC7I7sWff72zGf6/JYIxSd4HTgvQ==
+	t=1796592339;
+	b=C3BEHAbnAFWlk04ehAseFHJLtlE3hj8PPXQhNIejo4V8cGQaj/lHRCtvnjSIwrIuoc3d
+	 GcSiamddFXlrcT1ykblKUvpwhqkAj8W/O5s78Lc5TG4QQ5hnBIASDFSDQA5La2X7wDmbh
+	 j5cteOVXeg6zlAvBRMIt/ZS8U27jN5qdCTxVqCv9hd94x5kk+qF8h162+VLguluWbOUcm
+	 +Pxfp6syq0JxMYnrrP4XNMxo4YMws09xeUNJVYmR8b9iFZYCYeOmMEcNbGnxXH4JXJT6C
+	 yZiWZOveIBtDKZenKaohUukfiI88vHPrVdC7pOL6GzWsWE/RkdQFkqwzWRuDfWsvpGg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796569287;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796592339;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-Id:
+	 In-Reply-To:References:X-Mailer:Mime-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=H1JVXhBErWO6NyYVZHIPSHxYMqROqy780Df4Guh8ypU=;
-	b=Pfg9N3TrgRL6PH9oHB6pSjyFMOMuCzHep4WQMU48hR2AaGqBtTVhncIN/WKgflxbEYWL
-	 IiBeNlrgRtgdxtmcvXHYXSi+wZ4s3IpvxwjdXdwE2izjzwqvRKOF1wbFdJIfR1esC/Tms
-	 vf8gCOxiGZDcTN5bMGm9W/02HZxqclE00LrWs2Hq5Ti4Xp5gKTbnvxXMttzUjMnKXIsaB
-	 /9uOWH/8g3M799kRLpaofRqa6Vwb3PwtDKlJ5qcCAQtSRVxhAtgTllanr+exgmCwm7p0n
-	 NoHPquOr7r/RhkX4NQEHPooGAhz1QB3tKbo9jYqjwD2Pzg1AqjpnJwO3UIlECLcaYog==
+	bh=1FBar36nhfxQ9jWfmwlIjmC7dXZPn/mAbAQqcC2sPGU=;
+	b=wRmcBlfPfyEnqUgkt9OXv+FLbfFD0qhQcZ297XPTBWPJ/uQJhmI70T/lmL0l3JKvL56t
+	 9bFX56l4/RzCRcYTjOoWiL1FFF++JxZ4MupKTlu3BaCPOx7xfst2uDC+MC5xMhasc0FKb
+	 TNnYP/ouz7B6X0pbI3uZSzoHtahbwB03QGYttcOmsTkzfGowWja9bhm4seR/RUZyLgibM
+	 yWyOkVlpu8wjf1WLdvWMzdYeWcbrun1XGlGPMp0SO3gL8/vcULhEfXmZss8PsAce2J2Lw
+	 6umtVMU8W7acLlTdlZ2AITBxcfxHJ6eHA2/3MOxUuUH9gjiVeuBEtdoX8Frc/uT6vzA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=guKcrgZj;
-	arc=none smtp.remote-ip=209.85.221.45
-Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b="Y/hqysQl";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97D01606A31F
-	for <linux-man@vger.kernel.org>; Sun,  6 Dec 2026 15:01:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97D01606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 731EE606A31F;
+	Sun,  6 Dec 2026 21:25:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=guKcrgZj
-Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-48e3b22e971so1202358f8f.0
-        for <linux-man@vger.kernel.org>; Sun, 06 Dec 2026 07:01:27 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Y/hqysQl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9D6E81F0092B;
+	Sun,  6 Dec 2026 21:25:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796569286; x=1797174086; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=H1JVXhBErWO6NyYVZHIPSHxYMqROqy780Df4Guh8ypU=;
-        b=guKcrgZjgtP7QAtydTrcBNkIfIIqo0Zi9IdznmvqSmH5Q/fe0NtCg71enI0lJUh6ln
-         CRASYLsgSYuF+4y/xVnDuDdcCV6TVkaw28+yUCO7QMVAM1PCepdETr5KZtOnjrsDgUqN
-         USzdZ8hBlTxLLinUPsWTr/ba60VTQglKEehWox41VzamhXGrNvmE7kS2XYnmjq5UK5VP
-         xwuIqXxSxSRtkL4myhDES/C99RMoWAz4Qf03dV7Jtuhudxleh/0qRA08qVM6BjWnxegH
-         uD5p8GIp3NyEw5oMUWHA7P37pboAX4+zkoioTp2vNA8czShoNexYO+lIB6XZvblBq5DZ
-         0+5A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796569286; x=1797174086;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=H1JVXhBErWO6NyYVZHIPSHxYMqROqy780Df4Guh8ypU=;
-        b=12UDDSR3yEp7xW383rquA/tpibJyaUO6OUcKL5atC8LI/QPUfBrB93S2FOZivKV7Td
-         p7/eFR8kUVc7JYQNPZMihmv1cjgUdP0S2FBNoH+L+W2jDvxbbPy1e5PG6OHkUDBix/ve
-         xAeDOM31G3qHEad0QnAOoPpyLZASzTTn90v0OcJsbX+KCsKheazjmgTd1jPRYlmPw6sQ
-         jbDe5jIVHwAshC4befKfjcuXaEkMeJWMF3N1deyK5+fiyy3YMYcLXcQf8IXsaMb00F9I
-         9tQP5FcDI7IGVII2OmN0DwjypNsMxyziIwErsxGBrepYs9uSmajLUaLA/tT50y/6/7IG
-         XV3g==
-X-Gm-Message-State: AB4q+uGn0R34hLjN0GI4oNw0TTw5qJi/8kzxI/LgaZST/CjC9zQAIAxH
-	9pyWz3ok57As2vxyMFG0ldYNeVACQy7fuJdXfBViiqnN6LCBUs0gbn6JVRyUrg==
-X-Gm-Gg: AZFdTZe7JkqWFSpWk7RcMvNFjTWSUBKsu2EITNjS3baWFRNdNPVPAF13+KBZ0559np8
-	N0dondTo4+VHrn2xvrB4XpqeUEZheWr3cQKUJqdfH5Z68jFSc7O7Kclyq2DaeJXno7u7Ms4WLXJ
-	hjSGzoXywfI7q3OdpkvjpyqCU4S4uP317IWfYe5QJU48GeYPVPKO96UbOpcqxk72m5VG7mCRLk1
-	rhfm+rVVs3leBcqB/JOh9M04khKOi0qnUps3Oh+hwmUmaE/yp+U95oB1gxqQ65geKNJ9sWvGCyW
-	islzrATPlLnEiQDsy2LV25zyjFcW1qD8ukqofGSVL/xktHQ4ndTR3xVRjuwbnw74plkMb9P50pf
-	RpIrIszVLG5PfjPv5iUY+M8cfXW9Cv9DmpMkwcPo9Nh50BVafPJqOAdS6zcMD/DligjRC6d1DTc
-	NN5lnNQt5y6zcjE9NqxkrbEQYhcQBir+28X/xyW7KTQsr6KHqpDMgXDbR4zahdS61/wnsZu/bwg
-	nQ4kS//DG+uxXz8q0IKBwb54XUbmPAW7R8oJYUMWBfkK/qrQpAKLZLx/MRsi4tLsXHMU8htbaXJ
-	R9OVWD5pozBKR7rSxUJywNlCf4H5JBjdxufEvxMBdbdZcIpJgTytJqBmng==
-X-Received: by 2002:a05:6000:470e:b0:4a7:69c3:94d5 with SMTP id ffacd0b85a97d-4d1e9b1f91dmr16138720f8f.28.1796569285914;
-        Sun, 06 Dec 2026 07:01:25 -0800 (PST)
-Received: from PWS-DIONISIO-SW.powersoft.it ([151.40.37.34])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d172f363b8sm17725041f8f.22.2026.12.06.07.01.25
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 07:01:25 -0800 (PST)
-From: Michele Dionisio <michele.dionisio@gmail.com>
-To: Alejandro Colomar <alx+linux-man@kernel.org>
-Cc: linux-man@vger.kernel.org
-Subject: [PATCH v1 2/2] man/man7/tcp.7: Fix the maximum of tcp_syn_retries
-Date: Sun,  6 Dec 2026 16:01:11 +0100
-Message-ID: <906d15de02968d24b04510e53d4a2576c53f0382.1796568595.git.michele.dionisio@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <cover.1796568595.git.michele.dionisio@gmail.com>
-References: <cover.1796568595.git.michele.dionisio@gmail.com>
+	d=linux-foundation.org; s=korg; t=1796592339;
+	bh=1FBar36nhfxQ9jWfmwlIjmC7dXZPn/mAbAQqcC2sPGU=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=Y/hqysQlalwh6ED8EeceQvd6aybBSR1okQ0T5uoSF0bkeNAr4QsXbBkNPbrkQpv9l
+	 EM6yvsEU3uy86ci4XrFqzzDXnk9fC/3OPppUXMVV/+qZaHu5r6pylyD1r7Pb/69561
+	 4OHzqCTsZWbuJ0buPQM1tcf2oJyoap5Z/ALh2Zyk=
+Date: Sun, 6 Dec 2026 13:25:38 -0800
+From: Andrew Morton <akpm@linux-foundation.org>
+To: "Jose A. Perez de Azpillaga" <azpijr@gmail.com>
+Cc: "Liam R. Howlett" <liam@infradead.org>, Lorenzo Stoakes
+ <ljs@kernel.org>, David Hildenbrand <david@kernel.org>, Shuah Khan
+ <shuah@kernel.org>, Vlastimil Babka <vbabka@kernel.org>, Jann Horn
+ <jannh@google.com>, Pedro Falcato <pfalcato@suse.de>, Mike Rapoport
+ <rppt@kernel.org>, Suren Baghdasaryan <surenb@google.com>, Michal Hocko
+ <mhocko@suse.com>, linux-mm@kvack.org, linux-kernel@vger.kernel.org,
+ linux-kselftest@vger.kernel.org, ts930@dgu.ac.kr, alx@kernel.org,
+ linux-api@vger.kernel.org, linux-man@vger.kernel.org
+Subject: Re: [PATCH RESEND 0/3] mm/mlock: make zero length requests a no-op
+ and reject wrapping ranges
+Message-Id: <20261206132538.f1ff239bcab8e3350ac358e0@linux-foundation.org>
+In-Reply-To: <20261102074412.189554-1-azpijr@gmail.com>
+References: <20261102074412.189554-1-azpijr@gmail.com>
+X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-man@vger.kernel.org
 List-Id: <linux-man.vger.kernel.org>
 List-Post: <mailto:linux-man@vger.kernel.org>
@@ -94,32 +62,259 @@ List-Subscribe: <mailto:linux-man+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-man+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-man+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-The sysctl is bounded by MAX_TCP_SYNCNT (127) in
-net/ipv4/sysctl_net_ipv4.c, and the kernel documentation
-(Documentation/networking/ip-sysctl.rst) already says "Should not be
-higher than 127".
+On Mon,  2 Nov 2026 08:43:58 +0100 "Jose A. Perez de Azpillaga" <azpijr@gmail.com> wrote:
 
-Signed-off-by: Michele Dionisio <michele.dionisio@gmail.com>
----
- man/man7/tcp.7 | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> Follow-up to Park Tae-sun's patch [1], which was dropped. David asked
+> which of the cases it raised can actually be triggered, and for selftests
+> that show them. Two can.
+> 
+> Patch 1 makes a zero length mlock()/munlock() a no-op before the address
+> is rounded. Today mlock(addr + 5, 0) locks a page and munlock(addr + 5, 0)
+> unlocks one.
+> 
+> Patch 2 rejects ranges where start + len overflows, or where the end
+> overflows when rounded to a page. Today these get a silent success, act
+> on a single page, or get -ENOMEM/-EINVAL depending on CAP_IPC_LOCK.
+> 
+> Patch 3 adds both cases to mlock2-tests.
+> 
+> I could not find the commit that introduced either behaviour in the git
+> history. Both are already present in the earliest history I could find,
+> so they may predate the imported git history. There is therefore no
+> commit to use for a Fixes tag. I have not added Cc: stable since these
+> changes intentionally alter UAPI-visible behaviour.
+> 
+> The mlock-random-test failure CI reported on [1] came from that patch,
+> not the test: it assigned 0 to do_mlock()'s error, which has to stay
+> -ENOMEM for the over-limit case, so mlock() over RLIMIT_MEMLOCK without
+> CAP_IPC_LOCK returned 0 without locking anything. With [1] applied the
+> test fails 40 runs out of 40; with error set back to -ENOMEM after the
+> check_mlock_range() call it passes all 40, as it does with this series.
 
-diff --git a/man/man7/tcp.7 b/man/man7/tcp.7
-index 00cf226402c6..b324d2a7caf2 100644
---- a/man/man7/tcp.7
-+++ b/man/man7/tcp.7
-@@ -839,7 +839,7 @@ .SS /proc interfaces
- .\" Since Linux 2.1.38
- The maximum number of times initial SYNs for an active TCP
- connection attempt will be retransmitted.
--This value should not be higher than 255.
-+This value should not be higher than 127.
- The default value is 6, which corresponds to retrying for up to
- approximately 127 seconds.
- Before Linux 3.7,
--- 
-2.43.0
+Thanks.  A/B tested and all looks good.
+
+: Before the series, unaligned zero-length mlock() and mlock2() locked a
+: page, zero-length munlock() unlocked one, and wrapping ranges could
+: succeed or affect a page.  With the series applied, zero-length calls
+: left VmLck unchanged and wrapping ranges returned EINVAL without
+: changing VmLck.  The native mlock2-tests passed 31/31.  Additional
+: checks of page boundaries, RLIMIT_MEMLOCK, privileges, overlapping
+: mappings, concurrent unmap and replacement, and the new overflow error
+: paths found no kernel warning or incorrect locked-page accounting.
+
+I'll append the fixup which we dicussed.
+
+Below that is a fix for another 32-on-64 compat thing I hit.  Please
+check.
+
+Seems that 5 or 6 selftests are needing to find out "am I a compat
+process".  And a few more should do this but forgot.  So a general
+selftest-wide is_compat_task() is needed.  This one which uses
+/sys/kernel/address_bits seems a pretty good way of doing that.
+
+
+
+From: Andrew Morton <akpm@linux-foundation.org>
+Subject: selftests-mm-test-mlock-and-munlock-range-normalisation-fix
+Date: Wed, 25 Nov 2026 13:05:16 -0800
+
+ULONG_MAX has the test binary's width. A 32-bit
+binary on a 64-bit kernel passes 0xffffffff, which does not overflow
+the kernel's arithmetic. Requiring EINVAL can therefore fail on a
+correct kernel.
+
+Require the calls to fail on a 32-bit binary, while retaining the EINVAL
+check on a 64-bit binary.  The mlock tests continue to check that the
+failed calls did not change VmLck.
+
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Cc: Jose A. Perez de Azpillaga <azpijr@gmail.com>
+
+ tools/testing/selftests/mm/mlock2-tests.c |   19 +++++++++++++------
+ 1 file changed, 13 insertions(+), 6 deletions(-)
+
+--- a/tools/testing/selftests/mm/mlock2-tests.c~selftests-mm-test-mlock-and-munlock-range-normalisation-fix
++++ a/tools/testing/selftests/mm/mlock2-tests.c
+@@ -286,6 +286,13 @@ static void test_munlock_zero_length(voi
+ 	munmap(map, 2 * page_size);
+ }
+ 
++/* A 32-bit request may not wrap in a 64-bit kernel. */
++static bool overflow_rejected(int ret)
++{
++	return ret == -1 &&
++		(sizeof(unsigned long) == 4 || errno == EINVAL);
++}
++
+ static void test_mlock_length_wrap(void)
+ {
+ 	unsigned long page_size = getpagesize();
+@@ -301,7 +308,7 @@ static void test_mlock_length_wrap(void)
+ 	vmlck_before = get_vmlck();
+ 	errno = 0;
+ 	ret = mlock(map, ULONG_MAX);
+-	ksft_test_result(ret == -1 && errno == EINVAL,
++	ksft_test_result(overflow_rejected(ret),
+ 			 "%s: mlock() with a wrapping length is rejected\n",
+ 			 __func__);
+ 
+@@ -313,7 +320,7 @@ static void test_mlock_length_wrap(void)
+ 	vmlck_before = get_vmlck();
+ 	errno = 0;
+ 	ret = mlock(map + 5, ULONG_MAX);
+-	ksft_test_result(ret == -1 && errno == EINVAL,
++	ksft_test_result(overflow_rejected(ret),
+ 			 "%s: unaligned mlock() with a wrapping length is rejected\n",
+ 			 __func__);
+ 
+@@ -345,7 +352,7 @@ static void test_mlock_addr_overflow(voi
+ 	vmlck_before = get_vmlck();
+ 	errno = 0;
+ 	ret = mlock(map, len);
+-	ksft_test_result(ret == -1 && errno == EINVAL,
++	ksft_test_result(overflow_rejected(ret),
+ 			 "%s: mlock() with an overflowing addr + len is rejected\n",
+ 			 __func__);
+ 
+@@ -369,18 +376,18 @@ static void test_munlock_range_overflow(
+ 		ksft_exit_fail_msg("mmap error: %s\n", strerror(errno));
+ 
+ 	errno = 0;
+-	ksft_test_result(munlock(map, ULONG_MAX) == -1 && errno == EINVAL,
++	ksft_test_result(overflow_rejected(munlock(map, ULONG_MAX)),
+ 			 "%s: munlock() with a wrapping length is rejected\n",
+ 			 __func__);
+ 
+ 	errno = 0;
+-	ksft_test_result(munlock(map + 5, ULONG_MAX) == -1 && errno == EINVAL,
++	ksft_test_result(overflow_rejected(munlock(map + 5, ULONG_MAX)),
+ 			 "%s: unaligned munlock() with a wrapping length is rejected\n",
+ 			 __func__);
+ 
+ 	len = (size_t)(0UL - (unsigned long)map);
+ 	errno = 0;
+-	ksft_test_result(munlock(map, len) == -1 && errno == EINVAL,
++	ksft_test_result(overflow_rejected(munlock(map, len)),
+ 			 "%s: munlock() with an overflowing addr + len is rejected\n",
+ 			 __func__);
+ 
+_
+
+
+From: Andrew Morton <akpm@linux-foundation.org>
+Subject: selftests/mm/mlock2-tests: skip overflow tests in 32-on-64 compat mode
+Date: Wed, 25 Nov 2026 13:05:16 -0800
+
+The range overflow tests fail on a correct 64-bit kernel when mlock2-tests
+is built as a 32-bit program.  The largest length which such a program can
+pass is 0xffffffff, and that does not wrap in a 64-bit kernel.  The kernel
+sees an ordinary 4GB request and returns -ENOMEM.  With CAP_IPC_LOCK,
+mlock() first locks every mapping from the address up to the first hole,
+so VmLck changes as well.
+
+A 32-bit program cannot pass a 64-bit kernel a range which wraps, so there
+is nothing to test.  Report the nine range overflow results as skipped.
+
+/sys/kernel/address_bits has the kernel's address size in bits so use
+that.
+
+A 64-bit program, and a 32-bit program on a 32-bit kernel, must still get
+-EINVAL and an unchanged VmLck.
+
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Cc: Jose A. Perez de Azpillaga <azpijr@gmail.com>
+Cc: Alejandro Colomar <alx@kernel.org>
+Cc: David Hildenbrand <david@kernel.org>
+Cc: Jann Horn <jannh@google.com>
+Cc: Liam R. Howlett <liam@infradead.org>
+Cc: Lorenzo Stoakes <ljs@kernel.org>
+Cc: Michal Hocko <mhocko@suse.com>
+Cc: Mike Rapoport <rppt@kernel.org>
+Cc: Park Tae-sun <ts930@dgu.ac.kr>
+Cc: Pedro Falcato <pfalcato@suse.de>
+Cc: Shuah Khan <shuah@kernel.org>
+Cc: Suren Baghdasaryan <surenb@google.com>
+Cc: Vlastimil Babka <vbabka@kernel.org>
+
+ tools/testing/selftests/mm/mlock2-tests.c |   43 ++++++++++++++++++++
+ 1 file changed, 43 insertions(+)
+
+--- a/tools/testing/selftests/mm/mlock2-tests.c~selftests-mm-mlock2-tests-skip-overflow-tests-in-32-on-64-compat-mode
++++ a/tools/testing/selftests/mm/mlock2-tests.c
+@@ -293,6 +293,40 @@ static bool overflow_rejected(int ret)
+ 		(sizeof(unsigned long) == 4 || errno == EINVAL);
+ }
+ 
++/*
++ * Return true for a 32-bit program on a 64-bit kernel.
++ * /sys/kernel/address_bits is the size of a kernel pointer in bits.
++ */
++static bool is_compat_task(void)
++{
++	unsigned int bits = 0;
++	FILE *file;
++
++	file = fopen("/sys/kernel/address_bits", "r");
++	if (file) {
++		if (fscanf(file, "%u", &bits) != 1)
++			bits = 0;
++		fclose(file);
++	}
++
++	return bits > 8 * sizeof(long);
++}
++
++/*
++ * A 32-bit program cannot pass a 64-bit kernel a range which wraps.
++ * In that case report the test's results as skipped and return true.
++ */
++static bool skip_overflow_test(const char *test, int nr_results)
++{
++	if (!is_compat_task())
++		return false;
++
++	while (nr_results--)
++		ksft_test_result_skip("%s: 32-bit program on a 64-bit kernel\n", test);
++
++	return true;
++}
++
+ static void test_mlock_length_wrap(void)
+ {
+ 	unsigned long page_size = getpagesize();
+@@ -300,6 +334,9 @@ static void test_mlock_length_wrap(void)
+ 	char *map;
+ 	int ret;
+ 
++	if (skip_overflow_test(__func__, 4))
++		return;
++
+ 	map = mmap(NULL, 2 * page_size, PROT_READ | PROT_WRITE,
+ 		   MAP_ANONYMOUS | MAP_PRIVATE, -1, 0);
+ 	if (map == MAP_FAILED)
+@@ -340,6 +377,9 @@ static void test_mlock_addr_overflow(voi
+ 	char *map;
+ 	int ret;
+ 
++	if (skip_overflow_test(__func__, 2))
++		return;
++
+ 	map = mmap(NULL, 2 * page_size, PROT_READ | PROT_WRITE,
+ 		   MAP_ANONYMOUS | MAP_PRIVATE, -1, 0);
+ 	if (map == MAP_FAILED)
+@@ -370,6 +410,9 @@ static void test_munlock_range_overflow(
+ 	size_t len;
+ 	char *map;
+ 
++	if (skip_overflow_test(__func__, 3))
++		return;
++
+ 	map = mmap(NULL, 2 * page_size, PROT_READ | PROT_WRITE,
+ 		   MAP_ANONYMOUS | MAP_PRIVATE, -1, 0);
+ 	if (map == MAP_FAILED)
+_
 
