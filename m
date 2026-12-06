@@ -1,59 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.70.143
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796592339;
-	b=C3BEHAbnAFWlk04ehAseFHJLtlE3hj8PPXQhNIejo4V8cGQaj/lHRCtvnjSIwrIuoc3d
-	 GcSiamddFXlrcT1ykblKUvpwhqkAj8W/O5s78Lc5TG4QQ5hnBIASDFSDQA5La2X7wDmbh
-	 j5cteOVXeg6zlAvBRMIt/ZS8U27jN5qdCTxVqCv9hd94x5kk+qF8h162+VLguluWbOUcm
-	 +Pxfp6syq0JxMYnrrP4XNMxo4YMws09xeUNJVYmR8b9iFZYCYeOmMEcNbGnxXH4JXJT6C
-	 yZiWZOveIBtDKZenKaohUukfiI88vHPrVdC7pOL6GzWsWE/RkdQFkqwzWRuDfWsvpGg==
+	t=1796596720;
+	b=YHnZ0IDlVjGwwHZCg00ospiokF1LwlubW4CKidgzxfM4kmdcHq8Uamh1ghBZeJfgSP7M
+	 X0B6FTy2GMXqVn9zs2umaS1YEa6LIISxxBB6F7DTR5Cc5mKrJN+6Zedh1+aXw0u7roZRR
+	 U6eybdpSS7gUzta0rwaWnj/zFwYv8i1uSsx5n4ScUDMfBQLbZiIuR/RdsY7o/97HkNyRy
+	 pNXKqgEV47axuhVlwLDiXKx53twHncHz93Mb1jQOcq8Xf+Gfxpak8C7iXi3xdPhwM6JZ9
+	 MBZBuGgvWtV+OI9greOQ6dHBMmPIoGnU/ccpIbe74P2cYSSfyav6IBdyvHX6VsOYAIA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796592339;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-Id:
-	 In-Reply-To:References:X-Mailer:Mime-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=1FBar36nhfxQ9jWfmwlIjmC7dXZPn/mAbAQqcC2sPGU=;
-	b=wRmcBlfPfyEnqUgkt9OXv+FLbfFD0qhQcZ297XPTBWPJ/uQJhmI70T/lmL0l3JKvL56t
-	 9bFX56l4/RzCRcYTjOoWiL1FFF++JxZ4MupKTlu3BaCPOx7xfst2uDC+MC5xMhasc0FKb
-	 TNnYP/ouz7B6X0pbI3uZSzoHtahbwB03QGYttcOmsTkzfGowWja9bhm4seR/RUZyLgibM
-	 yWyOkVlpu8wjf1WLdvWMzdYeWcbrun1XGlGPMp0SO3gL8/vcULhEfXmZss8PsAce2J2Lw
-	 6umtVMU8W7acLlTdlZ2AITBxcfxHJ6eHA2/3MOxUuUH9gjiVeuBEtdoX8Frc/uT6vzA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796596720;
+	h=DMARC-Filter:Received:Received:X-ICL-RepId:X-Suspected-Spam:
+	 Dkim-Signature:Received:Content-Type:Content-Transfer-Encoding:From:
+	 Mime-Version:Date:Subject:Message-Id:Cc:To:X-Mailer:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
+	 X-Authority-Info-Out:X-Proofpoint-Spam-Details-Enc:X-JNJ;
+	bh=utTgfnYZ4PiP/oSu6t1HOCM4agxy+RU+CaBbPhDnVbc=;
+	b=FkLVrbsEIwiRvq4WMDpArKChBVOnebjMqGR24zrbuR6Grzt7b1vZzzDAfp+oE4Vz39NF
+	 DsQpN4sU0D2v6RubYPIyMtquK9a1POx5oUthTEv0wZmb7Fz8Spdx89viPtPrbjNjtfCAM
+	 zZyv15wWf0m/ffYAxP7pOv8DVarmUgPv/N8ap2yJOyil/UnyVUlOC63MNlyHffcJPPBpy
+	 xz0l7RWKNtD0z1MvLdCW/mB2sTynT/7kkujS/d2AvhDSNcIYuqQOsqkI6lHiLqpOQY8P9
+	 9R4u2p7/LuA9JH+IazkXlBoYkzHFqAgK9ajSSypmTii//5yJem7dznu2zO7Xu7UAD2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b="Y/hqysQl";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=icloud.com;
+	spf=pass smtp.mailfrom=icloud.com;
+	dkim=pass header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=zzitjX1y;
+	arc=none smtp.remote-ip=57.103.70.143
+Received: from outbound.ms.icloud.com (npq-west2-cluster1-host2-snip4-2.eps.apple.com [57.103.70.143])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 731EE606A31F;
-	Sun,  6 Dec 2026 21:25:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2427606A322
+	for <linux-man@vger.kernel.org>; Sun,  6 Dec 2026 22:38:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2427606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=icloud.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=icloud.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Y/hqysQl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9D6E81F0092B;
-	Sun,  6 Dec 2026 21:25:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796592339;
-	bh=1FBar36nhfxQ9jWfmwlIjmC7dXZPn/mAbAQqcC2sPGU=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=Y/hqysQlalwh6ED8EeceQvd6aybBSR1okQ0T5uoSF0bkeNAr4QsXbBkNPbrkQpv9l
-	 EM6yvsEU3uy86ci4XrFqzzDXnk9fC/3OPppUXMVV/+qZaHu5r6pylyD1r7Pb/69561
-	 4OHzqCTsZWbuJ0buPQM1tcf2oJyoap5Z/ALh2Zyk=
-Date: Sun, 6 Dec 2026 13:25:38 -0800
-From: Andrew Morton <akpm@linux-foundation.org>
-To: "Jose A. Perez de Azpillaga" <azpijr@gmail.com>
-Cc: "Liam R. Howlett" <liam@infradead.org>, Lorenzo Stoakes
- <ljs@kernel.org>, David Hildenbrand <david@kernel.org>, Shuah Khan
- <shuah@kernel.org>, Vlastimil Babka <vbabka@kernel.org>, Jann Horn
- <jannh@google.com>, Pedro Falcato <pfalcato@suse.de>, Mike Rapoport
- <rppt@kernel.org>, Suren Baghdasaryan <surenb@google.com>, Michal Hocko
- <mhocko@suse.com>, linux-mm@kvack.org, linux-kernel@vger.kernel.org,
- linux-kselftest@vger.kernel.org, ts930@dgu.ac.kr, alx@kernel.org,
- linux-api@vger.kernel.org, linux-man@vger.kernel.org
-Subject: Re: [PATCH RESEND 0/3] mm/mlock: make zero length requests a no-op
- and reject wrapping ranges
-Message-Id: <20261206132538.f1ff239bcab8e3350ac358e0@linux-foundation.org>
-In-Reply-To: <20261102074412.189554-1-azpijr@gmail.com>
-References: <20261102074412.189554-1-azpijr@gmail.com>
-X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key, unprotected) header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=zzitjX1y
+Received: from outbound.ms.icloud.com (unknown [100.84.204.149])
+	by p00-icloudmta-junk-forwarder-us-west-3d-3 (Postfix) with ESMTPS id 1111E1800099;
+	Sun, 06 Dec 2026 22:38:39 +0000 (UTC)
+Received: from outbound.ms.icloud.com (unknown [127.0.0.2])
+	by p00-icloudmta-asmtp-us-west-3a-60-percent-5 (Postfix) with ESMTPS id 7CD5E18000A4;
+	Sun, 06 Dec 2026 22:38:37 +0000 (UTC)
+X-ICL-RepId: 01a24d82-5769-71ca-95e8-c49095ceb183
+X-Suspected-Spam: true
+Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=icloud.com; s=1a1hai; t=1796596719; x=1828132719; bh=utTgfnYZ4PiP/oSu6t1HOCM4agxy+RU+CaBbPhDnVbc=; h=Content-Type:From:Mime-Version:Date:Subject:Message-Id:To:x-icloud-hme; b=zzitjX1yDpO68W5znAcVoPlegOsA431BfSV+x/Qh3hqA0eUZ8Zm2MshfFIXxjQNoy2U/6QajMs/AquyGTAX25ZYtneOajfIw7TFtjLhK6YqTMvRK7QJ38wcpw5+w0nHHV8V9Ztb/Pp73MDRGHDXNy3sVbLkvbupXHKgm4lYt0gNVdJy/XG1OOmviKgVejCPmSp9CY5SgAAWJKrLo7u+Opcvp0VwKVSncTn8fVCkSKSgzgUrkRFUCLsfCiQ8LdJ4+b+oHirgMIT6SYlST0WPU5UzxZvjirAbCy3Si85SaaR6TVRf+ArsATVuIkc8LrAP8h/eRHo++9FGVfEPKUzbOng==
+Received: from smtpclient.apple (unknown [17.156.208.39])
+	by p00-icloudmta-asmtp-us-west-3a-60-percent-5 (Postfix) with ESMTPSA id 92FE018000E8;
+	Sun, 06 Dec 2026 22:38:36 +0000 (UTC)
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
+From: fiizemanperez02@icloud.com
 X-Mailing-List: linux-man@vger.kernel.org
 List-Id: <linux-man.vger.kernel.org>
 List-Post: <mailto:linux-man@vger.kernel.org>
@@ -62,259 +58,49 @@ List-Subscribe: <mailto:linux-man+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-man+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-man+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Mime-Version: 1.0 (1.0)
+Date: Sun, 6 Dec 2026 16:38:24 -0600
+Subject: Re: [PATCH] man/man3/strncpy.3: Document lack of terminating null byte
+Message-Id: <F5A6F16A-1B5B-4D92-AD5A-5FC7A874DF30@icloud.com>
+Cc: alx+linux-man@kernel.org, linux-man@vger.kernel.org
+To: chanlee031012@gmail.com
+X-Mailer: iPhone Mail (24B156)
+X-Proofpoint-ORIG-GUID: tYnAxfNN_zVVNWxJQ_BLdgpzpDdnmZjz
+X-Proofpoint-GUID: tYnAxfNN_zVVNWxJQ_BLdgpzpDdnmZjz
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA2MDA2NSBTYWx0ZWRfX+xRhvtcZ5xyp
+ 717aQg5LI1SwcnUyPQAsAiAtorkeW+Ni+1Phhf/gAn9e54dHH9z3R3tRHAWnRkgzcRG4hn1NkoG
+ D9A2rdJNPKFv5sZM9IabQkGZpOUZFpY=
+X-Authority-Info-Out: v=2.4 cv=T+gZ3PKQ c=1 sm=1 tr=0 ts=6b15e3ed
+ cx=c_apl:c_pps:t_out a=kRaGL2Q7qLiahLf3O6OaIA==:117
+ a=kRaGL2Q7qLiahLf3O6OaIA==:17 a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10
+ a=x7bEGLp0ZPQA:10 a=USEUNg7xlNMA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=kibvr5HLtuNvmma_iept:22 a=th0q2FIQvm5gKUiVmdG8:22 a=kKlvwlVzaYcXsGB711wA:9
+ a=CjuIK1q_8ugA:10
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA2MDA2NSBTYWx0ZWRfX7SIK7D4vMg2J
+ Q8PEwvczMsMIZY2k+Trs60ArSHEC+L8uoWaNWi0jtYSxxtver3AvU1b7DrBx8stasW15r5l0FRj
+ yfLEckhywQJaTNpnZFUFAzoCaxxM0rPnwQIGsL5ehl5MIAiz6xxxrPwYSF60G8wNpwvYRZjpB7L
+ zDi7eDW4zv3v2TIBzyzEHhf1/ugrZsRyaWiIIpTYRdV802xDlocBxSdO8lpjIuYmBND3ejDKtfL
+ mrsCjriDVi+cTsTvc9rDtQWJINHwebzDbiF6PFnYONB0LyYC9V11hPEhj7GcTwDnQwgd4yMXqZ3
+ yOhOLJlPxgVUtWhk0GfX24q+RNuOnS0SiRzmAsmiL3oYxkVE7bo3VlKgsot/hc=
+X-JNJ: AAAAAAABuywSWUWqVijuBacRPD2oEw/v2X5fu6o0x43ED3q5ML2PinSarjbsjrH5CB3EW1
+ HeihxDchRNN0XeoE6If5X4am5Je2YMQqsQ4YPVujyAbLk3F0lR8qajGy5anGFRrQJrK5c0
+ 65sgMrGJ3xeNO/IcBPNP+SfPah0cLUFXrb9nrgepWo3Ly6BOdWTHq8fOVWVXlEhV98CgeR
+ Orky0rR1bu+NLdjXyliu3qFTg9R8SZqvXDrxzk+mC6VG5QbjdUSsoTpDr71sTPBi2YNpUq
+ cQoM0xvmbMsCH9xd5YOLBE4UciVIRgjsWhYbgw5bRZFjS/B/NFMMoQM75eXv/a9OUaFhoq
+ t/Qzwi4Peo0N40JrD1JXt/wj7+KL8+ofUlJ7yEtqbiDk2pTXOWsFJbGqwAZoe2wFH+YFsV
+ YCYVk48hOek7cWAJTlpsnYtXDaJNuu+rSWfcvinF0i9tcrG5STBEBFtJWtMXMw67499u4N
+ akA246QRWLrLALiFg9ecS70iAf/pqPO9XGT5wY4yXyqC61i8Jv/YJDBBTkfCaewR0c9Qpd
+ 52vxZuB2uqbSK1amzpGoo3+cehjyJOOAyBg4LnI9UCYmkGRxeIls4ZOd8XaOXOBn+jGjz3
+ 9UMPg5jU4wNLex82f5BFH5B3g8CvFUL5DBOGX/rZpm1T7U59jlQaRgUGbMNr6rzJ7dxPp1
+ R8u841DXt0rKtF5gncIT+wvUZ0eLFaLDhhmCO+o1oKylqNw8uq+ofuXnXH3ctmBTFzEVp/
+ 0jlpdfOdthVmUuR/wjCqq+uhzXrtPfILtcybkDJM0jamieByx+uHwvfUHnR2TNT40wObkc
+ L7yVWroDorELYFEGvM1ElLb0YyX87KoJbIUjJbJ+11uwg6Z1Fkd1oZtzyjWYQI1Ipvdq29
+ AQqv+Ylnf3l23TR8uG3shx/mwLo801K3qo+ok2cscBWo8HPhk7Fnqj4eqAJjAfuBkZAVnL
+ /wvWgR97tAFah4uYp2VCXcoXBkcWdHiUzFB1oUPAqOFE7xsBMKGBG+LomUpcug1xcHt744
+ xFX9qxeK/x9F8hAfGuHXnWarH6Dhqq2Ch3QNs9Ag0RueGuOmyqZjh/tuKZGJ5K8niFm4+E
+ NRSX3is9dn3FT4e+j4En0UwYH6Em+hgkQQLAWypr+SWm1u01e5ZypVh921k3zVPCxZXI0t
+ MC3VYIbFtiAnXOkOG2fqQ6Ys97e5wzF4OjpPyv6kMFKxGaW/jaPEBtI2nlmR7Nnjg9MZUH
+ OpUMJVexCv9ZW4Ecarq4lh4cU1bavj4gjBrcF1sGHQPb2IR5OrBIO3W3XiTJVNWZ
 
-On Mon,  2 Nov 2026 08:43:58 +0100 "Jose A. Perez de Azpillaga" <azpijr@gmail.com> wrote:
-
-> Follow-up to Park Tae-sun's patch [1], which was dropped. David asked
-> which of the cases it raised can actually be triggered, and for selftests
-> that show them. Two can.
-> 
-> Patch 1 makes a zero length mlock()/munlock() a no-op before the address
-> is rounded. Today mlock(addr + 5, 0) locks a page and munlock(addr + 5, 0)
-> unlocks one.
-> 
-> Patch 2 rejects ranges where start + len overflows, or where the end
-> overflows when rounded to a page. Today these get a silent success, act
-> on a single page, or get -ENOMEM/-EINVAL depending on CAP_IPC_LOCK.
-> 
-> Patch 3 adds both cases to mlock2-tests.
-> 
-> I could not find the commit that introduced either behaviour in the git
-> history. Both are already present in the earliest history I could find,
-> so they may predate the imported git history. There is therefore no
-> commit to use for a Fixes tag. I have not added Cc: stable since these
-> changes intentionally alter UAPI-visible behaviour.
-> 
-> The mlock-random-test failure CI reported on [1] came from that patch,
-> not the test: it assigned 0 to do_mlock()'s error, which has to stay
-> -ENOMEM for the over-limit case, so mlock() over RLIMIT_MEMLOCK without
-> CAP_IPC_LOCK returned 0 without locking anything. With [1] applied the
-> test fails 40 runs out of 40; with error set back to -ENOMEM after the
-> check_mlock_range() call it passes all 40, as it does with this series.
-
-Thanks.  A/B tested and all looks good.
-
-: Before the series, unaligned zero-length mlock() and mlock2() locked a
-: page, zero-length munlock() unlocked one, and wrapping ranges could
-: succeed or affect a page.  With the series applied, zero-length calls
-: left VmLck unchanged and wrapping ranges returned EINVAL without
-: changing VmLck.  The native mlock2-tests passed 31/31.  Additional
-: checks of page boundaries, RLIMIT_MEMLOCK, privileges, overlapping
-: mappings, concurrent unmap and replacement, and the new overflow error
-: paths found no kernel warning or incorrect locked-page accounting.
-
-I'll append the fixup which we dicussed.
-
-Below that is a fix for another 32-on-64 compat thing I hit.  Please
-check.
-
-Seems that 5 or 6 selftests are needing to find out "am I a compat
-process".  And a few more should do this but forgot.  So a general
-selftest-wide is_compat_task() is needed.  This one which uses
-/sys/kernel/address_bits seems a pretty good way of doing that.
-
-
-
-From: Andrew Morton <akpm@linux-foundation.org>
-Subject: selftests-mm-test-mlock-and-munlock-range-normalisation-fix
-Date: Wed, 25 Nov 2026 13:05:16 -0800
-
-ULONG_MAX has the test binary's width. A 32-bit
-binary on a 64-bit kernel passes 0xffffffff, which does not overflow
-the kernel's arithmetic. Requiring EINVAL can therefore fail on a
-correct kernel.
-
-Require the calls to fail on a 32-bit binary, while retaining the EINVAL
-check on a 64-bit binary.  The mlock tests continue to check that the
-failed calls did not change VmLck.
-
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Cc: Jose A. Perez de Azpillaga <azpijr@gmail.com>
-
- tools/testing/selftests/mm/mlock2-tests.c |   19 +++++++++++++------
- 1 file changed, 13 insertions(+), 6 deletions(-)
-
---- a/tools/testing/selftests/mm/mlock2-tests.c~selftests-mm-test-mlock-and-munlock-range-normalisation-fix
-+++ a/tools/testing/selftests/mm/mlock2-tests.c
-@@ -286,6 +286,13 @@ static void test_munlock_zero_length(voi
- 	munmap(map, 2 * page_size);
- }
- 
-+/* A 32-bit request may not wrap in a 64-bit kernel. */
-+static bool overflow_rejected(int ret)
-+{
-+	return ret == -1 &&
-+		(sizeof(unsigned long) == 4 || errno == EINVAL);
-+}
-+
- static void test_mlock_length_wrap(void)
- {
- 	unsigned long page_size = getpagesize();
-@@ -301,7 +308,7 @@ static void test_mlock_length_wrap(void)
- 	vmlck_before = get_vmlck();
- 	errno = 0;
- 	ret = mlock(map, ULONG_MAX);
--	ksft_test_result(ret == -1 && errno == EINVAL,
-+	ksft_test_result(overflow_rejected(ret),
- 			 "%s: mlock() with a wrapping length is rejected\n",
- 			 __func__);
- 
-@@ -313,7 +320,7 @@ static void test_mlock_length_wrap(void)
- 	vmlck_before = get_vmlck();
- 	errno = 0;
- 	ret = mlock(map + 5, ULONG_MAX);
--	ksft_test_result(ret == -1 && errno == EINVAL,
-+	ksft_test_result(overflow_rejected(ret),
- 			 "%s: unaligned mlock() with a wrapping length is rejected\n",
- 			 __func__);
- 
-@@ -345,7 +352,7 @@ static void test_mlock_addr_overflow(voi
- 	vmlck_before = get_vmlck();
- 	errno = 0;
- 	ret = mlock(map, len);
--	ksft_test_result(ret == -1 && errno == EINVAL,
-+	ksft_test_result(overflow_rejected(ret),
- 			 "%s: mlock() with an overflowing addr + len is rejected\n",
- 			 __func__);
- 
-@@ -369,18 +376,18 @@ static void test_munlock_range_overflow(
- 		ksft_exit_fail_msg("mmap error: %s\n", strerror(errno));
- 
- 	errno = 0;
--	ksft_test_result(munlock(map, ULONG_MAX) == -1 && errno == EINVAL,
-+	ksft_test_result(overflow_rejected(munlock(map, ULONG_MAX)),
- 			 "%s: munlock() with a wrapping length is rejected\n",
- 			 __func__);
- 
- 	errno = 0;
--	ksft_test_result(munlock(map + 5, ULONG_MAX) == -1 && errno == EINVAL,
-+	ksft_test_result(overflow_rejected(munlock(map + 5, ULONG_MAX)),
- 			 "%s: unaligned munlock() with a wrapping length is rejected\n",
- 			 __func__);
- 
- 	len = (size_t)(0UL - (unsigned long)map);
- 	errno = 0;
--	ksft_test_result(munlock(map, len) == -1 && errno == EINVAL,
-+	ksft_test_result(overflow_rejected(munlock(map, len)),
- 			 "%s: munlock() with an overflowing addr + len is rejected\n",
- 			 __func__);
- 
-_
-
-
-From: Andrew Morton <akpm@linux-foundation.org>
-Subject: selftests/mm/mlock2-tests: skip overflow tests in 32-on-64 compat mode
-Date: Wed, 25 Nov 2026 13:05:16 -0800
-
-The range overflow tests fail on a correct 64-bit kernel when mlock2-tests
-is built as a 32-bit program.  The largest length which such a program can
-pass is 0xffffffff, and that does not wrap in a 64-bit kernel.  The kernel
-sees an ordinary 4GB request and returns -ENOMEM.  With CAP_IPC_LOCK,
-mlock() first locks every mapping from the address up to the first hole,
-so VmLck changes as well.
-
-A 32-bit program cannot pass a 64-bit kernel a range which wraps, so there
-is nothing to test.  Report the nine range overflow results as skipped.
-
-/sys/kernel/address_bits has the kernel's address size in bits so use
-that.
-
-A 64-bit program, and a 32-bit program on a 32-bit kernel, must still get
--EINVAL and an unchanged VmLck.
-
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Cc: Jose A. Perez de Azpillaga <azpijr@gmail.com>
-Cc: Alejandro Colomar <alx@kernel.org>
-Cc: David Hildenbrand <david@kernel.org>
-Cc: Jann Horn <jannh@google.com>
-Cc: Liam R. Howlett <liam@infradead.org>
-Cc: Lorenzo Stoakes <ljs@kernel.org>
-Cc: Michal Hocko <mhocko@suse.com>
-Cc: Mike Rapoport <rppt@kernel.org>
-Cc: Park Tae-sun <ts930@dgu.ac.kr>
-Cc: Pedro Falcato <pfalcato@suse.de>
-Cc: Shuah Khan <shuah@kernel.org>
-Cc: Suren Baghdasaryan <surenb@google.com>
-Cc: Vlastimil Babka <vbabka@kernel.org>
-
- tools/testing/selftests/mm/mlock2-tests.c |   43 ++++++++++++++++++++
- 1 file changed, 43 insertions(+)
-
---- a/tools/testing/selftests/mm/mlock2-tests.c~selftests-mm-mlock2-tests-skip-overflow-tests-in-32-on-64-compat-mode
-+++ a/tools/testing/selftests/mm/mlock2-tests.c
-@@ -293,6 +293,40 @@ static bool overflow_rejected(int ret)
- 		(sizeof(unsigned long) == 4 || errno == EINVAL);
- }
- 
-+/*
-+ * Return true for a 32-bit program on a 64-bit kernel.
-+ * /sys/kernel/address_bits is the size of a kernel pointer in bits.
-+ */
-+static bool is_compat_task(void)
-+{
-+	unsigned int bits = 0;
-+	FILE *file;
-+
-+	file = fopen("/sys/kernel/address_bits", "r");
-+	if (file) {
-+		if (fscanf(file, "%u", &bits) != 1)
-+			bits = 0;
-+		fclose(file);
-+	}
-+
-+	return bits > 8 * sizeof(long);
-+}
-+
-+/*
-+ * A 32-bit program cannot pass a 64-bit kernel a range which wraps.
-+ * In that case report the test's results as skipped and return true.
-+ */
-+static bool skip_overflow_test(const char *test, int nr_results)
-+{
-+	if (!is_compat_task())
-+		return false;
-+
-+	while (nr_results--)
-+		ksft_test_result_skip("%s: 32-bit program on a 64-bit kernel\n", test);
-+
-+	return true;
-+}
-+
- static void test_mlock_length_wrap(void)
- {
- 	unsigned long page_size = getpagesize();
-@@ -300,6 +334,9 @@ static void test_mlock_length_wrap(void)
- 	char *map;
- 	int ret;
- 
-+	if (skip_overflow_test(__func__, 4))
-+		return;
-+
- 	map = mmap(NULL, 2 * page_size, PROT_READ | PROT_WRITE,
- 		   MAP_ANONYMOUS | MAP_PRIVATE, -1, 0);
- 	if (map == MAP_FAILED)
-@@ -340,6 +377,9 @@ static void test_mlock_addr_overflow(voi
- 	char *map;
- 	int ret;
- 
-+	if (skip_overflow_test(__func__, 2))
-+		return;
-+
- 	map = mmap(NULL, 2 * page_size, PROT_READ | PROT_WRITE,
- 		   MAP_ANONYMOUS | MAP_PRIVATE, -1, 0);
- 	if (map == MAP_FAILED)
-@@ -370,6 +410,9 @@ static void test_munlock_range_overflow(
- 	size_t len;
- 	char *map;
- 
-+	if (skip_overflow_test(__func__, 3))
-+		return;
-+
- 	map = mmap(NULL, 2 * page_size, PROT_READ | PROT_WRITE,
- 		   MAP_ANONYMOUS | MAP_PRIVATE, -1, 0);
- 	if (map == MAP_FAILED)
-_
-
+AULA
+Enviado desde mi iPhone
