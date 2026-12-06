@@ -1,88 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796569287;
-	b=UAAx3SGW4VkyBL5s9mcpeApUiquT/22J8IBhlhSe0qxKwqL5O/nDRKBGdPWgybETM/j5
-	 kf1QkIlNqlNbPiULydjKyq+FurNKlfhHmo+Gr9vxnMMqFiUnJ6QLdLIaPNNiN/mJ2LKOp
-	 ipkEKYTmlepGPb+ekcxJ58oCevNaKHNTNpW9ikv5WZq6LHOJJLuFUQAcK2NGK50fIAJQl
-	 mdK96kYy+elHRdkkCSHsAGp4xK1v93uuCPgbZefos7YFHn6CEjyRAtgURKLJLhYUINlRE
-	 XXUiThIByZzOTt4VkdWFzqh3heSLVlFZur00+lfE1sQ/8qW6m5pcmuEvKdTJJ1whP6A==
+	b=M9opvG7Q1jZLIcmb9JSJjrxXqwEaDA8wnt4KB01sdPvTm0fpoB45x1ZO0/ZJuGpttRIj
+	 TUzyJ0j+b+XBTEOk+54Hcd8Ji/6sgvq7vwuMj2honMEkshfIUJRrXmTpsfLiMNaGPPiN2
+	 1RbvFyLUs/R7RDVDtGf8LGNseggplCIeyGaw8pXKgfAQ6F4tefu1fr0XvrHr98IgRsat8
+	 PNhtaE2QbZiWIdaQ1+pKceo5bbg5aqDZwo7e81ZFys15Vyb0uUG9osDT8MtAjZAiWyr3J
+	 N85JXfreyu57boZYpX1X9AEc/38VNiaPV3d2mJsdC7I7sWff72zGf6/JYIxSd4HTgvQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796569287;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=CPvcHFDbo9NLdK79uuHoYpdXB3qByL9tiGKraHJ0WcU=;
-	b=d7b5M8nMVFK4j8a0Dmi8tTKZ3RSmX5MliIilDiSWJ4b34XHAlqvEV4lMj7980DEfDtin
-	 Z73fxT0SPT2E2KbIkz1BYJ/tCKw+bD8S/UX0R7+FCGcbOwg7MPZ2tbJM87YL8zgknVpGa
-	 chG68QiHHLcNcZ/dMMVD5rYQV6n8+kE9Mt1kdOnBHF7k39+BcEdydD0FXJq5ueZjjbXQ9
-	 rLbdc259IT4pBgjL1XfK84jUoJPpr3PkVL1Fi4l29iEYyzrTcC+GHfBZfhxWcApak3oF7
-	 9ZNHQPSTN86JXJtXQN72ojS+TL8U3FoZG7d1e8/G/Rqsan+EUTHV2HwRlipytJvbGNQ==
+	bh=H1JVXhBErWO6NyYVZHIPSHxYMqROqy780Df4Guh8ypU=;
+	b=Pfg9N3TrgRL6PH9oHB6pSjyFMOMuCzHep4WQMU48hR2AaGqBtTVhncIN/WKgflxbEYWL
+	 IiBeNlrgRtgdxtmcvXHYXSi+wZ4s3IpvxwjdXdwE2izjzwqvRKOF1wbFdJIfR1esC/Tms
+	 vf8gCOxiGZDcTN5bMGm9W/02HZxqclE00LrWs2Hq5Ti4Xp5gKTbnvxXMttzUjMnKXIsaB
+	 /9uOWH/8g3M799kRLpaofRqa6Vwb3PwtDKlJ5qcCAQtSRVxhAtgTllanr+exgmCwm7p0n
+	 NoHPquOr7r/RhkX4NQEHPooGAhz1QB3tKbo9jYqjwD2Pzg1AqjpnJwO3UIlECLcaYog==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=N7YfVLSS;
-	arc=none smtp.remote-ip=209.85.128.50
-Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=guKcrgZj;
+	arc=none smtp.remote-ip=209.85.221.45
+Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF23E606A31F
-	for <linux-man@vger.kernel.org>; Sun,  6 Dec 2026 15:01:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF23E606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97D01606A31F
+	for <linux-man@vger.kernel.org>; Sun,  6 Dec 2026 15:01:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97D01606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=N7YfVLSS
-Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4ba013938d7so20555795e9.2
-        for <linux-man@vger.kernel.org>; Sun, 06 Dec 2026 07:01:26 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=guKcrgZj
+Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-48e3b22e971so1202358f8f.0
+        for <linux-man@vger.kernel.org>; Sun, 06 Dec 2026 07:01:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796569285; x=1797174085; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796569286; x=1797174086; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=CPvcHFDbo9NLdK79uuHoYpdXB3qByL9tiGKraHJ0WcU=;
-        b=N7YfVLSS5ciOo0Og4+PB+55wk94uhqFXdG8GWPOPVDwf0OmqmzIjou/H03qYBULwii
-         1b0PXbUYY7Bw5ndFxjXMw8UoLMHfG0qf7sJy1g3HrTD6TUUwaTZeY6dH4aSeqA8tiXXL
-         hg6Df5Jb54HLAfypWcfrI3CIJeQm3POOHPcGhzMVQSXsAcIwXE2QcXvcqmAs+4frP7VT
-         UQlpzuF2i9KL0OM/rZ55r/LECPk6/F1ODjXuZsNsWRFQle81mSJB5KRrQPXMM+xvHyZ7
-         nSHZyVfnK8yajRYR1q/FsnLHghit+cULSZipLaN3TJONqc5tH6dM/M1bFxXwSGQdRRWX
-         gPFw==
+        bh=H1JVXhBErWO6NyYVZHIPSHxYMqROqy780Df4Guh8ypU=;
+        b=guKcrgZjgtP7QAtydTrcBNkIfIIqo0Zi9IdznmvqSmH5Q/fe0NtCg71enI0lJUh6ln
+         CRASYLsgSYuF+4y/xVnDuDdcCV6TVkaw28+yUCO7QMVAM1PCepdETr5KZtOnjrsDgUqN
+         USzdZ8hBlTxLLinUPsWTr/ba60VTQglKEehWox41VzamhXGrNvmE7kS2XYnmjq5UK5VP
+         xwuIqXxSxSRtkL4myhDES/C99RMoWAz4Qf03dV7Jtuhudxleh/0qRA08qVM6BjWnxegH
+         uD5p8GIp3NyEw5oMUWHA7P37pboAX4+zkoioTp2vNA8czShoNexYO+lIB6XZvblBq5DZ
+         0+5A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796569285; x=1797174085;
+        d=1e100.net; s=20260707; t=1796569286; x=1797174086;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=CPvcHFDbo9NLdK79uuHoYpdXB3qByL9tiGKraHJ0WcU=;
-        b=YRR0OAXyg9ZGdI+3eX0Dt53pPgpDnyzMnBn6EeuyxQwjGZmLqLRbuyXiBCTWp+atYk
-         MungdOeRjluXQRR1gLOoNqI54qXITX2Z4qihZPOi+hGegQGOUc7JRvmL9Xua7inE/7GD
-         p5bKhKJkOeruvh3kDBZKp3YPL+llyX9B5BAlWsFPjxB5TtPjHAARMdYWhh8IWyD8dZMC
-         G8Eu05RSIMvbDVOisbkYedbkUy5Lsu3f2FWVLmi7wRzwRDBrQBEgey99uJdcPsEPscSZ
-         0Enp+Kjy9hlSbJ5kcIwvlFBPQx4DrdFqvNtwwfOe5AsNsKSysN48so47sfIN0OSiwdtG
-         sIIQ==
-X-Gm-Message-State: APuU4Z8Fp76Tfs5ErQxe7QZrNhLPlfX1b+BOCzEPyzx5Yg8IXz+tgJ8A
-	hulKg2A/sPKGaI6wR8IDzcO+P5ZuetVbJkqIHY1ZeJJX7caBPb1vKPVNNwkPhw==
-X-Gm-Gg: AZFdTZfzJ+bDrqFsGRfk4XP/Nq0UZGpw/avxZR07mi/5pl0AMhG9u7HbzRy7baTdOR1
-	LUDA+kNrDgSQioTa4d0qOXD5+lJEUYFHqkQRQikjupeeF9CLtAC1xye66pa2+O0bJEST3VubFDJ
-	yFZctlo7/xyiXJzYdKbQ+YRObI3Sr8tMcU9E5+oBN3u2RED0fHwdM+kWahUNa/Ur8NLxCkusKk/
-	QIs4vHJ476wh8rg1sdfBrD5b2cS7fC3kRBVjwKgV+kNZwE8Mg12KdM6AZ3PJ84YeBnqfYG/2k+C
-	FL/M6D8BED5LjQZSAZGETOe6dxh4NIYGmlGd/orKaJyu446u/KZ+z2XR09PUtnSJDEyQqFvuCzT
-	5vxadZGSCAKD73yB7diZFHbv0FtXN8hnKmU0tUjMaXHUm7S5GhVOokvqtvqIP5Mc1ZTu/gSkqoz
-	smrvjVGNXYZwNUqyvZiSEpFIPeMUncfh8tGwNqTuc9Xe5Lr4Suwfvb0jfgTWVNPy0KuySRL3HxI
-	THwIdj+XZVk/T87mgpBrUnPYgLDMJB2jgppV6AIWw6QGi2JDOqc+pc+eMtmr7gU4VC1qg7Qg8Eu
-	GWtgaTbD8WICPuYEUVL+UP+SxOA+9ow3+NsnVrcXIUxvpBg1zE0p+ICpWg==
-X-Received: by 2002:a05:600c:628b:b0:4bb:e92c:f0ec with SMTP id 5b1f17b1804b1-4bbeb8dc4b0mr166823595e9.19.1796569284929;
-        Sun, 06 Dec 2026 07:01:24 -0800 (PST)
+        bh=H1JVXhBErWO6NyYVZHIPSHxYMqROqy780Df4Guh8ypU=;
+        b=12UDDSR3yEp7xW383rquA/tpibJyaUO6OUcKL5atC8LI/QPUfBrB93S2FOZivKV7Td
+         p7/eFR8kUVc7JYQNPZMihmv1cjgUdP0S2FBNoH+L+W2jDvxbbPy1e5PG6OHkUDBix/ve
+         xAeDOM31G3qHEad0QnAOoPpyLZASzTTn90v0OcJsbX+KCsKheazjmgTd1jPRYlmPw6sQ
+         jbDe5jIVHwAshC4befKfjcuXaEkMeJWMF3N1deyK5+fiyy3YMYcLXcQf8IXsaMb00F9I
+         9tQP5FcDI7IGVII2OmN0DwjypNsMxyziIwErsxGBrepYs9uSmajLUaLA/tT50y/6/7IG
+         XV3g==
+X-Gm-Message-State: AB4q+uGn0R34hLjN0GI4oNw0TTw5qJi/8kzxI/LgaZST/CjC9zQAIAxH
+	9pyWz3ok57As2vxyMFG0ldYNeVACQy7fuJdXfBViiqnN6LCBUs0gbn6JVRyUrg==
+X-Gm-Gg: AZFdTZe7JkqWFSpWk7RcMvNFjTWSUBKsu2EITNjS3baWFRNdNPVPAF13+KBZ0559np8
+	N0dondTo4+VHrn2xvrB4XpqeUEZheWr3cQKUJqdfH5Z68jFSc7O7Kclyq2DaeJXno7u7Ms4WLXJ
+	hjSGzoXywfI7q3OdpkvjpyqCU4S4uP317IWfYe5QJU48GeYPVPKO96UbOpcqxk72m5VG7mCRLk1
+	rhfm+rVVs3leBcqB/JOh9M04khKOi0qnUps3Oh+hwmUmaE/yp+U95oB1gxqQ65geKNJ9sWvGCyW
+	islzrATPlLnEiQDsy2LV25zyjFcW1qD8ukqofGSVL/xktHQ4ndTR3xVRjuwbnw74plkMb9P50pf
+	RpIrIszVLG5PfjPv5iUY+M8cfXW9Cv9DmpMkwcPo9Nh50BVafPJqOAdS6zcMD/DligjRC6d1DTc
+	NN5lnNQt5y6zcjE9NqxkrbEQYhcQBir+28X/xyW7KTQsr6KHqpDMgXDbR4zahdS61/wnsZu/bwg
+	nQ4kS//DG+uxXz8q0IKBwb54XUbmPAW7R8oJYUMWBfkK/qrQpAKLZLx/MRsi4tLsXHMU8htbaXJ
+	R9OVWD5pozBKR7rSxUJywNlCf4H5JBjdxufEvxMBdbdZcIpJgTytJqBmng==
+X-Received: by 2002:a05:6000:470e:b0:4a7:69c3:94d5 with SMTP id ffacd0b85a97d-4d1e9b1f91dmr16138720f8f.28.1796569285914;
+        Sun, 06 Dec 2026 07:01:25 -0800 (PST)
 Received: from PWS-DIONISIO-SW.powersoft.it ([151.40.37.34])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d172f363b8sm17725041f8f.22.2026.12.06.07.01.24
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d172f363b8sm17725041f8f.22.2026.12.06.07.01.25
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 07:01:24 -0800 (PST)
+        Sun, 06 Dec 2026 07:01:25 -0800 (PST)
 From: Michele Dionisio <michele.dionisio@gmail.com>
 To: Alejandro Colomar <alx+linux-man@kernel.org>
 Cc: linux-man@vger.kernel.org
-Subject: [PATCH v1 1/2] man/man7/tcp.7: Fix the allowed range of TCP_SYNCNT
-Date: Sun,  6 Dec 2026 16:01:10 +0100
-Message-ID: <295a86837ca1327357a4264baba97b2237c44292.1796568595.git.michele.dionisio@gmail.com>
+Subject: [PATCH v1 2/2] man/man7/tcp.7: Fix the maximum of tcp_syn_retries
+Date: Sun,  6 Dec 2026 16:01:11 +0100
+Message-ID: <906d15de02968d24b04510e53d4a2576c53f0382.1796568595.git.michele.dionisio@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <cover.1796568595.git.michele.dionisio@gmail.com>
 References: <cover.1796568595.git.michele.dionisio@gmail.com>
@@ -97,42 +97,29 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The kernel accepts only values from 1 to 127 for TCP_SYNCNT, and
-fails with EINVAL otherwise: tcp_sock_set_syncnt() in
-net/ipv4/tcp.c rejects "val < 1 || val > MAX_TCP_SYNCNT", and
-MAX_TCP_SYNCNT is 127 in include/net/tcp.h.  The page said that the
-value "cannot exceed 255", but setting any value in 128..255 fails
-with EINVAL, as does 0.
-
-MAX_TCP_SYNCNT is already 127 in the first commit of the kernel git
-history (linux.git 1da177e4c3f4, "Linux-2.6.12-rc2").
-
-Tested with a program that calls setsockopt(2) with TCP_SYNCNT on a
-TCP socket: 1, 4, 126 and 127 succeed; 0, 128, 200, 255 and 256 fail
-with EINVAL.
+The sysctl is bounded by MAX_TCP_SYNCNT (127) in
+net/ipv4/sysctl_net_ipv4.c, and the kernel documentation
+(Documentation/networking/ip-sysctl.rst) already says "Should not be
+higher than 127".
 
 Signed-off-by: Michele Dionisio <michele.dionisio@gmail.com>
 ---
- man/man7/tcp.7 | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ man/man7/tcp.7 | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/man/man7/tcp.7 b/man/man7/tcp.7
-index bfa9c5ecf098..00cf226402c6 100644
+index 00cf226402c6..b324d2a7caf2 100644
 --- a/man/man7/tcp.7
 +++ b/man/man7/tcp.7
-@@ -1190,7 +1190,11 @@ .SS Socket options
- .\" Precisely: since Linux 2.3.18
- Set the number of SYN retransmits that TCP should send before
- aborting the attempt to connect.
--It cannot exceed 255.
-+The value must be between 1 and 127;
-+otherwise,
-+.BR setsockopt (2)
-+fails with the error
-+.BR EINVAL .
- This option should not be used in code intended to be portable.
- .TP
- .BR TCP_SAVE_SYN " (since Linux 4.3)"
+@@ -839,7 +839,7 @@ .SS /proc interfaces
+ .\" Since Linux 2.1.38
+ The maximum number of times initial SYNs for an active TCP
+ connection attempt will be retransmitted.
+-This value should not be higher than 255.
++This value should not be higher than 127.
+ The default value is 6, which corresponds to retrying for up to
+ approximately 127 seconds.
+ Before Linux 3.7,
 -- 
 2.43.0
 
