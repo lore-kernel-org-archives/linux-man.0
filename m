@@ -1,53 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.125.188.122
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796759515;
-	b=IKdmAvMLJSLzniemjsth8yFGOIgxHKWCvm2BaGw0VX8JsMBQKWVbc6wshAY0tCHRTQ+x
-	 /bGRlW//IzWnmIWl+BxQ/ub5SGYgrGUMPY2RzVI2XUpxE6zEl/Y7IiF0+jPRIlx+Zz8UA
-	 PvMOA3Qi8xhluu0oGz0An5n3btAlUBJbm1hMXc8FmeZpVyk0UUjKKO/Jof7uJjaLMqs63
-	 dBFsPTU8H7mD7iRJMOTQDeKYZbxhRacebAAMQiYFLRFTIMQloFu4cU7yR5L7EOGXhHtDb
-	 r6US433w3jkUvhfgqbd6ur2v9mLK8LsFBoIAqSopSJX+p8djV0mN0XIIfCV2/R+IMKg==
+	t=1796858276;
+	b=qPLGAuoI3Jmb5EHOMOstXAf0BXDaHX3XkEHl7KhybkTNHK1/ytDj8ueLiCC4a3KsTi+S
+	 UbE7ABse1y8Ss3Llu5HWr4eS2dqyGZpnXRtyh24Cf8HMbZ2pe4gHxppi6w+aERMwO0ziO
+	 xGPXwBdoSetkItWOob1tDrwjLPaai91jQJqpvvyu1UgLSaCP55lzMUXkAZSwIzAPvGB+g
+	 0cnEo3j/eJXQHN0jNpV+JypXS1i7+wCT1oMJZFqLtw7Q+aTxP23z6NKMsBxjoOL3u/X6d
+	 sdaTp/tkGyfTH7Cw8Q6pwsQTRuT/Woc6bI9qlRtLJbhVez/p5jeFY2bqkTnvxwJl+ZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796759515;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=agEpS57KymbdscChNIUa2fBEKagwTSl7qjhTh7rZNQQ=;
-	b=iwi+7WDM1M3Ntbv+gE6MTTyfs41sJEnUc8kWlcC7SctiI1NsXS4kT27TQChjD3xlNso/
-	 Szc4X5OTfmVRkF1IpgtkvNagAhKqGZdAsyEcw5Mi2dq5Z6qTSABN0rhMUy9U0axk7UZ7N
-	 bnN9v4JbBPqy3OgGN3f4LOXzWa1q3r81fE8s+ejAia6TG9t1jVJoJPyVQbb8M37NPhiQO
-	 2IKpMp4+Ek7V4nLUMtCDuBTTU4hrhZqqj2XKYWS4rJYPTqYCPMEeYksmtIxFZ9vTQ+yfL
-	 P9A0c76HpuUawhRf2asl8MDbnFpok+8Q9HUzx6ofyqaKUDnMIwuTcqFuw6ykrqlHoIA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796858276;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:
+	 X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=C/J21omiFv2ZjuBgM+Xb27GUT2Ez3RoFNieIkJymEj4=;
+	b=ZFEOYuaNB60x75jHdah4KCxstZHnj91rLcKHNCRqN48p6lBvP/FWuRj4miPYgtMCCXyc
+	 OFwX3kg4F7MAUVY90bdD9S37V2OReW4pBzqshQFSpOxHzMdy18Ye5VleKo6hsz9JmID8+
+	 C2ZCup7q+VT8D9m3BSi/tZcu1JgR+msUiqJ7jz41Gb8UwiVi2evjWjgc17qcFlyoh1943
+	 u2X4bnGBArlBbqlBaNztMDPCEbV0HsUDDsK+3bENOmv1ipAfXorqXsaHGs2R9JHHWjV08
+	 eGyKz7fboAhpdI7eTlFZ7GPkJdjYHQEK7O5zhvbiVDJ/5kGQswmxXed3hHWpKeP8GfQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H3BR+nGv;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=canonical.com;
+	spf=pass smtp.mailfrom=canonical.com;
+	dkim=pass header.d=canonical.com header.i=@canonical.com header.a=rsa-sha256 header.s=20251003 header.b=k2U+I6Mm;
+	arc=none smtp.remote-ip=185.125.188.122
+Received: from smtp-relay-internal-0.canonical.com (smtp-relay-internal-0.canonical.com [185.125.188.122])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09899606A31D
-	for <linux-man@vger.kernel.org>; Tue,  8 Dec 2026 19:51:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2D2C606A31A
+	for <linux-man@vger.kernel.org>; Wed,  9 Dec 2026 23:17:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2D2C606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=canonical.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=canonical.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H3BR+nGv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D627D1F0092B;
-	Tue,  8 Dec 2026 19:51:53 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796759514;
-	bh=agEpS57KymbdscChNIUa2fBEKagwTSl7qjhTh7rZNQQ=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=H3BR+nGvx0AYGxHqZFZU4xozuayEELQAYnEhqu883p6XUz1P8WLz3TQ84CO9S+QAM
-	 bXzMBBgocszDOtwQhCROBedROGOT2GbB+dtUFB6K7W5gJ3FVnDTW7LUZVcu6uR4M+W
-	 wAsaUei65lRCKN+ccTa/P7X+/0kuXbXvPkLOXS+Oda654FAjt8tOhcjzEcaHNk3Kun
-	 IOM47WGGs8M1KeHT4YbHS3XmQVQN4qO1mNK1SHeKeumIR0SPmivvcMcSo3ApHO21YQ
-	 KcbMQPYI0ALyag8ru6Ze99DjgbFkoVjw1bElD70ltNcbVdeHpsX51akilQD4PXT1hG
-	 U7PHuYn8nP5qQ==
-Date: Tue, 8 Dec 2026 20:51:51 +0100
-From: Alejandro Colomar <alx+linux-man@kernel.org>
-To: "G. Branden Robinson" <g.branden.robinson@gmail.com>
-Cc: groff@gnu.org, linux-man@vger.kernel.org
-Subject: Re: MR.sed rides again (was: groff 1.25.0 released)
-Message-ID: <axhfRfgYNZFgMwPe@devuan>
-References: <20261108200022.5xbnilb3ut4qef6w@illithid>
- <avDd1g8KQ9tzkUzF@debian>
- <20261208115633.hbub2hdbk4fmyqic@illithid>
+	dkim=pass (4096-bit key, unprotected) header.d=canonical.com header.i=@canonical.com header.a=rsa-sha256 header.s=20251003 header.b=k2U+I6Mm
+Received: from mail-ot1-f70.google.com (mail-ot1-f70.google.com [209.85.210.70])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-relay-internal-0.canonical.com (Postfix) with ESMTPS id DB18F3FC4B
+	for <linux-man@vger.kernel.org>; Wed,  9 Dec 2026 23:17:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=canonical.com;
+	s=20251003; t=1796858273;
+	bh=C/J21omiFv2ZjuBgM+Xb27GUT2Ez3RoFNieIkJymEj4=;
+	h=From:Date:Subject:MIME-Version:Content-Type:Message-Id:To:Cc;
+	b=k2U+I6MmlmQCRZ1/TpDQOKuq5tnYNHU6nbfijNc/L72YGPe/0HyynGNaCW0S6py/g
+	 uFa2js4AWqTRxqpLjCbWomYuTU+XDYwwGKYg8uLi5egwu0/m8KlBV8/8WUe94DDXpm
+	 h8Wy41LKS4kNqzi0BV+Cslj3D+mnioBFAOc1F9YiGVqempbeR4k1fUSsfIjjRFakHP
+	 1EUNFy/DpFmd3B1YlYYnGWNSbM/LHCmZU7paPjsm2mbESkGImYkxXXf8AHDCQ0wBcU
+	 mFXjOZjbFzGgIQtWDiAnyfwXwXV8bA4cw7XuiSH8Mw2SGKu/ChJwLoF1oeUTNNznfF
+	 3OoYs52u1lmDJg0rHL20iTQhJEiozJJTW2+rJQoZhHQM5Nb/6q1FfI0+GO5TlJSRYY
+	 1eNNU3O20ZjS9PaK3Ql+AFaQ0TyIxsXTwTN5Ir3KgjOZOMo9s8HtNz4nBfz9x38zIt
+	 wcFsLE0RJdSkty5jbHfjA5n9VwxOyGtaL/5kE97oztcdE8bMp/bkiruSeTK998F0Wy
+	 h0VG5/oB6ne5AysBNtUZ8UMpEPDzoEJXj6x/72TI8WsCI3TYCg8UAVXR04F8PluT8H
+	 dSDIv4crSfMX1w0kLbPQcDIZaX5s7AUQkuaGhULmFTUvrtN9DnEBotHLFdw0+sGpDX
+	 nSxBb00Bsmhd9gEwJzCcmVr8=
+Received: by mail-ot1-f70.google.com with SMTP id 46e09a7af769-86445b6e293so48448a34.2
+        for <linux-man@vger.kernel.org>; Wed, 09 Dec 2026 15:17:53 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796858272; x=1797463072;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=C/J21omiFv2ZjuBgM+Xb27GUT2Ez3RoFNieIkJymEj4=;
+        b=Uhm3bMRD8clKVxJmIdmUu1VYI8WR3yA2z559mCFuKsn0PFxPP0gVPd1TtDzfAJcNMN
+         2y3sEeGnOwiDtPbEA6iorbTeEqAOJatpBXZEr5JbNRg5l4560EQGwMoT/a/K+Fnrtve1
+         EQR+BppazkRLLTupbm6kJcZShm8tPL34B9VgyHhebKgwUDA/u+IqIwixF6KhN3pCIXb2
+         2JCTZW+PhrnXkTUHmgYrQlKmMWU7zisp8DW/NuRAWWMV2ouTnbL1RtF8KcOvMG4QjTdp
+         kXLF98Bz7lXF2ZQ07ANTtN28ZHSop57+8y2HF62emmIKlOxhyeuwOfRuVnK0wLi/ssIv
+         N0SA==
+X-Gm-Message-State: APuU4Z9xZo7zrsVU3DAl4aB0/CniUhZy5UjBv7LutAvU9ALiYbCKNyjH
+	AK1XS1xoBkcnaW19v4zPxvZY0zDUYZT8GwGAszztvmPEX4kpgBWrtp9hYCw5itoLgvCbK3liAQN
+	5oMF/3Pw6BoQ2xe1aroqCxm3QVzkTe94mapIK8kaOfSLJPIF1fHVQW22DR4nT3ZKac52AyNVw0g
+	n+YNDitr1qNg==
+X-Gm-Gg: AZFdTZf/+B6N7I8oLLwp8LbQcHwJRlZlv8NA4Qoej91Ow7mg1bnTjFI84orSEXpqOpM
+	hR2nJKjtxR/gK/+zyHYNXqyHB07Gz98u3oIBVwn+Olk6Au6Ucj4H8rhMuhqJyiyGjTej7+tpfjp
+	MTlXfBVk42xsIqdctN56s2GgDKv1i5Gf9L5rA/eQH4dJrJm04Nh5LoPWQSWECoo5aCCl/dzCGRP
+	Z2yg7kKgoPodwT6fZ248RwiryDFtnADSM0oAsIIBmf0uFYL6xthKZIVcTwGTItLLmN2VVT9q9aK
+	y/pBxEG3cdjtifbumVowATy/lGFToER1vxXVwPTo3KYfSQZZigt6hspiyfvIggML0VQN5Bfd8RR
+	/12bqSCbSm5E8aWs3Gj7DyB5qgc9Ey3sA78hWh97D8omHRzSFTZWfnOYIMhi6gFwx9n3IkSe66z
+	+cS7nNzTVHlPzM0Tpsy3afQckAVT4=
+X-Received: by 2002:a05:6830:448d:b0:863:fb93:e619 with SMTP id 46e09a7af769-8643c1158abmr3503849a34.2.1796858272676;
+        Wed, 09 Dec 2026 15:17:52 -0800 (PST)
+X-Received: by 2002:a05:6830:448d:b0:863:fb93:e619 with SMTP id 46e09a7af769-8643c1158abmr3503835a34.2.1796858272358;
+        Wed, 09 Dec 2026 15:17:52 -0800 (PST)
+Received: from [127.0.1.1] ([2600:6c45:3000:1420:a2a9:73e8:7b29:5c61])
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8643d98262csm3553249a34.20.2026.12.09.15.17.51
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 15:17:51 -0800 (PST)
+From: Wesley Hershberger <wesley.hershberger@canonical.com>
+Date: Wed, 09 Dec 2026 17:17:33 -0600
+Subject: [PATCH] man/man2/timerfd_create.2: Clarify bounds for
+ timerfd_settime
 X-Mailing-List: linux-man@vger.kernel.org
 List-Id: <linux-man.vger.kernel.org>
 List-Post: <mailto:linux-man@vger.kernel.org>
@@ -57,589 +102,71 @@ List-Unsubscribe: <mailto:linux-man+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-man+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="p6brqyenpozazugq"
-Content-Disposition: inline
-In-Reply-To: <20261208115633.hbub2hdbk4fmyqic@illithid>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261209-fix-timerfd-create-v1-1-e6fa1632f31b@canonical.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/x2MSwqAMBDFriKzdqCtKNWriAvRV52FH6YiQvHuF
+ peBJIkiVBCpKxIpboly7BlsWdC0jvsCljkzOeMa60zLQR6+ZIOGmSfFeIFb6ysPeNvUhnJ4KrL
+ 1T/vhfT+yHiFxZAAAAA==
+X-Change-ID: 20261209-fix-timerfd-create-91838ee81650
+To: Alejandro Colomar <alx+linux-man@kernel.org>
+Cc: linux-man@vger.kernel.org, 
+ Wesley Hershberger <wesley.hershberger@canonical.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1270;
+ i=wesley.hershberger@canonical.com; h=from:subject:message-id;
+ bh=d5n9qh9kOeVw2yxER907IhXzx/zM90m7s51hqfZT5g8=;
+ b=owEB7QES/pANAwAKAfkogKziOh25AcsmYgBrGeGfXtRD8SKMFRwM1Cwm0rud+anVy2J9iQT20
+ GMZ6rXInziJAbMEAAEKAB0WIQQsIHxFLwpehxEbQ8r5KICs4joduQUCaxnhnwAKCRD5KICs4jod
+ ub0dC/42qFi4qP1R/WCdUI7bw9lhQqEmWIbpabfB49VzWF/WSHNnjbjQ3EoLIQkzxL60ASr1m24
+ 1Ge2iC03u825NpNW/lB46KNq2RbhIYCTsPHAnB/LuCJXAv2qqcElh3TxBWpW3J8rINeOqhAkN1G
+ C8qaexoAWrGlF1kvwy1KfWuvMrsDyFQASaz4+ATHStIZ2J/6brgtF9iVBOYGvyZ9sl9SsXMSohD
+ IPOLm4irQFLvTPd0fZD/jI7QUQyMQmLBXwoXuYvJr4gYOShtonyQFGjdMjboqk/XUkvvO5tqjoq
+ TadKIb5TIGc+DCu3k5lWrG6sPzUuPDpw9FTV7fn6H+FB9nJrtqr/S77Ko3H4gXnf1P5O8czj7Ku
+ FRjeZA3lJ12Vzi8YLAbAxSr99+khmFINY13RXMT6+rN5qPloLza4aA5FtLgg6eDc/GCjhWozN82
+ L7Mac6HKsek/yNQV7ZFIyzwVobrcugaLckffiFck2ugHZeRNrE9RQtYGbtCYBNCVrZeVA=
+X-Developer-Key: i=wesley.hershberger@canonical.com; a=openpgp;
+ fpr=2C207C452F0A5E87111B43CAF92880ACE23A1DB9
 
+See do_timerfd_settime, itimerspec64_valid, and timespec64_valid
 
---p6brqyenpozazugq
-Content-Type: text/plain; protected-headers=v1; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-From: Alejandro Colomar <alx+linux-man@kernel.org>
-To: "G. Branden Robinson" <g.branden.robinson@gmail.com>
-Cc: groff@gnu.org, linux-man@vger.kernel.org
-Subject: Re: MR.sed rides again (was: groff 1.25.0 released)
-Message-ID: <axhfRfgYNZFgMwPe@devuan>
-References: <20261108200022.5xbnilb3ut4qef6w@illithid>
- <avDd1g8KQ9tzkUzF@debian>
- <20261208115633.hbub2hdbk4fmyqic@illithid>
-MIME-Version: 1.0
-In-Reply-To: <20261208115633.hbub2hdbk4fmyqic@illithid>
+Signed-off-by: Wesley Hershberger <wesley.hershberger@canonical.com>
+---
+This behavior seems marginally undocumented; I suspect that the
+undocumented case (sec < 0) is relevant for a nasty little race
+condition I'm working on in gnome-online-accounts.
 
-Hi Branden,
+I attempted to run the link/check make targets but they fail on the
+futex_waitv.2. Happy to make adjustments as needed.
+---
+ man/man2/timerfd_create.2 | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-> Date: 2026-12-08 05:56:33-0600
-> From: "G. Branden Robinson" <g.branden.robinson@gmail.com>
->
-> Hi Alex,
->=20
-> At 2026-11-08T22:15:36+0100, Alejandro Colomar wrote:
-> > > Date: 2026-11-08 14:00:22-0600
-> > > From: "G. Branden Robinson" <g.branden.robinson@gmail.com>
-> > >
-> > > We are pleased to announce the availability of groff 1.25.0.
-> > [...]
-> > >=20
-> > > Acknowledgements
-> > > =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
-> > >=20
-> > > We'd like to thank the following people for helping ensure the
-> > > quality of this release.
-> > >=20
-> > > Alex Colomar
-> >=20
-> > :-)
-> >=20
-> > Would you mind having a look at Mr. Sed and his friends?
-> > (Unless/after you have any regression reports.)
->=20
-> Please review the attached file and advise how you'd like the changes
-> further communicated.  The script-driven ones are (mostly) too large to
-> handle through vger, as we've seen.
+diff --git a/man/man2/timerfd_create.2 b/man/man2/timerfd_create.2
+index 38a419e60..fc0f30bb4 100644
+--- a/man/man2/timerfd_create.2
++++ b/man/man2/timerfd_create.2
+@@ -465,9 +465,11 @@ See NOTES.
+ .TP
+ .B EINVAL
+ .I new_value
+-is not properly initialized (one of the
+-.I tv_nsec
+-falls outside the range zero to 999,999,999).
++is not properly initialized
++.RI ( tv_nsec
++> 999,999,999 or
++.I tv_sec
++< 0).
+ .TP
+ .B EINVAL
+ .\" This case only checked since Linux 2.6.29, and Linux 2.2.2[78].some-stable-version.
 
-You can send a normal patch set with the preparation commits --which are
-small--, and then we can see what to do after that.  (I guess you can
-send the script and commit message for the large patch and I can
-re-create it.)
+---
+base-commit: a8e1820619eb596a849f6ab858be446f9b2968d2
+change-id: 20261209-fix-timerfd-create-91838ee81650
 
->=20
-> > BTW, I have some old patches for you, and I'd need you to bump gnulib
-> > to be able to work on them.  Would you mind bumping it?
->=20
-> I plan to bump it shortly after 1 January (when they tag a new stable
-> branch)--will that be too late?  :)
+Best regards,
+-- 
+Wesley Hershberger <wesley.hershberger@canonical.com>
 
-That's fine.  Especially, given how much time has passed already, this
-is just a rounding error.  :)
-
-
-Have a lovely night!
-Alex
-
->=20
-> Regards,
-> Branden
-
-> $ git log --reverse -p origin..0a27b3dd9 | cat
-> commit 34d56948d3484a1aa0e58da38b10340228522356
-> Author: G. Branden Robinson <g.branden.robinson@gmail.com>
-> Date:   Tue Dec 8 04:25:26 2026 -0600
->=20
->     man/*: Prepare for migration to MR macro (1/2).
->    =20
->     Drop prefixed hyphenation control escape sequences from man page cross
->     references; the `MR` macro ensures that man page names are not
->     automatically hyphenated.
->=20
-> diff --git a/man/man1/git-bisect-rebase.1 b/man/man1/git-bisect-rebase.1
-> index 5ecf8fb37..95a0e400a 100644
-> --- a/man/man1/git-bisect-rebase.1
-> +++ b/man/man1/git-bisect-rebase.1
-> @@ -15,7 +15,7 @@ .SH SYNOPSIS
->  .RI [ \-\-abort | \-\-continue | \-\-quit ]
->  .YS
->  .SH DESCRIPTION
-> -.BR \%git\-bisect\-rebase (1)
-> +.BR git\-bisect\-rebase (1)
->  rebases
->  .I branch
->  on top of
-> @@ -26,17 +26,17 @@ .SH DESCRIPTION
->  which introduces a conflict.
->  .P
->  It uses
-> -.BR \%git\-bisect (1)
-> +.BR git\-bisect (1)
->  to find the conflicts efficiently,
->  and
-> -.BR \%git\-rebase (1)
-> +.BR git\-rebase (1)
->  to perform the rebase operations.
->  .SH PARAMETERS
->  .I \%upstream
->  and
->  .I branch
->  are interpreted as if by
-> -.BR \%git-rebase (1).
-> +.BR git-rebase (1).
->  .SH OPTIONS
->  .SS Mode options
->  .TP
-> @@ -54,12 +54,12 @@ .SS Mode options
->  but HEAD is not reset.
->  .SS git\-bisect(1) options
->  The following options are interpreted as if by
-> -.BR \%git\-bisect (1).
-> +.BR git\-bisect (1).
->  .TP
->  .B \-\-first\-parent
->  .SS git-rebase(1) options
->  The following options are interpreted as if by
-> -.BR \%git\-rebase (1).
-> +.BR git\-rebase (1).
->  .TP
->  .BR \-\-rebase\-merges [=3D\f[I]arg\f[]]
->  .TQ
-> diff --git a/man/man2/syscalls.2 b/man/man2/syscalls.2
-> index cea26b5ad..620c3e905 100644
-> --- a/man/man2/syscalls.2
-> +++ b/man/man2/syscalls.2
-> @@ -694,7 +694,7 @@ .SS System call list
->  .BR sched_get_affinity (2)
->  T}     2.6     T{
->  Name of
-> -.BR \%sched_getaffinity (2)
-> +.BR sched_getaffinity (2)
->  on SPARC and SPARC64
->  T}
->  \f[B]sched_get_priority_max\f[](2)     2.0
-> @@ -708,7 +708,7 @@ .SS System call list
->  .BR sched_set_affinity (2)
->  T}     2.6     T{
->  Name of
-> -.BR \%sched_setaffinity (2)
-> +.BR sched_setaffinity (2)
->  on SPARC and SPARC64
->  T}
->  \f[B]sched_setaffinity\f[](2)  2.6
-> diff --git a/man/man3/pthread_setcancelstate.3 b/man/man3/pthread_setcanc=
-elstate.3
-> index 47f999d3c..446886cfa 100644
-> --- a/man/man3/pthread_setcancelstate.3
-> +++ b/man/man3/pthread_setcancelstate.3
-> @@ -130,7 +130,7 @@ .SH HISTORY
->  POSIX.1-2001.
->  .SH NOTES
->  For details of what happens when a thread is canceled, see
-> -.BR \%pthread_cancel (3).
-> +.BR pthread_cancel (3).
->  .P
->  Briefly disabling cancelability is useful
->  if a thread performs some critical action
-> diff --git a/man/man3/sigpause.3 b/man/man3/sigpause.3
-> index ee1370772..bf85ed3d0 100644
-> --- a/man/man3/sigpause.3
-> +++ b/man/man3/sigpause.3
-> @@ -111,7 +111,7 @@ .SH HISTORY
->  .\" __xpg_sigpause: UNIX 95, spec 1170, SVID, SVr4, XPG
->  The unfortunate situation with two incompatible functions with the
->  same name was solved by the
-> -.BR \%sigsuspend (2)
-> +.BR sigsuspend (2)
->  function, that takes a
->  .I "sigset_t\ *"
->  argument (instead of an
-> diff --git a/man/man3/static_assert.3 b/man/man3/static_assert.3
-> index 795e567e3..279051c13 100644
-> --- a/man/man3/static_assert.3
-> +++ b/man/man3/static_assert.3
-> @@ -19,7 +19,7 @@ .SH SYNOPSIS
->  .fi
->  .SH DESCRIPTION
->  This macro is similar to
-> -.BR \%assert (3),
-> +.BR assert (3),
->  but it works at compile time,
->  generating a compilation error (with an optional message)
->  when the input is false (i.e., compares equal to zero).
-> @@ -32,7 +32,7 @@ .SH DESCRIPTION
->  Since C23, this argument is optional.
->  .P
->  There's a keyword,
-> -.BR \%_Static_assert (),
-> +.BR _Static_assert (),
->  that behaves identically,
->  and can be used without including
->  .IR <assert.h> .
-> diff --git a/man/man3head/printf.h.3head b/man/man3head/printf.h.3head
-> index 06c6a478a..a1b73d7c5 100644
-> --- a/man/man3head/printf.h.3head
-> +++ b/man/man3head/printf.h.3head
-> @@ -224,15 +224,15 @@ .SH ERRORS
->  .SH STANDARDS
->  GNU.
->  .SH HISTORY
-> -.BR \%register_printf_function (3)
-> +.BR register_printf_function (3)
->  is an older function similar to
-> -.BR \%register_printf_specifier (),
-> +.BR register_printf_specifier (),
->  and is now deprecated.
->  That function can't handle user-defined types.
->  .P
-> -.BR \%register_printf_specifier ()
-> +.BR register_printf_specifier ()
->  supersedes
-> -.BR \%register_printf_function (3).
-> +.BR register_printf_function (3).
->  .SH EXAMPLES
->  The following example program registers the 'b' and 'B' specifiers
->  to print integers in binary format,
-> diff --git a/man/man5/ld.so.conf.5 b/man/man5/ld.so.conf.5
-> index a94e82747..d2d34a982 100644
-> --- a/man/man5/ld.so.conf.5
-> +++ b/man/man5/ld.so.conf.5
-> @@ -11,7 +11,7 @@ .SH DESCRIPTION
->  in which to search for libraries.
->  .P
->  The file is parsed by
-> -.BR \%ldconfig (8)
-> +.BR ldconfig (8)
->  and the results stored in
->  .IR /etc/ld.so.cache .
->  .SS Directives
-> diff --git a/man/man5/tunables.conf.5 b/man/man5/tunables.conf.5
-> index 53bc99c58..8940e3c05 100644
-> --- a/man/man5/tunables.conf.5
-> +++ b/man/man5/tunables.conf.5
-> @@ -11,7 +11,7 @@ .SH DESCRIPTION
->  to alter the runtime library behavior to match their workload.
->  .P
->  The file is parsed by
-> -.BR \%ldconfig (8)
-> +.BR ldconfig (8)
->  and the results stored in
->  .IR /etc/ld.so.cache .
->  The resulting data is read when the program starts execution.
-> @@ -41,7 +41,7 @@ .SS Directives
->  The syntax allows lines to start with the keyword
->  .B include
->  followed by a
-> -.BR \%glob (7)
-> +.BR glob (7)
->  pattern.
->  Files matching that pattern will be processed
->  as if their contents were included at that point.
->=20
-> commit 0a27b3dd913bc6d7a5165e2465dd0d1f9be78db1
-> Author: G. Branden Robinson <g.branden.robinson@gmail.com>
-> Date:   Tue Dec 8 05:11:19 2026 -0600
->=20
->     man/*: Prepare for migration to MR macro (2/2).
->    =20
->     Normalize whitespace between `BR` macro arguments.
->    =20
->     This fixes several instances of incorrect boldfacing of the man secti=
-on
->     (or "chapter", contrast the within-page sectioning of the `SH` macro).
->=20
-> diff --git a/man/man2/madvise.2 b/man/man2/madvise.2
-> index 478b068e7..6f503e9d2 100644
-> --- a/man/man2/madvise.2
-> +++ b/man/man2/madvise.2
-> @@ -619,7 +619,7 @@ .SS Linux-specific advice values
->  or
->  .BR VM_IO ,
->  or secret memory regions created using
-> -.BR memfd_secret(2) .
-> +.BR memfd_secret (2) .
->  .IP
->  Note that with
->  .BR MADV_POPULATE_READ ,
-> @@ -668,7 +668,7 @@ .SS Linux-specific advice values
->  or
->  .BR VM_IO ,
->  or secret memory regions created using
-> -.BR memfd_secret(2) .
-> +.BR memfd_secret (2) .
->  .IP
->  Note that with
->  .BR MADV_POPULATE_WRITE ,
-> @@ -903,7 +903,7 @@ .SH ERRORS
->  or
->  .BR VM_PFNMAP ,
->  or secret memory regions created using
-> -.BR memfd_secret(2) .
-> +.BR memfd_secret (2) .
->  .TP
->  .B EINVAL
->  .I advice
-> diff --git a/man/man2/memfd_create.2 b/man/man2/memfd_create.2
-> index 304db507b..bf8675f43 100644
-> --- a/man/man2/memfd_create.2
-> +++ b/man/man2/memfd_create.2
-> @@ -231,7 +231,7 @@ .SH NOTES
->  In particular, it can be used as an alternative to creating files in
->  .I tmp
->  or as an alternative to using the
-> -.BR  open (2)
-> +.BR open (2)
->  .B O_TMPFILE
->  in cases where there is no intention to actually link the
->  resulting file into the filesystem.
-> diff --git a/man/man2const/FS_IOC_SETFLAGS.2const b/man/man2const/FS_IOC_=
-SETFLAGS.2const
-> index 605ebd880..671bebae3 100644
-> --- a/man/man2const/FS_IOC_SETFLAGS.2const
-> +++ b/man/man2const/FS_IOC_SETFLAGS.2const
-> @@ -73,7 +73,7 @@ .SH DESCRIPTION
->  .BR FS_DIRSYNC_FL " \[aq]D\[aq] (since Linux 2.6.0)"
->  Write directory changes synchronously to disk.
->  This flag provides semantics equivalent to the
-> -.BR mount  (2)
-> +.BR mount (2)
->  .B MS_DIRSYNC
->  option, but on a per-directory basis.
->  This flag can be applied only to directories.
-> $ cat go.sh
-> sh migrate-01.sh
-> git add man
-> git commit -m 'man/*: Migrate to MR (1/6).'
-> sh migrate-02.sh
-> git add man
-> git commit -m 'man/*: Migrate to MR (2/6).'
-> sh migrate-03.sh
-> git add man
-> git commit -m 'man/*: Migrate to MR (3/6).'
-> sh migrate-04.sh
-> git add man
-> git commit -m 'man/*: Migrate to MR (4/6).'
-> sh migrate-05.sh
-> git add man
-> git commit -m 'man/*: Migrate to MR (5/6).'
-> sh migrate-06.sh
-> git add man
-> git commit -m 'man/*: Migrate to MR (6/6).'
-> $ bash go.sh
-> [...snip...]
-> $ git log --reverse HEAD~6..HEAD | cat
-> commit e4df0f81417c641b8253e9a584e6b9d25a49a9d1
-> Author: G. Branden Robinson <g.branden.robinson@gmail.com>
-> Date:   Tue Dec 8 05:37:32 2026 -0600
->=20
->     man/*: Migrate to MR (1/6).
->    =20
->     This change performed with the following script.
->    =20
->       #!/bin/sh
->    =20
->       # xref lacks suffix, page lacks tables
->    =20
->       render=3D"nroff -d AD=3Dl -r HY=3D0 -man -P -cbou"
->       pages=3D$(git grep -EL '^\.(TS|so)' man/man* \
->           | grep -Ev '(tzfile|tzselect|zdump|zic|time2posix|bpf-helpers)')
->       $render $pages > before.txt
->       pre=3D$(cksum < before.txt)
->       sed -Ei 's/^(\.\\["&] ?)?\.BR ([[:alpha:]_][[:graph:]]+) \(([[:digi=
-t:]][[:alnum:]]*)\)$/\1.MR \2 \3/' $pages
->       $render $pages > after.txt
->       post=3D$(cksum < after.txt)
->    =20
->       if [ "$pre" !=3D "$post" ]
->       then
->           echo page content changed: >&2
->           diff -u before.txt after.txt
->           exit 1
->       fi
->    =20
->       rm before.txt after.txt
->=20
-> commit 8b6d9bc71f5c01a3a7fc03ebb77306a0bec9633c
-> Author: G. Branden Robinson <g.branden.robinson@gmail.com>
-> Date:   Tue Dec 8 05:37:43 2026 -0600
->=20
->     man/*: Migrate to MR (2/6).
->    =20
->     This change performed with the following script.
->    =20
->       #!/bin/sh
->    =20
->       # xref has suffix, page lacks tables
->    =20
->       render=3D"nroff -d AD=3Dl -r HY=3D0 -man -P -cbou"
->       pages=3D$(git grep -EL '^\.(TS|so)' man/man* \
->           | grep -Ev '(tzfile|tzselect|zdump|zic|time2posix|bpf-helpers)')
->       $render $pages > before.txt
->       pre=3D$(cksum < before.txt)
->       sed -Ei 's/^(\.\\["&] ?)?\.BR ([[:alpha:]_][[:graph:]]+) \(([[:digi=
-t:]][[:alnum:]]*)\)(.*)$/\1.MR \2 \3 \4/' $pages
->       $render $pages > after.txt
->       post=3D$(cksum < after.txt)
->    =20
->       if [ "$pre" !=3D "$post" ]
->       then
->           echo page content changed: >&2
->           diff -u before.txt after.txt
->           exit 1
->       fi
->    =20
->       rm before.txt after.txt
->=20
-> commit cbb758b56060f6472c92237a9a6c6d19e4d38413
-> Author: G. Branden Robinson <g.branden.robinson@gmail.com>
-> Date:   Tue Dec 8 05:38:02 2026 -0600
->=20
->     man/*: Migrate to MR (3/6).
->    =20
->     This change performed with the following script.
->    =20
->       #!/bin/sh
->    =20
->       # no xref suffixes, page has tables, migrate outside of tbl regions
->    =20
->       render=3D"nroff -t -d AD=3Dl -r HY=3D0 -man -P -cbou"
->       pages=3D$(git grep -EL '^\.so' man/man* \
->           | grep -Ev '(tzfile|tzselect|zdump|zic|time2posix|bpf-helpers)')
->       $render $pages > before.txt
->       pre=3D$(cksum < before.txt)
->       sed -Ei '/^\.TS/,/^\.TE/b;s/^(\.\\["&] ?)?\.BR ([[:alpha:]_][[:grap=
-h:]]+) \(([[:digit:]][[:alnum:]]*)\)$/\1.MR \2 \3/' $pages
->       $render $pages > after.txt
->       post=3D$(cksum < after.txt)
->    =20
->       if [ "$pre" !=3D "$post" ]
->       then
->           echo page content changed: >&2
->           diff -u before.txt after.txt
->           exit 1
->       fi
->    =20
->       rm before.txt after.txt
->=20
-> commit e44fca61f003f6f71b066e28405c7c2cabb272c1
-> Author: G. Branden Robinson <g.branden.robinson@gmail.com>
-> Date:   Tue Dec 8 05:38:23 2026 -0600
->=20
->     man/*: Migrate to MR (4/6).
->    =20
->     This change performed with the following script.
->    =20
->       #!/bin/sh
->    =20
->       # xrefs have suffixes, page has tables, migrate outside of tbl regi=
-ons
->    =20
->       render=3D"nroff -t -d AD=3Dl -r HY=3D0 -man -P -cbou"
->       pages=3D$(git grep -EL '^\.so' man/man* \
->           | grep -Ev '(tzfile|tzselect|zdump|zic|time2posix|bpf-helpers)')
->       $render $pages > before.txt
->       pre=3D$(cksum < before.txt)
->       sed -Ei '/^\.TS/,/^\.TE/b;s/^(\.\\["&] ?)?\.BR ([[:alpha:]_][[:grap=
-h:]]+) \(([[:digit:]][[:alnum:]]*)\)(.*)$/\1.MR \2 \3 \4/' $pages
->       $render $pages > after.txt
->       post=3D$(cksum < after.txt)
->    =20
->       if [ "$pre" !=3D "$post" ]
->       then
->           echo page content changed: >&2
->           diff -u before.txt after.txt
->           exit 1
->       fi
->    =20
->       rm before.txt after.txt
->=20
-> commit 06a1d60d103967af01459c0c4577f3a630cb40e6
-> Author: G. Branden Robinson <g.branden.robinson@gmail.com>
-> Date:   Tue Dec 8 05:38:43 2026 -0600
->=20
->     man/*: Migrate to MR (5/6).
->    =20
->     This change performed with the following script.
->    =20
->       #!/bin/sh
->    =20
->       # no xref suffixes, page has tables, migrate text blocks inside tbl
->       # regions
->    =20
->       render=3D"nroff -t -d AD=3Dl -r HY=3D0 -man -P -cbou"
->       pages=3D$(git grep -EL '^\.so' man/man* \
->           | grep -Ev '(tzfile|tzselect|zdump|zic|time2posix|bpf-helpers)')
->       $render $pages > before.txt
->       pre=3D$(cksum < before.txt)
->       sed -Ei '/^\.TS/,/^\.TE/!b;/T\{$/{:loop;n;s/^(\.\\["&] ?)?\.BR ([[:=
-alpha:]_][[:graph:]]+) \(([[:digit:]][[:alnum:]]*)\)$/\1.MR \2 \3/;/^T\}/!b=
- loop;/T\{$/b loop}' $pages
->       $render $pages > after.txt
->       post=3D$(cksum < after.txt)
->    =20
->       if [ "$pre" !=3D "$post" ]
->       then
->           echo page content changed: >&2
->           diff -u before.txt after.txt
->           exit 1
->       fi
->    =20
->       rm before.txt after.txt
->=20
-> commit 9154131aa7da2b6543a6e44487b2047b19ec34eb
-> Author: G. Branden Robinson <g.branden.robinson@gmail.com>
-> Date:   Tue Dec 8 05:39:03 2026 -0600
->=20
->     man/*: Migrate to MR (6/6).
->    =20
->     This change performed with the following script.
->    =20
->       #!/bin/sh
->    =20
->       # xrefs have suffixes, page has tables, migrate text blocks inside =
-tbl
->       # regions
->    =20
->       render=3D"nroff -t -d AD=3Dl -r HY=3D0 -man -P -cbou"
->       pages=3D$(git grep -EL '^\.so' man/man* \
->           | grep -Ev '(tzfile|tzselect|zdump|zic|time2posix|bpf-helpers)')
->       $render $pages > before.txt
->       pre=3D$(cksum < before.txt)
->       sed -Ei '/^\.TS/,/^\.TE/!b;/T\{$/{:loop;n;s/^(\.\\["&] ?)?\.BR ([[:=
-alpha:]_][[:graph:]]+) \(([[:digit:]][[:alnum:]]*)\)(.*)$/\1.MR \2 \3 \4/;/=
-^T\}/!b loop;/T\{$/b loop}' $pages
->       $render $pages > after.txt
->       post=3D$(cksum < after.txt)
->    =20
->       if [ "$pre" !=3D "$post" ]
->       then
->           echo page content changed: >&2
->           diff -u before.txt after.txt
->           exit 1
->       fi
->    =20
->       rm before.txt after.txt
-> $ cat find-stragglers.sh
-> #!/bin/sh
->=20
-> pages=3D$(git grep -EL '^\.so' man/man* \
->     | grep -Ev '(tzfile|tzselect|zdump|zic|time2posix|bpf-helpers)')
-> grep -En '^\.BR [[:alpha:]_][[:graph:]]+ *\([[:digit:]][[:alnum:]]*\)' $p=
-ages
-> $ bash find-stragglers.sh || echo NO STRAGGLERS
-> NO STRAGGLERS
-
-
-
-
---=20
-<https://www.alejandro-colomar.es>
-
---p6brqyenpozazugq
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQIzBAABCgAdFiEES7Jt9u9GbmlWADAi64mZXMKQwqkFAmsYX9AACgkQ64mZXMKQ
-wqlINBAAmqUndCfso2XwExgBmXcspx3w/9vKvGaNx8j8VshpBQnn9nGPF7WyHeLr
-/fH7h0yKjnt7cD51fXL+LKTUCht+LQ5D/San4jbCcpRb1y8nXjz76kGFsTDB5c0/
-Eq/xzsYFoOcu29v3Ohqfs4XOk1GrRqI2svPZTuhUnzB149wrQknsnU+x5ozNWuh6
-1T/1orQ6ofG+VsJydxYxuAFHiHTFFyzGKgCvxiuspq+X11jXqCZOoGbnFY/9c/Yl
-3XYm/knO5wkcXtVBdr2+P+1fgtGtEdPkf7pM60NGv8Jt3fWpcSA3AoI0AbDnTcob
-Vazb6EHI/cgVCpGn5rkbAZTvDmij0AhQUfgTDijR3HKrHErvY4sxuEZfuhjnhViN
-nrUdMU+BXxYpu6AkPH1ZErwHYoXDcIa7ubWVY561CKTCtIpzeN4ceoX1wNF3zcML
-H27Da0doYu2hddkb4iq4Ua+GdzQvVEmhT+HxINPJicrPjrEeyBD+uTnXoIcLi+Cm
-6up7pT13pi5sBvn4dE6p7bD92O9QCKAwQTnw5dnzHbhwvPIax9Z73DjVX2tDdk5i
-aKs44v2jPjCXfC6FDq2m838K4h2fsSdeDOz7i/AiWg4zLstkk8SHnv6PRT2Wt7Bx
-dT7VhM5hIxwZ07X2ZDbyWGyi737Zr4UaZIDJCJvZMO75UEE9JJE=
-=UTCd
------END PGP SIGNATURE-----
-
---p6brqyenpozazugq--
