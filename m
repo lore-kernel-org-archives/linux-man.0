@@ -1,98 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.125.188.122
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.72.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796858276;
-	b=qPLGAuoI3Jmb5EHOMOstXAf0BXDaHX3XkEHl7KhybkTNHK1/ytDj8ueLiCC4a3KsTi+S
-	 UbE7ABse1y8Ss3Llu5HWr4eS2dqyGZpnXRtyh24Cf8HMbZ2pe4gHxppi6w+aERMwO0ziO
-	 xGPXwBdoSetkItWOob1tDrwjLPaai91jQJqpvvyu1UgLSaCP55lzMUXkAZSwIzAPvGB+g
-	 0cnEo3j/eJXQHN0jNpV+JypXS1i7+wCT1oMJZFqLtw7Q+aTxP23z6NKMsBxjoOL3u/X6d
-	 sdaTp/tkGyfTH7Cw8Q6pwsQTRuT/Woc6bI9qlRtLJbhVez/p5jeFY2bqkTnvxwJl+ZQ==
+	t=1796873828;
+	b=NMpDkHf+cANMr76Ql7IICBjgZCUhS3w4kYu1pEgyQYOTtZHJt0/kg80CbNNaWRWLQzdh
+	 ou8Ndjd/LHtsAx1vVCsGxMxcEc11DIHgjIOHFhMkaUwMc5V8X65PoJuqWSI+jYtaWD8We
+	 FcQ+vZT3vzSo/uMd6kx/Npyg8noBCaB6nQW9IoEdrApIDczzYS9EDBS2Ft8+RxznDg1le
+	 GB1PMgifgt/gc1GbPt5yHxplSdZxi7xlTe4O4Z8rUm6uLrrscI2lDfSBo+X8BaX7HjGXB
+	 5mcZJAgwi1K1ek8+IGJzy3w3MUa2UBH+vridrbslhveKv0mzdsmqjnICN2Ilr1D5dJg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796858276;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:
-	 X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=C/J21omiFv2ZjuBgM+Xb27GUT2Ez3RoFNieIkJymEj4=;
-	b=ZFEOYuaNB60x75jHdah4KCxstZHnj91rLcKHNCRqN48p6lBvP/FWuRj4miPYgtMCCXyc
-	 OFwX3kg4F7MAUVY90bdD9S37V2OReW4pBzqshQFSpOxHzMdy18Ye5VleKo6hsz9JmID8+
-	 C2ZCup7q+VT8D9m3BSi/tZcu1JgR+msUiqJ7jz41Gb8UwiVi2evjWjgc17qcFlyoh1943
-	 u2X4bnGBArlBbqlBaNztMDPCEbV0HsUDDsK+3bENOmv1ipAfXorqXsaHGs2R9JHHWjV08
-	 eGyKz7fboAhpdI7eTlFZ7GPkJdjYHQEK7O5zhvbiVDJ/5kGQswmxXed3hHWpKeP8GfQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796873828;
+	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:Received:
+	 Content-Type:Content-Transfer-Encoding:From:Mime-Version:Date:Subject:
+	 Message-Id:Cc:To:X-Mailer:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
+	 X-Authority-Info-Out:X-JNJ;
+	bh=EZUHSwbHpWmKrh1p1uYlYmJ8PhV4cQaa+3l2tKARcvQ=;
+	b=RhMuv3tR9D4zB9IwxKfw/0NyzKYtszOE9jWUGL7Qgufk08lYKTNAOkuWdMB9peW7WLsw
+	 HcJr1/TWVUxcI/h9vDoMxpi5RPCqA6n7toE3zizVb/t5espoKow1TIi2WfLFE1NsVmc/r
+	 e3pJpb/Ijmi6dxek08zpqReuXi97q61mSKA4JxzOMAJievIqvQb02id09pf5Z93wVHjt4
+	 6QiLzk/Nx3JwTGzrHm48M2LGbklCX1mI9etEvGOLgTj4vhfJYUTiPH0sRgYaRb0m+fhJm
+	 qfQup7budzmCIVlLaSHKgXqe4O2wC+GaTJvkKzqsXNuB3er+WvWRQmoY5Jc0k1M3rvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=canonical.com;
-	spf=pass smtp.mailfrom=canonical.com;
-	dkim=pass header.d=canonical.com header.i=@canonical.com header.a=rsa-sha256 header.s=20251003 header.b=k2U+I6Mm;
-	arc=none smtp.remote-ip=185.125.188.122
-Received: from smtp-relay-internal-0.canonical.com (smtp-relay-internal-0.canonical.com [185.125.188.122])
+	dmarc=pass header.from=icloud.com;
+	spf=pass smtp.mailfrom=icloud.com;
+	dkim=pass header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=VZP59iNC;
+	arc=none smtp.remote-ip=57.103.72.43
+Received: from outbound.ms.icloud.com (ms-2005d-snip4-11.eps.apple.com [57.103.72.43])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2D2C606A31A
-	for <linux-man@vger.kernel.org>; Wed,  9 Dec 2026 23:17:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2D2C606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=canonical.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=canonical.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD721606A31A
+	for <linux-man@vger.kernel.org>; Thu, 10 Dec 2026 03:37:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD721606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=icloud.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=icloud.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (4096-bit key, unprotected) header.d=canonical.com header.i=@canonical.com header.a=rsa-sha256 header.s=20251003 header.b=k2U+I6Mm
-Received: from mail-ot1-f70.google.com (mail-ot1-f70.google.com [209.85.210.70])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-relay-internal-0.canonical.com (Postfix) with ESMTPS id DB18F3FC4B
-	for <linux-man@vger.kernel.org>; Wed,  9 Dec 2026 23:17:53 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=canonical.com;
-	s=20251003; t=1796858273;
-	bh=C/J21omiFv2ZjuBgM+Xb27GUT2Ez3RoFNieIkJymEj4=;
-	h=From:Date:Subject:MIME-Version:Content-Type:Message-Id:To:Cc;
-	b=k2U+I6MmlmQCRZ1/TpDQOKuq5tnYNHU6nbfijNc/L72YGPe/0HyynGNaCW0S6py/g
-	 uFa2js4AWqTRxqpLjCbWomYuTU+XDYwwGKYg8uLi5egwu0/m8KlBV8/8WUe94DDXpm
-	 h8Wy41LKS4kNqzi0BV+Cslj3D+mnioBFAOc1F9YiGVqempbeR4k1fUSsfIjjRFakHP
-	 1EUNFy/DpFmd3B1YlYYnGWNSbM/LHCmZU7paPjsm2mbESkGImYkxXXf8AHDCQ0wBcU
-	 mFXjOZjbFzGgIQtWDiAnyfwXwXV8bA4cw7XuiSH8Mw2SGKu/ChJwLoF1oeUTNNznfF
-	 3OoYs52u1lmDJg0rHL20iTQhJEiozJJTW2+rJQoZhHQM5Nb/6q1FfI0+GO5TlJSRYY
-	 1eNNU3O20ZjS9PaK3Ql+AFaQ0TyIxsXTwTN5Ir3KgjOZOMo9s8HtNz4nBfz9x38zIt
-	 wcFsLE0RJdSkty5jbHfjA5n9VwxOyGtaL/5kE97oztcdE8bMp/bkiruSeTK998F0Wy
-	 h0VG5/oB6ne5AysBNtUZ8UMpEPDzoEJXj6x/72TI8WsCI3TYCg8UAVXR04F8PluT8H
-	 dSDIv4crSfMX1w0kLbPQcDIZaX5s7AUQkuaGhULmFTUvrtN9DnEBotHLFdw0+sGpDX
-	 nSxBb00Bsmhd9gEwJzCcmVr8=
-Received: by mail-ot1-f70.google.com with SMTP id 46e09a7af769-86445b6e293so48448a34.2
-        for <linux-man@vger.kernel.org>; Wed, 09 Dec 2026 15:17:53 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796858272; x=1797463072;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=C/J21omiFv2ZjuBgM+Xb27GUT2Ez3RoFNieIkJymEj4=;
-        b=Uhm3bMRD8clKVxJmIdmUu1VYI8WR3yA2z559mCFuKsn0PFxPP0gVPd1TtDzfAJcNMN
-         2y3sEeGnOwiDtPbEA6iorbTeEqAOJatpBXZEr5JbNRg5l4560EQGwMoT/a/K+Fnrtve1
-         EQR+BppazkRLLTupbm6kJcZShm8tPL34B9VgyHhebKgwUDA/u+IqIwixF6KhN3pCIXb2
-         2JCTZW+PhrnXkTUHmgYrQlKmMWU7zisp8DW/NuRAWWMV2ouTnbL1RtF8KcOvMG4QjTdp
-         kXLF98Bz7lXF2ZQ07ANTtN28ZHSop57+8y2HF62emmIKlOxhyeuwOfRuVnK0wLi/ssIv
-         N0SA==
-X-Gm-Message-State: APuU4Z9xZo7zrsVU3DAl4aB0/CniUhZy5UjBv7LutAvU9ALiYbCKNyjH
-	AK1XS1xoBkcnaW19v4zPxvZY0zDUYZT8GwGAszztvmPEX4kpgBWrtp9hYCw5itoLgvCbK3liAQN
-	5oMF/3Pw6BoQ2xe1aroqCxm3QVzkTe94mapIK8kaOfSLJPIF1fHVQW22DR4nT3ZKac52AyNVw0g
-	n+YNDitr1qNg==
-X-Gm-Gg: AZFdTZf/+B6N7I8oLLwp8LbQcHwJRlZlv8NA4Qoej91Ow7mg1bnTjFI84orSEXpqOpM
-	hR2nJKjtxR/gK/+zyHYNXqyHB07Gz98u3oIBVwn+Olk6Au6Ucj4H8rhMuhqJyiyGjTej7+tpfjp
-	MTlXfBVk42xsIqdctN56s2GgDKv1i5Gf9L5rA/eQH4dJrJm04Nh5LoPWQSWECoo5aCCl/dzCGRP
-	Z2yg7kKgoPodwT6fZ248RwiryDFtnADSM0oAsIIBmf0uFYL6xthKZIVcTwGTItLLmN2VVT9q9aK
-	y/pBxEG3cdjtifbumVowATy/lGFToER1vxXVwPTo3KYfSQZZigt6hspiyfvIggML0VQN5Bfd8RR
-	/12bqSCbSm5E8aWs3Gj7DyB5qgc9Ey3sA78hWh97D8omHRzSFTZWfnOYIMhi6gFwx9n3IkSe66z
-	+cS7nNzTVHlPzM0Tpsy3afQckAVT4=
-X-Received: by 2002:a05:6830:448d:b0:863:fb93:e619 with SMTP id 46e09a7af769-8643c1158abmr3503849a34.2.1796858272676;
-        Wed, 09 Dec 2026 15:17:52 -0800 (PST)
-X-Received: by 2002:a05:6830:448d:b0:863:fb93:e619 with SMTP id 46e09a7af769-8643c1158abmr3503835a34.2.1796858272358;
-        Wed, 09 Dec 2026 15:17:52 -0800 (PST)
-Received: from [127.0.1.1] ([2600:6c45:3000:1420:a2a9:73e8:7b29:5c61])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8643d98262csm3553249a34.20.2026.12.09.15.17.51
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 15:17:51 -0800 (PST)
-From: Wesley Hershberger <wesley.hershberger@canonical.com>
-Date: Wed, 09 Dec 2026 17:17:33 -0600
-Subject: [PATCH] man/man2/timerfd_create.2: Clarify bounds for
- timerfd_settime
+	dkim=pass (2048-bit key, unprotected) header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=VZP59iNC
+Received: from outbound.ms.icloud.com (unknown [127.0.0.2])
+	by p00-icloudmta-asmtp-us-west-3a-100-percent-8 (Postfix) with ESMTPS id 33E0318000AE;
+	Thu, 10 Dec 2026 03:37:06 +0000 (UTC)
+X-ICL-RepId: 01a25e06-af70-7542-940c-a6903e8b93f0
+Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=icloud.com; s=1a1hai; t=1796873827; x=1828409827; bh=EZUHSwbHpWmKrh1p1uYlYmJ8PhV4cQaa+3l2tKARcvQ=; h=Content-Type:From:Mime-Version:Date:Subject:Message-Id:To:x-icloud-hme; b=VZP59iNCB/jZLDJXls5n9oOW0k/ksHDgbSbGLgD/bPWzYfmpZlIwVzloDbYL6WM+hkv+QWsuYmuEmDBQlVIDO5h+TV370ulfs/gwfITC6YwRyhUuOiV4pIjHWAvkdvUbX2kTlqr+pi/4xI/CoRcnOjLro8mDpo8gHyfox1IDY5HU0qyuPC5dhMsO5mLNKUVXUpfWwDfApmTYyIin8kDRwjxeOboI17PY1K3mTQw5ubepXKrSP0aBEpoa6HJkFk9Gj/XkTQbcv9t7v/2BGNfTs++SARHfvA1AnoqOXKW7H1I8YyxUpsXSl+vR/+ZpWsm3q646b9lfbAlj+KT1Ivj5XA==
+Received: from smtpclient.apple (unknown [17.156.208.39])
+	by p00-icloudmta-asmtp-us-west-3a-100-percent-8 (Postfix) with ESMTPSA id 0FB951800213;
+	Thu, 10 Dec 2026 03:37:05 +0000 (UTC)
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
+From: fiizemanperez02@icloud.com
 X-Mailing-List: linux-man@vger.kernel.org
 List-Id: <linux-man.vger.kernel.org>
 List-Post: <mailto:linux-man@vger.kernel.org>
@@ -101,72 +54,52 @@ List-Subscribe: <mailto:linux-man+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-man+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-man+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261209-fix-timerfd-create-v1-1-e6fa1632f31b@canonical.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/x2MSwqAMBDFriKzdqCtKNWriAvRV52FH6YiQvHuF
- peBJIkiVBCpKxIpboly7BlsWdC0jvsCljkzOeMa60zLQR6+ZIOGmSfFeIFb6ysPeNvUhnJ4KrL
- 1T/vhfT+yHiFxZAAAAA==
-X-Change-ID: 20261209-fix-timerfd-create-91838ee81650
-To: Alejandro Colomar <alx+linux-man@kernel.org>
-Cc: linux-man@vger.kernel.org, 
- Wesley Hershberger <wesley.hershberger@canonical.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1270;
- i=wesley.hershberger@canonical.com; h=from:subject:message-id;
- bh=d5n9qh9kOeVw2yxER907IhXzx/zM90m7s51hqfZT5g8=;
- b=owEB7QES/pANAwAKAfkogKziOh25AcsmYgBrGeGfXtRD8SKMFRwM1Cwm0rud+anVy2J9iQT20
- GMZ6rXInziJAbMEAAEKAB0WIQQsIHxFLwpehxEbQ8r5KICs4joduQUCaxnhnwAKCRD5KICs4jod
- ub0dC/42qFi4qP1R/WCdUI7bw9lhQqEmWIbpabfB49VzWF/WSHNnjbjQ3EoLIQkzxL60ASr1m24
- 1Ge2iC03u825NpNW/lB46KNq2RbhIYCTsPHAnB/LuCJXAv2qqcElh3TxBWpW3J8rINeOqhAkN1G
- C8qaexoAWrGlF1kvwy1KfWuvMrsDyFQASaz4+ATHStIZ2J/6brgtF9iVBOYGvyZ9sl9SsXMSohD
- IPOLm4irQFLvTPd0fZD/jI7QUQyMQmLBXwoXuYvJr4gYOShtonyQFGjdMjboqk/XUkvvO5tqjoq
- TadKIb5TIGc+DCu3k5lWrG6sPzUuPDpw9FTV7fn6H+FB9nJrtqr/S77Ko3H4gXnf1P5O8czj7Ku
- FRjeZA3lJ12Vzi8YLAbAxSr99+khmFINY13RXMT6+rN5qPloLza4aA5FtLgg6eDc/GCjhWozN82
- L7Mac6HKsek/yNQV7ZFIyzwVobrcugaLckffiFck2ugHZeRNrE9RQtYGbtCYBNCVrZeVA=
-X-Developer-Key: i=wesley.hershberger@canonical.com; a=openpgp;
- fpr=2C207C452F0A5E87111B43CAF92880ACE23A1DB9
+Mime-Version: 1.0 (1.0)
+Date: Wed, 9 Dec 2026 21:36:53 -0600
+Subject: Re: [PATCH v4] man/man2: introduce man page for file_getattr/file_setattr syscalls
+Message-Id: <CC90F483-18DA-441C-B654-5C24643E40FE@icloud.com>
+Cc: alx@kernel.org, djwong@kernel.org, hch@lst.de, linux-api@vger.kernel.org,
+ linux-fsdevel@vger.kernel.org, linux-man@vger.kernel.org,
+ linux-xfs@vger.kernel.org
+To: aalbersh@kernel.org
+X-Mailer: iPhone Mail (24B156)
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDAxNCBTYWx0ZWRfX3usQcEWR5Zy+
+ /8g9UaO7dXeGFvSuh0FqCEiZ+sTOXiJ1/fFMQV86z+qIwOBCSq3oEFE18bljizwqX1qtw+lmQUR
+ FPf59q9TviJpVh4361OctRsZK5f81ZIPbq/obbeQIA3/JLpuaNrZkJH1Oc+sX8J9QH/1ohvNyZh
+ OE6jLBK8l3qzsZR6BwCYpCJ1To7bldoAcu2naslervj13h85DurXyl1uiMstDSRPwwf+iXsouZM
+ gG+iA+e3U48O8LO+qddZlLnYITJ+Rd0iAvDoKFeB8ThT7WEAjrsRt+WFpGohs1ZPVvw7bBT370d
+ bhcJPkjGyOk8ru/j+r7O3XTRkMXA3xREsJf+jzgju8FJZt+2EWuiopSGgSxzfQ=
+X-Proofpoint-ORIG-GUID: DTZwEZqi6nl756srRyQKC-u0cK-sH-A2
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDAxNCBTYWx0ZWRfXyn0bMXzmfUdQ
+ dRXlOCvxiEvr8vA66rbspiz1BTasRZgZ7gRlRKjTTpIVHGpYuHnmveKS71DpxKlH8ryuuJufyHm
+ IOK7u1DwcJRq/fHpa8KMJjmphQuFyco=
+X-Proofpoint-GUID: DTZwEZqi6nl756srRyQKC-u0cK-sH-A2
+X-Authority-Info-Out: v=2.4 cv=d4dgWhjE c=1 sm=1 tr=0 ts=6b1a1e62
+ cx=c_apl:c_pps:t_out a=kRaGL2Q7qLiahLf3O6OaIA==:117
+ a=kRaGL2Q7qLiahLf3O6OaIA==:17 a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10
+ a=x7bEGLp0ZPQA:10 a=USEUNg7xlNMA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=51JdnUhQRHFq8RItG6ly:22 a=H7SFQoNpLJNAuO5utOd4:22 a=FARbIGBttzyj0tAlLVMA:9
+ a=CjuIK1q_8ugA:10
+X-JNJ: AAAAAAABzoGIS26KZS78Kfn9T6wLELlvKmNP/nybtbbhOHeGkgtJpceglHp07xo7qdR2VK
+ 68G/ZZHhRDrBHpsdsSVlyYJQOaysm3y88X7d6kzCt43jTDROp7nd0Uws+WDmRY7VW5rKyt
+ tHXJEBmc7OYjpGxvHbK3uKBB+GEPFGBZipIZhhCvgaS4mEsCWmi/ugEUTbZ3wWBNr8ltUp
+ UywfFzr04mgmp+KIb9kvfxh2ou06reIdZVjrWFTS1E2R4yb4L8oDtkMDvPof1mJ5rPuyGh
+ Ct90xKKYZoD+0J7BseKT2wZYhhXZ4vRJp4R/B+lQeJ5jP282G/fZyMjNp2PCadeUJPHyEc
+ Zc/iHPm5ptC81FoYbHB9/RJyvEVTJAuKRVFRnq2ZHQA3UsKtciLxQ1sw/jIFxNPk/wG8wS
+ AEm1sOAdrIyMtDpXV2kyL7hGLN4kmigSuWaJRp7l3CGhODx68McUeL0zwiaU0QwXD6BrKx
+ 1a5Qz3x6+oRVRG8TONNpCNMK5kggu6omwOSGycOGRyjAE98VzaIxz8262tKSqEnaz4jVuL
+ cqMraUWjz4lqgapBP6dPDF7lSSka2ffaA5Uqo7nr8kghO2JnHhmjtNZPA3m5CHAlJytZtk
+ pO62HXiGRFZkwkBharc9Dd3Ef4y9FHYkUoe6bdNgk9Pveon8lJxmXqimz3iLImqI6aRuAz
+ PxlK5+TjRdJ6uxawBA4zVNGFuxzf07HNGPsqjHaSPRfy3918yCR2LXpzp9JzWjdiQdm8hj
+ qtdcFDM1RIFxyEtQ39X9G1vA5eVB5XfwJTEDpE2XXjz+jael2CjfJX/mEoFwUoAOjo7mPI
+ jXIE+AIYoQiDA3kyZzWcZvHiZsnZCcxoET+LGFrWM2BIkdC1ftI5RFrOHBpIgyw++pTnoL
+ 5krGvdW5Ij6klI+qV7Q9U3e9ylBcR82bT7epVZSdfNn4Imypa70jCd3amxY9OgaBmo7io5
+ lRxdVDo8djzBJlOLCcWVIDH+3LOI4o74ek91xKjnyAXxqhGfWoQO4HWGN5RjiU2viQTtuZ
+ AYqd4iECzrDrLfAKzHx1LrM1pCPbvEg6BRZZoqYUs5zZbFqyQuC4bs4IXIugys5NlhFk8M
+ +L9fzE+QD1zrdokBQQs+HiRoxcdhVXYnkSCpZS7XUVO+HVjs2+D6VNHD9UmANDeyC6DE3P
+ DkBa6Ln3hRFlR+AF3Au36n0DX5tEQQ+jbYY7cQXZiiVkjWd8DmrTeBoPQwUTERlg9+zoM9
+ dlevreCljblDHBeTWbqKZp2I3EQMkYRvt2T+Uo+nBKK5a1+1LWaCtOKDo3uncaHx26vLgR
+ zzOXcF+2Qjo4AkZXaJ3eDlFiexvyEv
 
-See do_timerfd_settime, itimerspec64_valid, and timespec64_valid
 
-Signed-off-by: Wesley Hershberger <wesley.hershberger@canonical.com>
----
-This behavior seems marginally undocumented; I suspect that the
-undocumented case (sec < 0) is relevant for a nasty little race
-condition I'm working on in gnome-online-accounts.
-
-I attempted to run the link/check make targets but they fail on the
-futex_waitv.2. Happy to make adjustments as needed.
----
- man/man2/timerfd_create.2 | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
-
-diff --git a/man/man2/timerfd_create.2 b/man/man2/timerfd_create.2
-index 38a419e60..fc0f30bb4 100644
---- a/man/man2/timerfd_create.2
-+++ b/man/man2/timerfd_create.2
-@@ -465,9 +465,11 @@ See NOTES.
- .TP
- .B EINVAL
- .I new_value
--is not properly initialized (one of the
--.I tv_nsec
--falls outside the range zero to 999,999,999).
-+is not properly initialized
-+.RI ( tv_nsec
-+> 999,999,999 or
-+.I tv_sec
-+< 0).
- .TP
- .B EINVAL
- .\" This case only checked since Linux 2.6.29, and Linux 2.2.2[78].some-stable-version.
-
----
-base-commit: a8e1820619eb596a849f6ab858be446f9b2968d2
-change-id: 20261209-fix-timerfd-create-91838ee81650
-
-Best regards,
--- 
-Wesley Hershberger <wesley.hershberger@canonical.com>
-
+Enviado desde mi iPhone
