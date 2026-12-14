@@ -1,62 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=142.132.201.35
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797146136;
-	b=WqkIx005aQ2Yi9CgElgKHEbpP0qrpD+kR/O+sBWQyb36Q/OvQmzFJ4GgoJUKB3Jw93dS
-	 8sPim34BbjNHOsVWwxFIWum5ywM2JUCbErA/TBiDdwrxWfnP9hKPJ5nlQJrsU0jUeHa5m
-	 ch54ArKl3VAhKq5MYLRZBo4xPZsESa8DC1Mi/hXh5dN70B/HJbx9EJoDNHZXk1y9BdMPX
-	 EjCRhNAuo8BJ3FOgq2JHZsJ7Anql0YRBCRMat2hmY+LikBAPcpqVpox63H1lN4NW9KBn1
-	 NWff1TOUHC343X4oHHqcXOBurkhsqNwhfnqkW7QPoZaHWzn8NjWW+uRlkRDaebGQvcg==
+	t=1797249318;
+	b=YgjxHRt0fC514N/lU6VkhUxNh6rsnmqeqNy2IGMNoK1rCflW4U+shyq6SZAgySeq4DWM
+	 TswGsndjhn/HhV9FkPk3xLcXlgL8pM7vTGbCRsA+2/0edMe+B85g7yNtDZQEj94I5Z0Iw
+	 Af/CC5U3RjvENmokPxLMCrGzhjeXndBp/uS2BQ7luDJxqQYkJ98y+zavOtJ/hpYkypXSD
+	 q6/s6mlrEiNCx79qv2jQ3UouO6DPfWxytz65aduqItnL0oQEH0T0B+oTOnOhCbcZ4Y0bI
+	 +hXxLizUVIZAQzL1l4e6f1vUTlp1SYrNPd0k8pfpIMKnnJ/H9dsfNecT9pkTbiafOTQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797146136;
-	h=DMARC-Filter:DKIM-Signature:Original-Subject:Author:Original-Cc:
-	 Received:Date:From:To:Cc:Subject:Message-ID:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:X-Public-Key-URL:
-	 X-homepage;
-	bh=C3WqgqwncHRMCtpm3K7D2jrmb2cjNDt5QGIWQnDuS48=;
-	b=1I7WOjgYXcMH9DhKrGAdlXbYynbmziAtl4MiL3U1y+70/dbjT9iBe+LvrGKDTlg4Jf/A
-	 v3O6o5Eki9steon7Hn1vBOP0dXVzB42ktNYm8iArNYHtSPSduXLWPcFdQQVRlB19B+nJM
-	 ItOZWIDJWI1obCAx6lUfKd6FagsZ1KpM5PaQ2skIhWfRASk4xSd/1MClQ7gDkXqhOQB0T
-	 YCQe9FvM7QTY7xEa5f1cGYxwSo0rp3r0EmRfHOtJPAf2sP64K5V7DcHfbQTQMttRydQXT
-	 KHdw5xFlzQYpCCW6WA4yQsGhy4sS+ZQffwnGlNxl/fjxxnV3cC91kC3/hxEwqJ+9gmg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797249318;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer;
+	bh=27HeSrsjtCQxJkHMMylJm7hMoGbvv5T/i4y2PgtI5l4=;
+	b=vXCEbDsTTYdNL/uIBHn9VMsTNsLCdWhi4z/WZe6jDgchBLgdkmlEetpcIGaR3IVSIy23
+	 MhHdqY2xsN4Wg7uhmG3DEWDACheKVpP0UputWnbDM6c8jxKfAbY8J4El83fv1/hDVU27J
+	 JeM6P0DpOdSIrMIutLZmjwE9t9NkLgt4Gh0anRugW7HhmvTae1Xb9LS20yNyGmLpHKHTB
+	 x3J5BLnsfV0It77cNwUohYxrD+LBYUjXM9BQkSTSlN8pMhS7TfdI5kuGSmA+6Tl6je9fT
+	 YLzg7UjJt88FRxVO91u3iQLqzp4jLD7Ar3S8LtGksfjJXT1eMOpYBVyuUE0wnuH1SKg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=helgefjell.de;
-	spf=pass smtp.mailfrom=helgefjell.de;
-	dkim=pass header.d=helgefjell.de header.i=@helgefjell.de header.a=rsa-sha256 header.s=selector.helgefjell header.b=SGWtKr2Z;
-	arc=none smtp.remote-ip=142.132.201.35
-Received: from mail.helgefjell.de (mail.helgefjell.de [142.132.201.35])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Laud6QyH;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABF71606A327
-	for <linux-man@vger.kernel.org>; Sun, 13 Dec 2026 07:15:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ABF71606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=helgefjell.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=helgefjell.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2AA17606A31D;
+	Mon, 14 Dec 2026 11:55:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=helgefjell.de header.i=@helgefjell.de header.a=rsa-sha256 header.s=selector.helgefjell header.b=SGWtKr2Z
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=helgefjell.de;
-	s=selector.helgefjell; t=1797146127;
-	bh=C3WqgqwncHRMCtpm3K7D2jrmb2cjNDt5QGIWQnDuS48=;
-	h=Date:From:To:Cc:Subject;
-	b=SGWtKr2Zksq7eoCQ76pWY0DPmezEIHAphBy8den8opQCf5ziu0R0d4JQEQAibRV2W
-	 T4WiL/R+l8ly0RICs5fkONzhWSsUE+Q5FI54OzTSAtYT06PU3bp9DMXIZ7omFLD9S0
-	 pYrSAJmvQ7O9zX6UHkz5Rls2KMxaYS1YaeYN6ltnOVB+/W0icv+82ywRCPkGqm5oAe
-	 E0SgnjYAe4ArHN+W8LZ9PLffSo2ZlcVxY2R/D5LcuxLMnjUun9Q/SDfIBLaqJDwYtz
-	 pE3GsLFcmGotLaAkGtMc83fFFsgSofSGiiKOKGZdHlikOVuBudSwc/2ml4+8sJJOPh
-	 ZHQ2VgczR9ZXg==
-Original-Subject: Issue in man page tcflow.3
-Author: Helge Kreutzmann <debian@helgefjell.de>
-Original-Cc: mario.blaettermann@gmail.com, linux-man@vger.kernel.org
-Received: from localhost (localhost [127.0.0.1])
-  (uid 1002)
-  by mail.helgefjell.de with local
-  id 000000000002062F.000000006B1E460E.0017C9A8; Sun, 13 Dec 2026 07:15:26 +0000
-Date: Sun, 13 Dec 2026 07:15:26 +0000
-From: Helge Kreutzmann <debian@helgefjell.de>
-To: alx@kernel.org
-Cc: mario.blaettermann@gmail.com, linux-man@vger.kernel.org
-Subject: Issue in man page tcflow.3
-Message-ID: <ax5GDvzIzDv95cZO@meinfjell.helgefjelltest.de>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Laud6QyH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B18E91F00936;
+	Mon, 14 Dec 2026 11:55:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797249318;
+	bh=27HeSrsjtCQxJkHMMylJm7hMoGbvv5T/i4y2PgtI5l4=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=Laud6QyHemzXaiLlZXln237Nu267/FMXXs8PdmlU4SFUps3o8GMr7PsXCx9zrzjHe
+	 TlD8nnxH/1uDKWgSnw7eKWlnimLBQTLjKOdgXCoBtlemzalwVfF0ct/IHj1N8zKNWm
+	 o8Fkl1XHvZEzrayF0mpe9FiBl/P3Rq2gcFK/JmSmPlFlsjRJAU1f5aKB0nwkjIdg4q
+	 NPY1gOUQdB/sFTefL3zB36Z98RodJwXgNeTvHetXJJfv/KlNeoFFUp2PgF+xhhNMmT
+	 v9ee4MrNX+CvgwR2p6V1eawfaO0cV+Hy3LFLpRMreZCgBNJY8b1f7X3vPDQhaKKP3h
+	 zyrJlLIK0oNzg==
+From: Christian Brauner <brauner@kernel.org>
+To: linux-fsdevel@vger.kernel.org, Alejandro Colomar <alx@kernel.org>
+Cc: linux-api@vger.kernel.org, linux-man@vger.kernel.org, 
+ Jan Kara <jack@suse.cz>, Alexander Viro <viro@zeniv.linux.org.uk>
+In-Reply-To: <331f241755a20df4801e3545514c1dbdaaf908ba.1796128105.git.alx@kernel.org>
+References: <331f241755a20df4801e3545514c1dbdaaf908ba.1796128105.git.alx@kernel.org>
+Subject: Re: [RFC v1] include/uapi/linux/sched.h: Add UNSHARE_* flags for
+ consistency
+Message-Id: <20261214-ankurbeln-quecksilber-intolerant-f70f76f59976@brauner>
+Date: Mon, 14 Dec 2026 12:55:14 +0100
 X-Mailing-List: linux-man@vger.kernel.org
 List-Id: <linux-man.vger.kernel.org>
 List-Post: <mailto:linux-man@vger.kernel.org>
@@ -66,13 +59,35 @@ List-Unsubscribe: <mailto:linux-man+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-man+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-X-Public-Key-URL: http://www.helgefjell.de/data/debian_neu.asc
-X-homepage: http://www.helgefjell.de/debian
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev-79e7b
 
-Man page: tcflow.3
-Issue:    suspect → suspend
+On Tue, 01 Dec 2026 13:37:15 +0100, Alejandro Colomar wrote:
+> These are just aliases for the same bits from CLONE_* flags (except for
+> UNSHARE_EMPTY_MNTNS), but they make unshare(2) read consistently, and
+> make it easier to document.
+> 
+> User-space doesn't need to worry about implementation-details concerning
+> bits shared between system calls.
+> 
+> [...]
 
-tcflow - suspect transmission or reception of data
+Applied to the vfs-7.5.misc branch of the vfs/vfs.git tree.
+Patches in the vfs-7.5.misc branch should appear in linux-next soon.
+
+Please report any outstanding bugs that were missed during review in a
+new review to the original patch series allowing us to drop it.
+
+It's encouraged to provide Acked-bys and Reviewed-bys even though the
+patch has now been applied. If possible patch trailers will be updated.
+
+Note that commit hashes shown below are subject to change due to rebase,
+trailer updates or similar. If in doubt, please check the listed branch.
+
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/vfs/vfs.git
+branch: vfs-7.5.misc
+
+[1/1] include/uapi/linux/sched.h: Add UNSHARE_* flags for consistency
+      https://git.kernel.org/vfs/vfs/c/bbbd23b32717
+
