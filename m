@@ -1,66 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=142.132.201.35
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797524123;
-	b=lZWEZkuHETuhYWHI6y3QGrgN/fF2t8PuA5OYwLFkqZlhH6hCihpiynXHlELAfvcMIm2I
-	 CTVd2ouZnGoXA4xpLIop1pAk08u3+59yEpVkyz+3Iyei7i/IaBAZT25gjIeKVRRrBQR1c
-	 15RD1XRfXDC6qjUJnmGXxsuAKQ5VbBWtqS6n7iuS9stQIZwk7xa5trKS2IQROJYlJKbS9
-	 BYEFxzuNZdPLaWpVPaDacqampBAr70+WbNm7RpAhyfvcvaZ0EfnJwALoCplFy5YAHqfq/
-	 clBoEi7e2nw76WGHe6bvNvxwvQcgj7VJ/wJ+It9ifeLPiDcHc5huZRAgUyBSMRQ9MEA==
+	t=1797543142;
+	b=c8FN6SCvi80RIOHgKalbexidilhJ0U+wcVTjxf9uwhZZQjgt1HQNsWnolxean60MWtZy
+	 ZRyXISyFZaosnT3lYSo5F02LdnBSvcjMNaaqQDj9E1w6ljCq54x76ZWt0IVgWYXj8pHD7
+	 lHJkwGTmierftXRyEb49QMK9bdcTvwvjQUUNnNJ8JNpnU+tE+ToArZhF7Bd/U8fpJUyKj
+	 1/D1T+MnjgGfaw0PdtyVCeygyIR0IiMhxCRszZBY4SSD00H7LgQ/Ct3hfSZwgphIh42xS
+	 FAheeKwsefOXWcJvjkFcxhI0RRs69gp/FC5qvzYXdqbRN66W5I8mvcic/Hg3ZRtyj6Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797524123;
-	h=DMARC-Filter:DKIM-Signature:Original-Subject:Author:Original-Cc:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:Mime-Version:
-	 Content-Type:Content-Disposition:In-Reply-To:X-Public-Key-URL:
-	 X-homepage;
-	bh=M7WW4RQUKvLZoz/T8mqL88FSIncNj4Rzg7SVu6NhxZE=;
-	b=C9loJifouZojXVeUf7rlKDZ41jC9Dmj+aKgEmSws9ZcLBsW4PYXltatvBbUKPo87kqu6
-	 3bA1K7N2oUr9AXAcZtqeuu9xAd8p7e9b3kJ9g7muwIitx50xlz/BNqqvgh0U0IX9nCfn+
-	 BrvDnn8AgWve6E+YdRSf+PEdfQQ/08mI0XyR/HCxZ3CDC3434dVn3OzUA6zjTmHuGamb2
-	 ql3l2YOO/V51zHGY1r5mp0Z5MizpKELJ71wjdKGWRm5cWuChUbCCkWeP3jPrOuuEKUFC2
-	 SKKhUUmFGzDB7SkM4t3PMzf2PcD2X+k0S/UGVrrSwvg7qFcNjdy2po+CGCPwiBM5Few==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797543142;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=GLEHqGUZ55cjmKvix4V0ahGb9jtUfpOyhgj33y1xVjQ=;
+	b=gVO8yhnQrsx9BkEWpbJKYJ/JPSTBVsCmTaqZBpsCDM2AWvsuzdvtyZOMU5aoiDlNk9Hj
+	 8xq/ZctQo+dKP2hX/+h1+8Ilq+Y1/+GxJ6vTNyDmIZSJzc1A0c4D5tfY5AME0MYxmT3U7
+	 rQ8Fd5AHrAfl4YwdG9o1y5p8nLvPIQAwgH02byCKI5FVOyEpvCIdEeMZcmBWrWytKlk0l
+	 qCr3YvYKX6SOfpVcQbXSHimZKKywAdd3Xo0CXgZ4UJAHvcsEyUiVqns31aJTtD5fl6qC6
+	 UXm0KnhZv4cj6akolnPtQHM9Ou/RoCqMvVjtGIm4WJzdvsx5bb9vheU6yqUznzrNCcA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=helgefjell.de;
-	spf=pass smtp.mailfrom=helgefjell.de;
-	dkim=pass header.d=helgefjell.de header.i=@helgefjell.de header.a=rsa-sha256 header.s=selector.helgefjell header.b=RLvheo0O;
-	arc=none smtp.remote-ip=142.132.201.35
-Received: from mail.helgefjell.de (mail.helgefjell.de [142.132.201.35])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l1qKUAAh;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33013606A329
-	for <linux-man@vger.kernel.org>; Thu, 17 Dec 2026 16:15:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 33013606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=helgefjell.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=helgefjell.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED32C606A31D
+	for <linux-man@vger.kernel.org>; Thu, 17 Dec 2026 21:32:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=helgefjell.de header.i=@helgefjell.de header.a=rsa-sha256 header.s=selector.helgefjell header.b=RLvheo0O
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=helgefjell.de;
-	s=selector.helgefjell; t=1797524113;
-	bh=M7WW4RQUKvLZoz/T8mqL88FSIncNj4Rzg7SVu6NhxZE=;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l1qKUAAh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4C4A61F000D9;
+	Thu, 17 Dec 2026 21:32:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797543141;
+	bh=GLEHqGUZ55cjmKvix4V0ahGb9jtUfpOyhgj33y1xVjQ=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=RLvheo0OZOcWETB+aq1m0LnUn0mv7OBViVI+V8WcDN2T8qTLcp59rnXurHNirFHkR
-	 Hd6TMyrvOh5DQUqGIzm+ttkjeDeQP2lpkMtcFejCNATTmW4ClUwY74CPkUYDyXWDcx
-	 nKukMUvrs9Ot4yjQIG2+b/TFurC5yrfWMxlqH7wAKAgdkwQj5fcEyK68yVhkq739ri
-	 cvGAVUhNSo4kNat5CwArpri74hhJ6vpprNVFqyJ/zFKY97durtqFcy3WDN6A3QoA6z
-	 Dq1w9Jg7FPOc6pCyo9ykRH6ICsQ3OyOJPVhEKtqKxS3oxxvHVf5Virwv81rSp8hews
-	 zdc143xWiKn5A==
-Original-Subject: Re: Issue in man page printf.h.3head
-Author: Helge Kreutzmann <debian@helgefjell.de>
-Original-Cc: alx@kernel.org, mario.blaettermann@gmail.com,
-  linux-man@vger.kernel.org
-Received: from localhost (localhost [127.0.0.1])
-  (uid 1002)
-  by mail.helgefjell.de with local
-  id 00000000000201C1.000000006B240A91.003BFA50; Thu, 17 Dec 2026 16:15:13 +0000
-Date: Thu, 17 Dec 2026 16:15:13 +0000
-From: Helge Kreutzmann <debian@helgefjell.de>
-To: Alejandro Colomar <alx+linux-man@kernel.org>
-Cc: alx@kernel.org, mario.blaettermann@gmail.com,
-  linux-man@vger.kernel.org
-Subject: Re: Issue in man page printf.h.3head
-Message-ID: <ayQKkT55JUD66cmw@meinfjell.helgefjelltest.de>
-References: <awridPFLGV_tpbc3@meinfjell.helgefjelltest.de>
- <ayNLCRP7bs6j_5_7@devuan>
+	b=l1qKUAAhhQG3wNc8DGvVBmK3B8IdEPkNzVh6mnlg65zXdfrmwL8NIqH52Y3ubZfPJ
+	 YanoXoTKuxc0OPs4b37gydLyQkVkZGhNmkCtwMTQMackcWXXjw6jSx6HpG/byt4wXV
+	 IN5jZzg2412iPl7fKcSzvhKfda26NTbjRUA2hhhqgS2mlRoJ/Mtz68OEyiduKrmJ/2
+	 wvKWjKxbSR+taZrWl/aV3BbHJKvLXE5rQXVDOCYBTTaHRgJr/+G4igHx2mJDx/Hle6
+	 78F8KLJFpYECUy5IzcxNj+tEHyJ8tPPPuRuPYKgcxtfHwdNp6kDDNgFuL06QcIBX7g
+	 JiuXIVmSIS0hQ==
+Date: Thu, 17 Dec 2026 22:32:18 +0100
+From: Alejandro Colomar <alx@kernel.org>
+To: Matthieu Buffet <matthieu@buffet.re>
+Cc: "G . Branden Robinson" <g.branden.robinson@gmail.com>, 
+	=?utf-8?Q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>, =?utf-8?Q?G=C3=BCnther?= Noack <gnoack3000@gmail.com>, 
+	linux-man@vger.kernel.org
+Subject: Re: [PATCH v4] man/man?/landlock*.?: Document UDP support
+Message-ID: <ayRUtD6n-yXRUcqk@devuan>
+References: <77089dd4-e776-4f56-8aad-508dcba53955@buffet.re>
+ <20261118204737.18079-1-matthieu@buffet.re>
 X-Mailing-List: linux-man@vger.kernel.org
 List-Id: <linux-man.vger.kernel.org>
 List-Post: <mailto:linux-man@vger.kernel.org>
@@ -69,68 +57,231 @@ List-Subscribe: <mailto:linux-man+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-man+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-man+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha256; protocol="application/pgp-signature"; boundary="=_meinfjell-3930704-1797524113-0001-2"
+MIME-Version: 1.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="g2pdjlkop2vjfyz6"
 Content-Disposition: inline
-In-Reply-To: <ayNLCRP7bs6j_5_7@devuan>
-X-Public-Key-URL: http://www.helgefjell.de/data/debian_neu.asc
-X-homepage: http://www.helgefjell.de/debian
+In-Reply-To: <20261118204737.18079-1-matthieu@buffet.re>
 
-This is a MIME-formatted message.  If you see this text it means that your
-E-mail software does not support MIME-formatted messages.
 
---=_meinfjell-3930704-1797524113-0001-2
-Content-Type: text/plain; charset=us-ascii
+--g2pdjlkop2vjfyz6
+Content-Type: text/plain; protected-headers=v1; charset=utf-8
 Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
+From: Alejandro Colomar <alx@kernel.org>
+To: Matthieu Buffet <matthieu@buffet.re>
+Cc: "G . Branden Robinson" <g.branden.robinson@gmail.com>, 
+	=?utf-8?Q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>, =?utf-8?Q?G=C3=BCnther?= Noack <gnoack3000@gmail.com>, 
+	linux-man@vger.kernel.org
+Subject: Re: [PATCH v4] man/man?/landlock*.?: Document UDP support
+Message-ID: <ayRUtD6n-yXRUcqk@devuan>
+References: <77089dd4-e776-4f56-8aad-508dcba53955@buffet.re>
+ <20261118204737.18079-1-matthieu@buffet.re>
+MIME-Version: 1.0
+In-Reply-To: <20261118204737.18079-1-matthieu@buffet.re>
 
-Hello Alex,
-Am Thu, Dec 17, 2026 at 03:38:35AM +0100 schrieb Alejandro Colomar:
-> Hi Helge,
+Hi Matthieu,
+
+> Date: 2026-11-18 21:47:37+0100
+> From: Matthieu Buffet <matthieu@buffet.re>
+>
+> Landlock support for UDP-specific policy was merged in 7.2 in
+> linux.git 9a8ed15ce224 ("landlock: Add UDP bind() access control")
+> and
+> linux.git e61247a2e694 ("landlock: Add UDP send+connect access control")
 >=20
-> > Date: 2026-11-28 14:17:24+0000
-> > From: Helge Kreutzmann <debian@helgefjell.de>
-> >
-> > Without further ado, the following was found:
-> >=20
-> > Issue:    Is it possible to split the Code into separte parts? Would he=
-lp (translation) maintenance.
+> Add documentation for new access rights, taken from the UAPI header with
+> minor improvements to be backported into it:
+> - clarify the most non-trivial behavior (auto-bind denials when sending
+>   if BIND_UDP is handled) without restricting to the case where
+>   CONNECT_SEND_UDP is handled
+> - improve description of how AF_UNSPEC destination addresses behave:
+>   connect() is always allowed, sending is always denied (instead of just
+>   "not supported") on IPv6 UDP sockets
+> - minor wording improvements, nothing else semantically different
 >=20
-> If you clarify how you would separate it, yeah, we can do it.
+> Link: <https://github.com/landlock-lsm/linux/issues/66>
+> Signed-off-by: Matthieu Buffet <matthieu@buffet.re>
 
-Some years ago, long code listings were several paragraphs in our po
-files, I'm not sure how this was realised in groff, though.
+Thanks!  I've applied the patch.
 
-I perfectly understand if this is low priority.
 
-Greetings
+Have a lovely night!
+Alex
 
-          Helge
+> ---
+>  man/man2/landlock_add_rule.2 | 14 +++++--
+>  man/man7/landlock.7          | 75 +++++++++++++++++++++++++++++++++++-
+>  2 files changed, 83 insertions(+), 6 deletions(-)
+>=20
+> diff --git a/man/man2/landlock_add_rule.2 b/man/man2/landlock_add_rule.2
+> index 253498bfa2cf..d48a27292987 100644
+> --- a/man/man2/landlock_add_rule.2
+> +++ b/man/man2/landlock_add_rule.2
+> @@ -82,7 +82,7 @@ just a file.
+>  .TP
+>  .BR LANDLOCK_RULE_NET_PORT "  (since Landlock ABI version 4)"
+>  For these rules,
+> -the object is a TCP port,
+> +the object is a TCP or UDP port,
+>  and the related actions are defined with
+>  .IR "network access rights" .
+>  .IP
+> @@ -120,8 +120,13 @@ with
+>  A Landlock rule with port 0
+>  and the
+>  .B LANDLOCK_ACCESS_NET_BIND_TCP
+> -right means that requesting to bind on port 0 is allowed
+> -and it will automatically translate to binding on the related port range.
+> +or
+> +.B LANDLOCK_ACCESS_NET_BIND_UDP
+> +right means that a port 0 binding request is allowed,
+> +automatically translating
+> +to a binding on a kernel-assigned ephemeral port.
+> +Such binding can be done explicitly or implicitly
+> +(sending a datagram on an unbound UDP socket is one implicit means).
+>  .P
+>  .I flags
+>  is a bit mask of the following optional flags:
+> @@ -181,7 +186,8 @@ can fail for the following reasons:
+>  .I rule_type
+>  is
+>  .BR LANDLOCK_RULE_NET_PORT ,
+> -but TCP is not supported by the running kernel.
+> +but the kernel was built without
+> +.BR CONFIG_INET .
+>  .TP
+>  .B EBADF
+>  .I ruleset_fd
+> diff --git a/man/man7/landlock.7 b/man/man7/landlock.7
+> index 006482c94e34..6621676c5ca7 100644
+> --- a/man/man7/landlock.7
+> +++ b/man/man7/landlock.7
+> @@ -53,8 +53,8 @@ For these rules, the object is a file hierarchy,
+>  and the related filesystem actions are defined with
+>  .IR "filesystem access rights" .
+>  .TP
+> -.BR "Network rules" " (since ABI v4)"
+> -For these rules, the object is a TCP port,
+> +.BR "Network rules" " (since ABI v4 for TCP, v10 for UDP)"
+> +For these rules, the object is a TCP or UDP port,
+>  and the related actions are defined with
+>  .IR "network access rights" .
+>  .\"
+> @@ -279,6 +279,75 @@ Bind a TCP socket to a local port.
+>  .TP
+>  .BR LANDLOCK_ACCESS_NET_CONNECT_TCP "  (since Landlock ABI version 4)"
+>  Connect an active TCP socket to a remote port.
+> +.P
+> +And similarly for UDP port numbers:
+> +.TP
+> +.BR LANDLOCK_ACCESS_NET_BIND_UDP "  (since Landlock ABI version 10)"
+> +Bind UDP sockets to the given local port.
+> +.TP
+> +.BR LANDLOCK_ACCESS_NET_CONNECT_SEND_UDP "  (since Landlock ABI version =
+10)"
+> +Set the remote port of UDP sockets to the given port,
+> +or send datagrams to the given remote port
+> +ignoring any destination pre-set on a socket.
+> +.P
+> +Note on auto-binding:
+> +Setting a remote address
+> +or sending a first datagram
+> +auto-binds
+> +UDP sockets
+> +to an ephemeral local source port
+> +if not already bound.
+> +To allow this if
+> +.B LANDLOCK_ACCESS_NET_BIND_UDP
+> +is handled
+> +(even if
+> +.B LANDLOCK_ACCESS_NET_CONNECT_SEND_UDP
+> +is not),
+> +either:
+> +.IP (a) 4
+> +use a socket already bound to a port
+> +before the ruleset started being enforced;
+> +.IP (b) 4
+> +grant
+> +.B LANDLOCK_ACCESS_NET_BIND_UDP
+> +on port 0, meaning
+> +\[lq]any port in the ephemeral port range\[rq];
+> +.IP (c) 4
+> +grant
+> +.B LANDLOCK_ACCESS_NET_BIND_UDP
+> +on a specific port,
+> +and call
+> +.BR bind (2)
+> +on that port before trying to
+> +.BR connect (2)
+> +or send datagrams.
+> +.P
+> +Note on
+> +.BR AF_UNSPEC :
+> +Calling
+> +.BR connect (2)
+> +on a TCP or UDP socket
+> +with an address of the
+> +.B AF_UNSPEC
+> +family
+> +can only dissolve existing associations,
+> +and as such is always allowed.
+> +If
+> +.B LANDLOCK_ACCESS_NET_CONNECT_SEND_UDP
+> +is handled,
+> +sending datagrams to explicit addresses of the
+> +.B AF_UNSPEC
+> +family on IPv6 UDP sockets
+> +is not supported
+> +and always results in a denial,
+> +as if the policy rejected it:
+> +use a
+> +.I NULL
+> +address instead to get the same semantics
+> +inside and outside a Landlock domain.
+> +Other uses of the
+> +.B AF_UNSPEC
+> +family have unchanged semantics.
+>  .\"
+>  .SS Scope flags
+>  These flags enable isolating a sandboxed process from a set of IPC actio=
+ns.
+> @@ -534,6 +603,8 @@ _	_	_
+>  9	7.1	LANDLOCK_ACCESS_FS_RESOLVE_UNIX
+>  _	_	_
+>  10	7.2	LANDLOCK_ADD_RULE_QUIET
+> +\^	\^	LANDLOCK_ACCESS_NET_BIND_UDP
+> +\^	\^	LANDLOCK_ACCESS_NET_CONNECT_SEND_UDP
+>  .TE
+>  .P
+>  Users should use the Landlock ABI version rather than the kernel version
+>=20
+> base-commit: 7b4329e4945b1506f75c67c18730ad0191e09fb0
+> --=20
+> 2.47.3
+>=20
 
 --=20
-      Dr. Helge Kreutzmann                     debian@helgefjell.de
-           Dipl.-Phys.                   http://www.helgefjell.de/debian.php
-        64bit GNU powered                     gpg signed mail preferred
+<https://www.alejandro-colomar.es>
 
---=_meinfjell-3930704-1797524113-0001-2
+--g2pdjlkop2vjfyz6
 Content-Type: application/pgp-signature; name="signature.asc"
-Content-Transfer-Encoding: 7bit
 
 -----BEGIN PGP SIGNATURE-----
 
-iQIzBAABCAAdFiEEbZZfteMW0gNUynuwQbqlJmgq5nAFAmskCpEACgkQQbqlJmgq
-5nCBNA/9GNSXdM2dQWLhv3AVV2AI1LkDv1f0tP91lh0wm0Z3RAYPnLxzRU32mzGX
-dtsPmWftZc3fwDYwFbrvRSyWaHOeNv1yzLV54/T2Zl5ugP9vTxVnUsUhQYYUAM+e
-j8WViUGb5Jd7dJxU5EEonawmFjlQbnSrXPDb/bGoWatDDc+OFuu7flwc4l1vdrYn
-/CaZRgKidIbziyDYDSXKBgMz4QDJ3uelrVdF22BLVGCc37+YrWPKnTH8ukQZ6gl7
-IfR/7R0UJ+nXv9U2/r0CukQodFNFvd+k7xYiS5TZzQGmHWSg+Yl2otDZGKr8huK4
-8v6uPYcsB8wEHlLBEQBg2jDA/N7W8Y/gGwfKYvlU7gMDohbY5ZyS11PcRiGTW2nQ
-1C+PmiBzVg5I+QtegYweIWUUYvWvvKtEQ8xOcC/1G7BzH3Rn2eDLGwUXghDl9k4K
-PHqVHUZvHmLRgrsdX/WCM3/r+BL7Xm6LGCKP8SF8l9faq7w7h2nzI+aT2yrmSW0l
-oHV7U405ESG2ihqX2K857OtjQK2Qfa3jwpY1zVipeNHbXIW7KxTMZkQbcVi4tbHP
-GPKNe85r1ktFgYDh0x3FKi9fRKF4xVgEBJ979FRARp7oJ/kCgDzMrLoCQjhlBdKJ
-kkNIInVsuzsrdUw62TwMB0NIaz8iAjhPmF2bizrs/3PtwQ8g3fY=
-=J/ve
+iQIzBAABCgAdFiEES7Jt9u9GbmlWADAi64mZXMKQwqkFAmskVOEACgkQ64mZXMKQ
+wql1JBAAg/nObk2F+XhApgO/YK181XrUhyW4SgGGMddcUQWSCuIWvGW7jvlE+9Pc
+dShpSGgKJLZTK9NsqrCO0AUWmtemsLrGgQzMTK6mJfAS//mLaWGKVIkdX16E5cZn
+dCfmtMgEd/uDyTqj7iH2kTJp6ZCfnNr6XiIovf8QcXMC6Qgy9v9TOhNHvR+EK87H
+lHplvIPrzcnUZ9GpEE9YhAe2MUppPvEuLsVOfT/7GiZ0duOgJMgb831HSVUPLmQq
+Vt9m/kln6eV/m4GrQN6wz8G7fAAnCSlPDVP9YUCI+ijD61wm6XIR+J8Ec2H5ey+1
+Iu63qT0vwxwfCwx33E3UAqGba1tglttG9rBaSJr6erEUdpUdeNo5hGUP8UTCCSCW
+Pd5fZWns5iVR/789T2ybaY+9lCaKkOxIUySeKe4QbM26gLzwhgvheFXKlu/86lCg
+aUCPNXx8YbNj7/GrqTlwfH3EcWQeqrFju2b2pKcosO9c4STinmmPK1HCInsoo5io
+r3ydGd3/s7O9B7wZ2Bc8PM7Xur3VnT/hMe8cQFYibFNvQI0damzXGXxxgCFszfAl
+0FWEpNePTiNRgV9jRwZyGwSB01IAO3JGDgCFz2ZtX+DTOQ4A1W7KTB4HKr+INaHV
+JLZEroHOCCzgEd9/kYZm+9cI8MRu9nilAYk2q2HdZV83UMdXWno=
+=1CaC
 -----END PGP SIGNATURE-----
 
---=_meinfjell-3930704-1797524113-0001-2--
+--g2pdjlkop2vjfyz6--
