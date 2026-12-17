@@ -1,55 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797518181;
-	b=e7m+aNFQq0bjNCwD7wfBZsTEnJE8dJKfXo2VH0CvZhPVwA2OqNJXVb0xz6tnjuN7is+u
-	 RYGOeR68jJplKv9FfjF8DpJ2xSQGEWwUResd9e2uMhAOjfxbK/80JWfgD5jdRZuSGyiR6
-	 +cP+lTXO57Szqoiht9KypsyhCqcGDCXcjAg9dKqqtZxCU+kz8H9uR31MCm5M1wURHyn0z
-	 mcinWV8YRwSBcSMsppZkslEOGGEu84W8phyP6Rswr+dbmz81cYxjx2As+/cARfhRQQFYn
-	 n4hiJ8bQ0h3SbF/N+JTnFaMvIGIGLK7XzHrrrx9wp85c2V3mNU1gKR8+Hl1Dw6ObAIw==
+	t=1797522868;
+	b=KuNs/2L0bXwNrZRdJVZXAC5lFBdE3GV11bCRpdBgOad+Px5H1Mw9Ae/K8qM1YJNW0AUI
+	 FLm8UTvVeNJCmNhyBna8Dx9qFoMFo+VBHmidOrUT5e2tGVcbU4Cx6yFTRN5g09FWWUJs5
+	 AvcqT5dSMumEnlpHChIKx2NW883e+0xfvziJqFByqVQfXegYot7McNTIHTgEE/46zApLd
+	 OVHSmIOl/bOQGVqd85/EyrqiKAEGKyvq5nSEjM/QyW0XsNR/JlpQRLP2+qFeBoYbO6rUI
+	 ooDS48PyWvDyfFHMckfcbDM1EtLaVoMhJ/9TnqXqsg7MAVs5ElP+zPbVWYx73IbhKkA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797518181;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=xLqfvkJ5oUAv3lIfkgcJdxNNw/adlRqZGoHQEzU1BEI=;
-	b=ONuWX64IoYn1wziAZGttT5XuQDL6P/+rCsPm9DYn5ZQ0vCbKp/inMnVIKq5UeQAEJ6km
-	 VAAcdZIK4sFhRQ7JxQaAfznf3LjG5qyNrYDhqWb/QV/6ox3FMbdA6IhpBuGtN1e8UZc6t
-	 K2btBA0IQtwQmaeTeRjoVcbVvXa90Ieu5hE1ADq3cbtv2CuUbOW6sCs67b1Zzx2h1SmsO
-	 a/mlVDKfNZ7bNpGwQT2eWlX9z9MplH1sBXa9KKF34TghsaW3GiQ1d7slwnaFL5N1e8kWc
-	 Cjuo0s8xDcNm8tUbwQCws6lvvsM8rUbaThSyVNkjr+YTU3fxiT6otSSIWui9+mxXoAA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797522868;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:MIME-Version:Content-Type:Content-Disposition;
+	bh=/v2veFPH0cSsteDtxwaCNhi8tUFMOt7U9NjS5oDtStI=;
+	b=ltU7jCGd9qCHQgSU1CoxKJBNuM8zuXYMwsNlzHbU85Xg8vHjmCL3oEsHF1VTp/IiaBZn
+	 J9CGCuay+h4ZeVxgtPkLGaVbGt4ClFT39jzFWYVHsH8F7mjpeQ1+QNOZDZphBJMlfOlN3
+	 63En7JUKgdBvDcKUKl6wVbh4ayZo25dx7YmXNxTmyvdcCDdO7GM33czT0AzlrzDSeQUJP
+	 14SWv2qsWWg+hqq22J05OxDxE6lbDl/xmelsPb1q9q1cuA3P9oJT+j6SsikUtEaSR4HRx
+	 yqrWBrT2vzYusPB7oR73rkAss/CgnMsqhC7Ui2Z63RXS4c5218cfVfIWBSOhHabjbnQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lt5EAw9r;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BsD9lvw4;
+	arc=none smtp.remote-ip=74.125.224.47
+Received: from mail-yx1-f47.google.com (mail-yx1-f47.google.com [74.125.224.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82180606A31D
-	for <linux-man@vger.kernel.org>; Thu, 17 Dec 2026 14:36:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4D65606A31D
+	for <linux-man@vger.kernel.org>; Thu, 17 Dec 2026 15:54:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4D65606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lt5EAw9r
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B2ED71F00936;
-	Thu, 17 Dec 2026 14:36:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797518181;
-	bh=xLqfvkJ5oUAv3lIfkgcJdxNNw/adlRqZGoHQEzU1BEI=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Lt5EAw9rMF41an4vnZ3fiYfxwmOBnbYq3oWvuAoTkeppLwAosNNfOTYtKo8/BHFFw
-	 RlG4gbXsMUGqXtyId7AOGejob/DAnWuZZxA3dP4ciBzxi+cWAUL+DVf0nYCaR7rNet
-	 nVcWYFJ0i7C70SDLQxjYArtTSCTlcJGYG/TIR8dnSOMO8lXNdvUx7DVDt55r8cIEWo
-	 Sg1E0A7z4WD8K64p08LN8HkyBnPU7Gj/2VbFvBfwddZSQdjxZDQKmG6NANlkDEehqn
-	 T51KZTd4v0Qvb+HkDQPwd+bTczWNu1ynSrSHKtBf5GVYmwtwYaj/zf595t2c8aIv06
-	 XykmBCYFVOA5w==
-Date: Thu, 17 Dec 2026 15:36:18 +0100
-From: Alejandro Colomar <alx+linux-man@kernel.org>
-To: "G. Branden Robinson" <g.branden.robinson@gmail.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BsD9lvw4
+Received: by mail-yx1-f47.google.com with SMTP id 956f58d0204a3-680c3a138dcso477879d50.3
+        for <linux-man@vger.kernel.org>; Thu, 17 Dec 2026 07:54:27 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797522866; x=1798127666; darn=vger.kernel.org;
+        h=content-disposition:content-type:mime-version:message-id:subject:cc
+         :to:from:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=/v2veFPH0cSsteDtxwaCNhi8tUFMOt7U9NjS5oDtStI=;
+        b=BsD9lvw4oUNCE6SY8LkNAVvGFrFMzU1dU5AZ7wfAvMty6IdwMeLln0V988dEsvuXnd
+         8b0hmaSVLWUlJMVK1fIq3FtPjxOIwoj0JFA4zxxlJhyeRDgmDr0z4muu/BrO5B8/iYdw
+         56j9wOy2kZcaw32tN+B2binD/yT+xFUu93gIC4vwmvoKYqVgP3N2zOUGtgiX2N1vxspN
+         ZIQMy+XK5i0qmV7MUlSfKrcbxInhaaww1PP/aWG7iIXkMAe5cZzhR3yBuBcfoq18JLwT
+         jLc8J4BVIgZJzEiNP1bH8+A1Lwkbl5mRVBWnMv23O6rGBojXiW/Kw7Y6nFYG1qzP/EnW
+         ibEg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797522866; x=1798127666;
+        h=content-disposition:content-type:mime-version:message-id:subject:cc
+         :to:from:date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=/v2veFPH0cSsteDtxwaCNhi8tUFMOt7U9NjS5oDtStI=;
+        b=2NtvaOBW45QAQUwQgd7zsppZ+wsAYjNRvMuo2LJobBsDZBIF6CXWPUwIQTpnG8H7ld
+         +u+qa1jt7yItZMsY5xibA5thumrDeHohPfUyAx3buszkeU6Vi9VMiOZV/ugrb7oURPoc
+         beJZPCfBFETaU9wYOUeEgOSr0Lmadw6s8WJuTzBZBSOYvA2DCQJwDYoA8CWZWW348hG8
+         tZOZQGA07nXVAgbiXDn/kKkPfVl8EXn58Kwf+8STuzNTEH86ZaLeGb/bMGFPekd2bns1
+         5WzKx8iqfIrTXfKzFAzsmLotsWxmpLy3zPZPEEPBBMcA6yZSL/+lb9F1wqGA4S8f1Ji2
+         +XDg==
+X-Gm-Message-State: AB4q+uEhZx1CxuiDU6fQ5w0COTOjL45VXdEUA2Aro5vvnhyLve0etbej
+	v1sQQdIZaRV433oJKHtlCnRIj7DNvxqNZeVwA86HUFV6346FnvbvmKzQBUBxFg==
+X-Gm-Gg: AZFdTZfgC0tvSpF+NssrjQp37EWIt6lCPxuSZyRVGn9CL3sm2ucX47sWKng8Xatcet7
+	RpAKy+PlBGdCUPnJZT3UGy38MuEo+QSEywVlsI+fY6pypoVFIg7LJd6LI8hDPDoLMgdzVvAlJtK
+	ed4zxZGvnxwZUFPnC2BHzgBZmjpwAiuy9hYthzQ9RiEA6Dwj8vmx/neVj1Z0ZB7roE6do7nAObE
+	K+35y+KEoU1+IUf3lE9bw78z+xP02XcBrdNXzxTivkIjbg9Nj3MgWV9pEegopZ+ebjJ3X57Iyx/
+	xC9bSHHbfRC/fDWK4BMdlioyGDnMENLCRmFsoFLVUT+/O5vlwAe3KY1FikpjnT0CH69lMpsnymJ
+	fe2Pr+JvlH6jhHpqeP0huJSDeWwek7Fmw1sRjkvMv92ahu60UFHjKD1Ul9exTpxlFbf6X+ca8M+
+	hXEKCH/kUdowGmge71k/KU9wAzkoUqToNVaG3fK3G1eZ2+dzsbr/RMHfAqA5nI0pvPxY1OFDrx/
+	+ICa2dxYT7FCp2LVhCRP96P46m87xVyAbBO6aJ3GzrxPt5kbS9qyQ98RQBM62R6Vimx7sQLkDCV
+	lOrTYKu7qHJQVzjjBTEuTU4i3inyX+11mXWGUg6dSTGm/k71tKAVIncfJC7b
+X-Received: by 2002:a05:690e:4089:b0:67e:64ae:90be with SMTP id 956f58d0204a3-680bd4b0d96mr969755d50.66.1797522866559;
+        Thu, 17 Dec 2026 07:54:26 -0800 (PST)
+Received: from illithid ([2600:1702:7cd0:e980::48])
+        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-6809525f55asm3307049d50.2.2026.12.17.07.54.25
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 07:54:25 -0800 (PST)
+Date: Thu, 17 Dec 2026 09:54:24 -0600
+From: "G. Branden Robinson" <g.branden.robinson@gmail.com>
+To: Alejandro Colomar <alx@kernel.org>
 Cc: linux-man@vger.kernel.org
-Subject: Re: [PATCH 1/2] man/*: Prepare for migration to MR macro (1/2)
-Message-ID: <ayPzWNDLhy2AXCwu@devuan>
-References: <20261217131117.buhyq5b6xm5nbdxx@illithid>
- <20261217131330.xmvgbfnxvqvr5h46@illithid>
- <ayPmMBWJ3oxe_iub@devuan>
- <20261217140148.6fzljhcww22e2b55@illithid>
- <20261217141500.dtrvfoxzfrfxrmh7@illithid>
+Subject: [PATCH v2 0/2] Prepare for migration to MR macro
+Message-ID: <20261217155424.7hsjdkc54xjd6rg2@illithid>
 X-Mailing-List: linux-man@vger.kernel.org
 List-Id: <linux-man.vger.kernel.org>
 List-Post: <mailto:linux-man@vger.kernel.org>
@@ -59,117 +91,75 @@ List-Unsubscribe: <mailto:linux-man+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-man+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="esk7fkuu7xbttenm"
+Content-Type: multipart/signed; micalg=pgp-sha256;
+	protocol="application/pgp-signature"; boundary="vkvj3k6xpxopd2v4"
 Content-Disposition: inline
-In-Reply-To: <20261217141500.dtrvfoxzfrfxrmh7@illithid>
 
 
---esk7fkuu7xbttenm
-Content-Type: text/plain; protected-headers=v1; charset=utf-8
+--vkvj3k6xpxopd2v4
+Content-Type: text/plain; protected-headers=v1; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-From: Alejandro Colomar <alx+linux-man@kernel.org>
-To: "G. Branden Robinson" <g.branden.robinson@gmail.com>
-Cc: linux-man@vger.kernel.org
-Subject: Re: [PATCH 1/2] man/*: Prepare for migration to MR macro (1/2)
-Message-ID: <ayPzWNDLhy2AXCwu@devuan>
-References: <20261217131117.buhyq5b6xm5nbdxx@illithid>
- <20261217131330.xmvgbfnxvqvr5h46@illithid>
- <ayPmMBWJ3oxe_iub@devuan>
- <20261217140148.6fzljhcww22e2b55@illithid>
- <20261217141500.dtrvfoxzfrfxrmh7@illithid>
+Subject: [PATCH v2 0/2] Prepare for migration to MR macro
 MIME-Version: 1.0
-In-Reply-To: <20261217141500.dtrvfoxzfrfxrmh7@illithid>
 
-> Date: 2026-12-17 08:15:00-0600
-> From: "G. Branden Robinson" <g.branden.robinson@gmail.com>
->
-> [self-follow-up; I was wrong]
->=20
-> At 2026-12-17T08:01:50-0600, G. Branden Robinson wrote:
-> > At 2026-12-17T14:41:35+0100, Alejandro Colomar wrote:
-> > > > Date: 2026-12-17 07:13:30-0600
-> > > > From: "G. Branden Robinson" <g.branden.robinson@gmail.com>
-> > > >
-> > > > Drop prefixed hyphenation control escape sequences from man page
-> > > > cross references; the `MR` macro ensures that man page names are not
-> > > > automatically hyphenated.
-> > > >=20
-> > > > Signed-off-by: G. Branden Robinson <g.branden.robinson@gmail.com>
-> > >=20
-> > > How about removing the \% after the migration to MR?  Or does MR not
-> > > work well if \% is used?  Doing it afterwards would make sure that the
-> > > pages read well at any point in history.
-> >=20
-> > According to the test I just ran, deferring `\%` removal causes no
-> > rendering breakage at any stage in the 6-step series of sed(1) migration
-> > scripts, so I reckon that's okay.
->=20
-> Nope.  I'm wrong.  There was no regression but also no migration; the
-> ones changed by this 1/2 patch remained unmigrated.  That's why there
-> was no rendering difference.
->=20
-> I can resubmit, noting that this set of man page (cross) references
-> will become susceptible to automatic hyphenation.  But when they migrate
-> to `MR`, they'll become protected again.
->=20
-> $ grep '^-\.BR' drop-hyphenation-escapes.diff
-> -.BR \%git\-bisect\-rebase (1)
-> -.BR \%git\-bisect (1)
-> -.BR \%git\-rebase (1)
-> -.BR \%git-rebase (1).
-> -.BR \%git\-bisect (1).
-> -.BR \%git\-rebase (1).
-> -.BR \%sched_getaffinity (2)
-> -.BR \%sched_setaffinity (2)
-> -.BR \%pthread_cancel (3).
-> -.BR \%sigsuspend (2)
-> -.BR \%assert (3),
-> -.BR \%_Static_assert (),
-> -.BR \%register_printf_function (3)
-> -.BR \%register_printf_specifier (),
-> -.BR \%register_printf_specifier ()
-> -.BR \%register_printf_function (3).
-> -.BR \%ldconfig (8)
-> -.BR \%ldconfig (8)
-> -.BR \%glob (7)
->=20
-> Would that be okay?
+Drop prefixed hyphenation control escape sequences from man page cross
+references; the `MR` macro ensures that man page names are not
+automatically hyphenated.
 
-Sure; thanks!
+This change temporarily exposes the man page names to automatic
+hyphenation.
 
+Normalize whitespace between `BR` macro arguments.
 
-Cheers,
-Alex
+This fixes several instances of incorrect boldfacing of the man section
+(or "chapter", contrast the within-page sectioning of the `SH` macro).
 
->=20
-> Regards,
-> Branden
+In madvise(2), this change temporarily wrongly sets in boldface the
+period after the man page cross references to memfd_secret(2).
+Migration to `MR` fixes this.
 
+Changes in v2:
 
+* Explain, in commit logs, temporary minor formatting regressions.  The
+  migration itself will resolve these.
 
---=20
-<https://www.alejandro-colomar.es>
+$ git shortlog origin..HEAD
+G. Branden Robinson (2):
+      man/*: Prepare for migration to MR macro (1/2)
+      man/*: Prepare for migration to MR macro (2/2)
 
---esk7fkuu7xbttenm
+$ COLUMNS=72 git diff --stat origin
+ man/man1/git-bisect-rebase.1         | 12 ++++++------
+ man/man2/madvise.2                   |  6 +++---
+ man/man2/memfd_create.2              |  2 +-
+ man/man2/syscalls.2                  |  4 ++--
+ man/man2const/FS_IOC_SETFLAGS.2const |  2 +-
+ man/man3/pthread_setcancelstate.3    |  2 +-
+ man/man3/sigpause.3                  |  2 +-
+ man/man3/static_assert.3             |  4 ++--
+ man/man3head/printf.h.3head          |  8 ++++----
+ man/man5/ld.so.conf.5                |  2 +-
+ man/man5/tunables.conf.5             |  4 ++--
+ 11 files changed, 24 insertions(+), 24 deletions(-)
+
+--vkvj3k6xpxopd2v4
 Content-Type: application/pgp-signature; name="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iQIzBAABCgAdFiEES7Jt9u9GbmlWADAi64mZXMKQwqkFAmsj82IACgkQ64mZXMKQ
-wqlt0xAAsffV8yiAxb+6o2hmGMUrKgUVq/az8ZVQtKPH159GjEYwcm+wOita++nr
-bfE0KqQ02wN6A+dbNbkiw8mJn4HipunptdKzkzhYgidhvySk/a8AQvBzcjLdtPdB
-NnCeMNpohgaqTFC6mEcObJsI7ox05yCCYBcxuYm1tqq+XV5J10hTcldMixBwR+7q
-/deWBSvmdI+8T9mqP26RgO3akJgnJtQExZ8/bpu8JT2+jVJXF1/Z4PkBGn+M0GiK
-Tgo58OJZUCOfyKIvmOzNtAC+yI+9HwovaA7D9wNrvE2FKyXnjy8EZIPv6yBvOAh7
-TC6SZCf1J7QwQH8TtcPq4Fb+YjPMZC1a3OvR8PN7h+8AbOD0SXkcNjEh0bex0ZTP
-tFK/lXyptUPTmuYun7yDu6Y0lmYSYCAp/8rAfbammy5pHDmp3zPonZzd23gTsfj/
-QQZjGioieNo3n7JPJHsJvyEzP96XRkMHRJQjL1+oUgSwI9TlaRD8/yIoKiBBNXt3
-6Ui/afYPwr/BohATNELQMlK9JV7YdLXFfg8V18WEurI2anrvhf6dlTCY6Cib27lc
-oFoncpaAyPiRM/9l2lj+gDnipSv4BLuGITE80FwzS0FUYYheidUjRqUK4un+wh+N
-CixWRGROOx1QqPo/L014zYbhfm8fjtxMqqBJR3aUQ7AX+70e2v0=
-=MRKu
+iQIzBAABCAAdFiEEh3PWHWjjDgcrENwa0Z6cfXEmbc4FAmskBagACgkQ0Z6cfXEm
+bc5z9g/9GEfNU9xixRsYwWV9M48oPMdnU8cu04t7lQVw3rVcPnd8AKPeqMZ0FIYL
+4uZFnzH5bNJTjN4NX0Asj1Clclmp4P5aswpgVQ6cIw2xlr0BTdUeVNvOFuYoelm3
+xrQKlStqomKS+9Tkcz/7a3+Sy8xx7itScXbwsrjwrENp7nlqVgf9Yejg+05+A4MG
+lcNSognFDNU+4VF/WOHfD365qahj0KkZlDAE45b1yLdxC0/UvwXxRX3zQMRxHAEE
+LU4jNfrJGtlIegMX8/m1V7SJyHq5tNjL0b972VzaiRYpWzNiPdI9qEI7tZwDgQYy
+BP2kgg/uUgzEx4LWnwvQ1V/T0eVgrN/NZ+YyFXGmbEhYaSdOEXVXZHcRtcfiaYN4
+ph83M0cYDhTlXC5t7nEJL+3JayNLKEaQ0fevFSval4B6df8ri0NKBFqQzCulmcSD
+z++uSZ1pJQrIh5/cXZQeu0MzNFKvshaYHAa2Ylsi1QvPHDbVVLniNgO0pkAwune2
+7lkxboIHndnCt/+J12K+Wczx4ykPsqQJRCb/xv2TLSQvDIgOtlT/8iBr2yFO3ywh
+CkG7rj12t1S+S8MLYutvbU0qnovYDlrDprBXaJT3IsfARIiRtUpuAZ/5t/Y7LZcQ
++DReorUY3E5MA+e3hgg0igtg25FSC96vDUCD9Qj2ENdf44gnUak=
+=3Gmh
 -----END PGP SIGNATURE-----
 
---esk7fkuu7xbttenm--
+--vkvj3k6xpxopd2v4--
