@@ -1,52 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797514899;
-	b=4tAxUb+qmSwyuQq8kyueuFxknEwKI2nE0LZ4xeiLcGR7pOLsls0NfD00OMfOspuwDzpr
-	 KnAbv0udp31OmfBmPBUwB+pqc9JF2y+RuTj+uqm5TD0s84UCD8oKvbYUnyK8fSxRTqJ4v
-	 dTMtfxU3judSKS7kIlaqt28q/lfnNiAXE6VZOO4LKvKpR+HVf2BkrcOrJa+fMVYvWM1Q4
-	 G3YqR2auPx/0+Arz2wdOi3HfTpOUrg/IMjstt+NE6v7a/91VNTBvl44+kCOT+1iGuJFqI
-	 q0RhMRWq+AlyosNIVDl7PEa26XQy9JdJQnaT8HT94PplXOjBPA4IkrdUVz3mxF7kUuw==
+	t=1797514985;
+	b=rYNHdHQGAkC7T27AV/iW4mQgadslK6wsAkl1ud9nMARY0QioFKHvnYbtNSIBDLbiKARl
+	 3F4d/FMyToEX/eVjTd+lfYelBoj9FFDGrMKxXGnO4dlQypT0FBBUpf+QC8+ih2MypS2Zw
+	 wFWE4Vk/lR4FxyWt3/LG9E9zhUTLaz99KjlkNTS396jt8AnzBPjAOaV5vokZhRKieTm3K
+	 7Lzh+DNh/OUCInJeJlEblnzuGGofdVwjCmTIHNSsnbv8CIWX0evvqG0lmKPsVsbU8t2yH
+	 cYJf15h6w+gwAOcx9oixt2fX9y/sVfz2cX0oein08KyAlm+IvabVk+Hkilk6Hfdm8fw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797514899;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=5ViUIglYy94UM/X2lXThNO9iheJeS0YAQI+MbyNgepI=;
-	b=GmI7kMf0jX4h2kye+9fWQQHF2PKGuloSLIygz2W97eSRp+39UCmwgnAg7B714dHvi2qK
-	 0WUEiGriEqxbhwGQzLVyvx5/Z5CX6k5dyVKoB8Kiw9lufIqfcLxFfcfHfKIZ6yblH145a
-	 Rg9b9UfHW32ERALO7eZXVKDVFnxH0h6xUmbU7tLjASdCxitrIax3jh4Qrd/hb/ijeuWil
-	 11kvQL9yO23Tvsy+6fwFhgwzo62azFeepzmwDdBWQL6bvjxa4sSr4E0K2j0N6oMj0qMRz
-	 z79jmkbLnuL9u9YqaCKSQGIPwu05nzsKQczn6a97IP4AOjY/gtgk2yqPpu4IIhefXRw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797514985;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=tQ/GbZb5sv90I7lLlH+pNdpEIeokkSWcB20/BYCryHE=;
+	b=tmbyWsc0UK3q0qoCxY9CuKqPbXn1eulRoZGKMPwwnVowWqn5CaasPqGgkQb3XR88VlE5
+	 b9Hn7u/bj//bN7kBC4WtaunNg3xoNWAo7GLat/7N49JzyG0R3cyIXfQm/06XzWC4U1haH
+	 NgGrwPrcQSaSy0qmEFkpKevjpjVC1Lng36SH+uEy1YgYoarfjic2oHh40ezZvbVCUdzKv
+	 Bjm6QssmMyUWVLJynUGwSNbWxMJSZGSdGmCOxU5/6vQlSvLKAs70Z486X/50jX37gylFI
+	 xCN6XOFfk0idPDE69ZLV6wCiZWxXRyWUkawwe3sqYudkCdMknidvRTjf1yA8goR4tpw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EEOtUgxc;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Us3M53em;
+	arc=none smtp.remote-ip=209.85.128.169
+Received: from mail-yw1-f169.google.com (mail-yw1-f169.google.com [209.85.128.169])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C417606A32D
-	for <linux-man@vger.kernel.org>; Thu, 17 Dec 2026 13:41:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B03C6606A33F
+	for <linux-man@vger.kernel.org>; Thu, 17 Dec 2026 13:42:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B03C6606A33F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EEOtUgxc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BAA7B1F01564;
-	Thu, 17 Dec 2026 13:41:37 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797514898;
-	bh=5ViUIglYy94UM/X2lXThNO9iheJeS0YAQI+MbyNgepI=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=EEOtUgxcsOzCvFr51O8Fn/JTqTe3yqvy+HNgy0oX1owx9XNhaHtFfDGxJVovnS2xW
-	 w1Vq3os5LQlQDF/Q503R3zTL+k8XEGpkAOQJxw+afOLWch93LSEaFsSsc6qMm6X1Qr
-	 +/A+u15Y0Ko+IMBU6HM/V9AlZYl/QTKdUaSOIf0SQn0xLekx6zcvE7lY8ST6zF+2xF
-	 9/f1FP5WulJxcmU4xUGoqwx1ggGuUwhQNOMApV8J3ke6t4M24Tve1wfZA3bEZqvGX/
-	 h+vHhvBhZ99uH5tsFKzsOSjjGsXVmo7jRThsChGLSsC3iPXwSlGa9EHN6e1MKXgWRi
-	 YGVr+FaWGtOGA==
-Date: Thu, 17 Dec 2026 14:41:35 +0100
-From: Alejandro Colomar <alx+linux-man@kernel.org>
-To: "G. Branden Robinson" <g.branden.robinson@gmail.com>
-Cc: Alejandro Colomar <alx@kernel.org>, linux-man@vger.kernel.org
-Subject: Re: [PATCH 1/2] man/*: Prepare for migration to MR macro (1/2)
-Message-ID: <ayPmMBWJ3oxe_iub@devuan>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Us3M53em
+Received: by mail-yw1-f169.google.com with SMTP id 00721157ae682-8b7d898fb65so5293867b3.3
+        for <linux-man@vger.kernel.org>; Thu, 17 Dec 2026 05:42:59 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797514978; x=1798119778; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=tQ/GbZb5sv90I7lLlH+pNdpEIeokkSWcB20/BYCryHE=;
+        b=Us3M53emM84Ate87HGnJBBWQbnEbU7E18I7i6g8d5Q4TT8Z3UM3CgaE5bAGxWVjJ5K
+         y7rWQJ2yYsZT+OBlF6FDx0teEbTDxBbNYN5qamUnv+J6LzXPmBfl42MN04J5/sFszDg0
+         VBIphM8uXGNYXPpjbAA1RluFtRLTRJNUNxWrZ2ZTD6Tue1uyzfbCMpsB+DfrvfXBHZ9L
+         /AhyHybxMj2Mum2mKWU6O+9U00w7Ebt0GD9mhvTqAu3fqiJnG6DbTsUalQuqXO2CwWXE
+         7rprjLvtZgAL1BnLmKIK7LYdIQr1olhQ8+sn29FI4pnk8J2l103CFXE23Mda2DeHSv9r
+         g/tw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797514978; x=1798119778;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=tQ/GbZb5sv90I7lLlH+pNdpEIeokkSWcB20/BYCryHE=;
+        b=ZxcsZAEO+6XvuKUW83Vz3YGoDU9IRLZrmPV9daPwdQSrWJfFk9wQOjlMxiyFY/Jr2o
+         fYtxerZtp88oFntjN/6T6zrnd/HHBeZqfwXnAI4lNhnvnw3Uhwn9ig4M1xl9+W0lVuI4
+         3McZMfqFovJtW4H3BRjgvFwilgJiu65V8XoEdvGjSTLf8ZH59YXwSu65qMcHYeenuysN
+         3TVyaijCHu7eKj1b5A41qabQaNENsW0l3QNzNIkZy3gEWQMf98bz39A/OLq7S2hpKxyA
+         vrOYO99j4E9l8C84gQRzMf0uAKAA+bax+STPckhzp5leF0E9XaHSMLgjNqVcPRfocml3
+         wZ/Q==
+X-Gm-Message-State: AB4q+uEW8ehhaCaobcUjQI07517qF1ankfHL01RK9cQ2+Wm+4bWEOgsc
+	jSSwncnVFJf9aeU1xXNsFSFUF52z8EjUAQh8SIO8wN48pMzjtsN2PPPhyS8uYw==
+X-Gm-Gg: AZFdTZduDpaa6kzlRJVufxJ1kiGyiKBO2J3Zh1eVNYH1l6qal1EGDZ2mGrgleWDArLh
+	VVEYkXD6q/KNQXGdxHnmS4kbvfP8H+PyJDdMAy8h9LjcVmoboo4GHqpzWULWGB+5hr97EXfmkf5
+	/HRhQ8w6nC0y5HAdcpbrxC4kzmrskVPsPwB04fPR9otM/VSV/pFgbW350y8qyp7qL6YBeOsS//F
+	C2Qabc95LcOfybBjG0n7ccI0mpd7FwMHrpRWCkEdyLhX4JwYy6CCnyZWCvNzUQkyReW3GnLnJYH
+	Vem3x/uYxiUqeWBGI6HRcdB+olGFqDE6P5CeB0egKS0P1Nq4EwXD4+99cY/WHRUKbXml3W32J3I
+	oFS7OB2iLbZPnufKDFnoOYTQ013AcebhbLp7hdlPSjPH2rPf4RmqVutVbbXZZX1RLy72LnOGmwK
+	I32me88vlqP4wOtBzErNPVPN9vO+Bt4iXQNsX2aao5xiIShvYZhv5V9fjBRNO4euf/FGMoJMhtu
+	rVUoI2bbhRD85dMqUH6QsV7PheL07NodtsP1cO2CKk0LNcisgom/5HXyIZ3e6NoTGjevxbJNCL9
+	XxvRwOzpVLy9RmyR3DNDhA1HCzWPGQU9mrBKLQ7z96UDMtde0dC2syFOlc+5
+X-Received: by 2002:a05:690c:c625:b0:8b7:8d2d:e0e1 with SMTP id 00721157ae682-8b7d897d12amr5882197b3.17.1797514977899;
+        Thu, 17 Dec 2026 05:42:57 -0800 (PST)
+Received: from illithid ([2600:1702:7cd0:e980::48])
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b7a844d523sm39383637b3.21.2026.12.17.05.42.56
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 05:42:57 -0800 (PST)
+Date: Thu, 17 Dec 2026 07:42:55 -0600
+From: "G. Branden Robinson" <g.branden.robinson@gmail.com>
+To: Alejandro Colomar <alx@kernel.org>
+Cc: linux-man@vger.kernel.org
+Subject: Re: [PATCH 2/2] man/*: Prepare for migration to MR macro (2/2)
+Message-ID: <20261217134255.5opq6oxdfh3rokgv@illithid>
 References: <20261217131117.buhyq5b6xm5nbdxx@illithid>
- <20261217131330.xmvgbfnxvqvr5h46@illithid>
+ <20261217131314.m3lfzysjv24utkj6@illithid>
+ <ayPimR8j9igAdJfM@devuan>
 X-Mailing-List: linux-man@vger.kernel.org
 List-Id: <linux-man.vger.kernel.org>
 List-Post: <mailto:linux-man@vger.kernel.org>
@@ -56,262 +96,81 @@ List-Unsubscribe: <mailto:linux-man+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-man+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="ljjba2sbwo5f3ykd"
+Content-Type: multipart/signed; micalg=pgp-sha256;
+	protocol="application/pgp-signature"; boundary="z3wd2vvzrcbwcxky"
 Content-Disposition: inline
-In-Reply-To: <20261217131330.xmvgbfnxvqvr5h46@illithid>
+In-Reply-To: <ayPimR8j9igAdJfM@devuan>
 
 
---ljjba2sbwo5f3ykd
-Content-Type: text/plain; protected-headers=v1; charset=utf-8
+--z3wd2vvzrcbwcxky
+Content-Type: text/plain; protected-headers=v1; charset=us-ascii
 Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
-From: Alejandro Colomar <alx+linux-man@kernel.org>
-To: "G. Branden Robinson" <g.branden.robinson@gmail.com>
-Cc: Alejandro Colomar <alx@kernel.org>, linux-man@vger.kernel.org
-Subject: Re: [PATCH 1/2] man/*: Prepare for migration to MR macro (1/2)
-Message-ID: <ayPmMBWJ3oxe_iub@devuan>
-References: <20261217131117.buhyq5b6xm5nbdxx@illithid>
- <20261217131330.xmvgbfnxvqvr5h46@illithid>
+Subject: Re: [PATCH 2/2] man/*: Prepare for migration to MR macro (2/2)
 MIME-Version: 1.0
-In-Reply-To: <20261217131330.xmvgbfnxvqvr5h46@illithid>
 
-Hi Branden,
+Hi Alex,
 
-> Date: 2026-12-17 07:13:30-0600
-> From: "G. Branden Robinson" <g.branden.robinson@gmail.com>
->
-> Drop prefixed hyphenation control escape sequences from man page cross
-> references; the `MR` macro ensures that man page names are not
-> automatically hyphenated.
+At 2026-12-17T14:28:19+0100, Alejandro Colomar wrote:
+> > Date: 2026-12-17 07:13:14-0600
+> > From: "G. Branden Robinson" <g.branden.robinson@gmail.com>
+> >
+> > Normalize whitespace between `BR` macro arguments.
+> >=20
+> > This fixes several instances of incorrect boldfacing of the man section
+> > (or "chapter"; contrast the within-page sectioning of the `SH` macro).
+> >=20
+> > Signed-off-by: G. Branden Robinson <g.branden.robinson@gmail.com>
+> > ---
+> >  man/man2/madvise.2                   | 6 +++---
+> >  man/man2/memfd_create.2              | 2 +-
+> >  man/man2const/FS_IOC_SETFLAGS.2const | 2 +-
+> >  3 files changed, 5 insertions(+), 5 deletions(-)
+> >=20
+> > diff --git a/man/man2/madvise.2 b/man/man2/madvise.2
+> > index 478b068e7..6f503e9d2 100644
+> > --- a/man/man2/madvise.2
+> > +++ b/man/man2/madvise.2
+> > @@ -619,7 +619,7 @@ .SS Linux-specific advice values
+> >  or
+> >  .BR VM_IO ,
+> >  or secret memory regions created using
+> > -.BR memfd_secret(2) .
+> > +.BR memfd_secret (2) .
 >=20
-> Signed-off-by: G. Branden Robinson <g.branden.robinson@gmail.com>
+> This is wrong.  The space before '.' should be removed.
 
-How about removing the \% after the migration to MR?  Or does MR not
-work well if \% is used?  Doing it afterwards would make sure that the
-pages read well at any point in history.
+This change is so that I can turn `BR`'s third argument into `MR`'s
+third argument, which should not be part of the link text.
 
+I could probably make the sed scripts more sophisticated to detect and
+handle this automatically, but you've already expressed concern with
+both their existing level of complexity and my rather slow turnaround
+time for revisions to them.
 
-Cheers,
-Alex
+Is this a blocker for the scripted migration?
 
-> ---
->  man/man1/git-bisect-rebase.1      | 12 ++++++------
->  man/man2/syscalls.2               |  4 ++--
->  man/man3/pthread_setcancelstate.3 |  2 +-
->  man/man3/sigpause.3               |  2 +-
->  man/man3/static_assert.3          |  4 ++--
->  man/man3head/printf.h.3head       |  8 ++++----
->  man/man5/ld.so.conf.5             |  2 +-
->  man/man5/tunables.conf.5          |  4 ++--
->  8 files changed, 19 insertions(+), 19 deletions(-)
->=20
-> diff --git a/man/man1/git-bisect-rebase.1 b/man/man1/git-bisect-rebase.1
-> index 5ecf8fb37..95a0e400a 100644
-> --- a/man/man1/git-bisect-rebase.1
-> +++ b/man/man1/git-bisect-rebase.1
-> @@ -15,7 +15,7 @@ .SH SYNOPSIS
->  .RI [ \-\-abort | \-\-continue | \-\-quit ]
->  .YS
->  .SH DESCRIPTION
-> -.BR \%git\-bisect\-rebase (1)
-> +.BR git\-bisect\-rebase (1)
->  rebases
->  .I branch
->  on top of
-> @@ -26,17 +26,17 @@ .SH DESCRIPTION
->  which introduces a conflict.
->  .P
->  It uses
-> -.BR \%git\-bisect (1)
-> +.BR git\-bisect (1)
->  to find the conflicts efficiently,
->  and
-> -.BR \%git\-rebase (1)
-> +.BR git\-rebase (1)
->  to perform the rebase operations.
->  .SH PARAMETERS
->  .I \%upstream
->  and
->  .I branch
->  are interpreted as if by
-> -.BR \%git-rebase (1).
-> +.BR git-rebase (1).
->  .SH OPTIONS
->  .SS Mode options
->  .TP
-> @@ -54,12 +54,12 @@ .SS Mode options
->  but HEAD is not reset.
->  .SS git\-bisect(1) options
->  The following options are interpreted as if by
-> -.BR \%git\-bisect (1).
-> +.BR git\-bisect (1).
->  .TP
->  .B \-\-first\-parent
->  .SS git-rebase(1) options
->  The following options are interpreted as if by
-> -.BR \%git\-rebase (1).
-> +.BR git\-rebase (1).
->  .TP
->  .BR \-\-rebase\-merges [=3D\f[I]arg\f[]]
->  .TQ
-> diff --git a/man/man2/syscalls.2 b/man/man2/syscalls.2
-> index cea26b5ad..620c3e905 100644
-> --- a/man/man2/syscalls.2
-> +++ b/man/man2/syscalls.2
-> @@ -694,7 +694,7 @@ .SS System call list
->  .BR sched_get_affinity (2)
->  T}	2.6	T{
->  Name of
-> -.BR \%sched_getaffinity (2)
-> +.BR sched_getaffinity (2)
->  on SPARC and SPARC64
->  T}
->  \f[B]sched_get_priority_max\f[](2)	2.0
-> @@ -708,7 +708,7 @@ .SS System call list
->  .BR sched_set_affinity (2)
->  T}	2.6	T{
->  Name of
-> -.BR \%sched_setaffinity (2)
-> +.BR sched_setaffinity (2)
->  on SPARC and SPARC64
->  T}
->  \f[B]sched_setaffinity\f[](2)	2.6
-> diff --git a/man/man3/pthread_setcancelstate.3 b/man/man3/pthread_setcanc=
-elstate.3
-> index 47f999d3c..446886cfa 100644
-> --- a/man/man3/pthread_setcancelstate.3
-> +++ b/man/man3/pthread_setcancelstate.3
-> @@ -130,7 +130,7 @@ .SH HISTORY
->  POSIX.1-2001.
->  .SH NOTES
->  For details of what happens when a thread is canceled, see
-> -.BR \%pthread_cancel (3).
-> +.BR pthread_cancel (3).
->  .P
->  Briefly disabling cancelability is useful
->  if a thread performs some critical action
-> diff --git a/man/man3/sigpause.3 b/man/man3/sigpause.3
-> index ee1370772..bf85ed3d0 100644
-> --- a/man/man3/sigpause.3
-> +++ b/man/man3/sigpause.3
-> @@ -111,7 +111,7 @@ .SH HISTORY
->  .\" __xpg_sigpause: UNIX 95, spec 1170, SVID, SVr4, XPG
->  The unfortunate situation with two incompatible functions with the
->  same name was solved by the
-> -.BR \%sigsuspend (2)
-> +.BR sigsuspend (2)
->  function, that takes a
->  .I "sigset_t\ *"
->  argument (instead of an
-> diff --git a/man/man3/static_assert.3 b/man/man3/static_assert.3
-> index 795e567e3..279051c13 100644
-> --- a/man/man3/static_assert.3
-> +++ b/man/man3/static_assert.3
-> @@ -19,7 +19,7 @@ .SH SYNOPSIS
->  .fi
->  .SH DESCRIPTION
->  This macro is similar to
-> -.BR \%assert (3),
-> +.BR assert (3),
->  but it works at compile time,
->  generating a compilation error (with an optional message)
->  when the input is false (i.e., compares equal to zero).
-> @@ -32,7 +32,7 @@ .SH DESCRIPTION
->  Since C23, this argument is optional.
->  .P
->  There's a keyword,
-> -.BR \%_Static_assert (),
-> +.BR _Static_assert (),
->  that behaves identically,
->  and can be used without including
->  .IR <assert.h> .
-> diff --git a/man/man3head/printf.h.3head b/man/man3head/printf.h.3head
-> index 06c6a478a..a1b73d7c5 100644
-> --- a/man/man3head/printf.h.3head
-> +++ b/man/man3head/printf.h.3head
-> @@ -224,15 +224,15 @@ .SH ERRORS
->  .SH STANDARDS
->  GNU.
->  .SH HISTORY
-> -.BR \%register_printf_function (3)
-> +.BR register_printf_function (3)
->  is an older function similar to
-> -.BR \%register_printf_specifier (),
-> +.BR register_printf_specifier (),
->  and is now deprecated.
->  That function can't handle user-defined types.
->  .P
-> -.BR \%register_printf_specifier ()
-> +.BR register_printf_specifier ()
->  supersedes
-> -.BR \%register_printf_function (3).
-> +.BR register_printf_function (3).
->  .SH EXAMPLES
->  The following example program registers the 'b' and 'B' specifiers
->  to print integers in binary format,
-> diff --git a/man/man5/ld.so.conf.5 b/man/man5/ld.so.conf.5
-> index a94e82747..d2d34a982 100644
-> --- a/man/man5/ld.so.conf.5
-> +++ b/man/man5/ld.so.conf.5
-> @@ -11,7 +11,7 @@ .SH DESCRIPTION
->  in which to search for libraries.
->  .P
->  The file is parsed by
-> -.BR \%ldconfig (8)
-> +.BR ldconfig (8)
->  and the results stored in
->  .IR /etc/ld.so.cache .
->  .SS Directives
-> diff --git a/man/man5/tunables.conf.5 b/man/man5/tunables.conf.5
-> index 53bc99c58..8940e3c05 100644
-> --- a/man/man5/tunables.conf.5
-> +++ b/man/man5/tunables.conf.5
-> @@ -11,7 +11,7 @@ .SH DESCRIPTION
->  to alter the runtime library behavior to match their workload.
->  .P
->  The file is parsed by
-> -.BR \%ldconfig (8)
-> +.BR ldconfig (8)
->  and the results stored in
->  .IR /etc/ld.so.cache .
->  The resulting data is read when the program starts execution.
-> @@ -41,7 +41,7 @@ .SS Directives
->  The syntax allows lines to start with the keyword
->  .B include
->  followed by a
-> -.BR \%glob (7)
-> +.BR glob (7)
->  pattern.
->  Files matching that pattern will be processed
->  as if their contents were included at that point.
-> --=20
-> 2.39.5
->=20
+Regards,
+Branden
 
-
-
---=20
-<https://www.alejandro-colomar.es>
-
---ljjba2sbwo5f3ykd
+--z3wd2vvzrcbwcxky
 Content-Type: application/pgp-signature; name="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iQIzBAABCgAdFiEES7Jt9u9GbmlWADAi64mZXMKQwqkFAmsj5okACgkQ64mZXMKQ
-wqleHhAAoeWLRyo4VzvvN8a4aASIxZs6KUpiI98Evjamsn7vnAFhVrGurHYuE6B4
-4iQcbIgNV6kqb2cf2A2iLEhqcAboU/yN6/XmAschCXu96rjsnBynhjW9RBnfIlCu
-AT7YALcCp1MdYgAfifRgsbng6M4C9uH/aCPwnE1lWX54vDMn2ubceQUnHTw64JNE
-JTO3+UcqfaxRqntmnJ6xf/5boZVWoBzQuU0UFkNlN0zooKFQ47mU+Y5VorogW/vJ
-OPiZ2ThoeqjX8GG0CcmFQy999DMiJsTAt9djVpx5uVGz82QPs9MIrteB37OVOah6
-eAp+QgAqz6myBPx8TsMaW5M6Ze9S1uwhQjAFHF2rfItFuXlyskUBOwsIkXcisv/A
-+vVzwRhAio7htHFwq7hPbpMUSj94RWHk6G87iN0bidKldzmBgVUEd2SvKRCSwE2g
-bOKxAgP5y9nwQm8MPrG7NnnQC3tvrqzXQmYsSistVtV1Bd4FyblGnsZyNFBbTRq3
-1U/24tYWMC5rqIY4Kbg0Gz5vvO8qxkvyYH8PHDiq4vBDm6uRXaYqrlV80KIETQgN
-dlCwdmP98wB2fGY4zS5pE9N6RytDm8fWqfizx70NK+PZVTrauGxb3/ebvHQ5Vgtw
-JAdKiOXMzCD6K/Y8gJZFEHL2MQfN0Nl03q8JpeTPopbBXEKQCYg=
-=t7y7
+iQIzBAABCAAdFiEEh3PWHWjjDgcrENwa0Z6cfXEmbc4FAmsj5tEACgkQ0Z6cfXEm
+bc6dFxAAnWbckAjaLfENTuJhSF2+7VATZel+ikwJwajWIv1v0tZJd6/ZljG2eNpB
+6quojVTxUtahPCNGKmCe94ymj+9H4EnFp+8JrPBmAcwt+Nuvgc65NWWmaH5KBew6
+zagbnt/mtYUsP5DiAUe3yzSxE2Q4iR8aZ0x7PD84jVM8fzxmXHh4kLa8Z2P3foOt
+RiTKaJBKJfKykTJ9DGhlZuLDjMSJjiIObLCj05ApRylLydHficdKMX3sS4zdtmUb
+QY8fJdGe6go1phUL5Bc7t0RMkP2S3aay8Tj/DzKfrkpG32PyMW2mj+qMwqrxYnej
+sPrKD0Nl0AvXzeUa/eKXDhTqTNfxGbYntcsgwzeMgBqlfviWiQyKnL1ldAIPjrIQ
+/MHKXoYT8pzahRXXN0PC3+haNIc9gOJUIt3iI4rg2A2WF1yJiq3WKb69tFA5zWni
+v5HYCadgEPGAUNO6Gfwg1qa1UPEYVxATPwNHIslxuBe+3N4P8+sNlJfpuDX9i5Bw
+mYBKYnnpqekf6kRKjFQmLkn+FcJCVThrDzHyYSDDgv1AHwGPMw1/Zbhxa9xb1XsL
+vT62a5uapRE183bSXKhDXHuKomNZc/acLZ83ODITYnViyMsKuLvsArew18PAKazZ
+RN1Vm6TXdFhr7Qta8dp7+YGgUOuMNEWSe0fGcgrFe9DNjJnXGI4=
+=9zWr
 -----END PGP SIGNATURE-----
 
---ljjba2sbwo5f3ykd--
+--z3wd2vvzrcbwcxky--
