@@ -1,101 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.52
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797444915;
-	b=nQ8X9QPqf4fj11/q/o79lJtxaq/HNS+ie54VZIipjiwwrY2Dhsbsg2FyfEvrYpwjDmEH
-	 xzAH9YMZsoZ5gDJBpXhjSEonzID0MVPDKmrcn3jwJ3dzQ2aIlup2yW97FlsWVJyH5vnoJ
-	 eMB6lQIfQ1w0Cxr2tMwp9QEeJ+IKp+/jsn6Kk7bZNlBS/tn1huvFgT+1+2n3f+C/rxhG6
-	 s78x16bte3lBO5llK52J7eVa47JVb202boHRHjdW7bH/sBrO2F4Jgqm+Y7Y8eHZZyd8nK
-	 v4Z3nX2MkhxpLejoZAryWpO2kLUJCwN1z2GZM5oko+fCe3sf7OqLaHIJRfB0nMkyAVQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797444915;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:MIME-Version:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=oTFT2mxvzFYaWKow+DbPyWPMO39LMVrmGDZkNfYd6p4=;
-	b=odTAp68sbGMgvVj5LLheHPEKT30UZi0IauQW+pMdI3vyWHtEjLAn1Ietgb96mQcHzn3X
-	 ZRqGLob5ZrwmA8I9WJIx+zdXzrZyPs0NK5nDKruqnI7uGUkj53gnBNAL8AKc4qpXVIunK
-	 3yY2pFx39xKNaChkAzTbwBy7kurFKb3ZtAW1RfV5fBILAU0A3w4ytJEMeMxglLOkn6oVh
-	 XW1iUzzM8QFNPghZMr5cl+qvjUvDwNS2LC40MQdmjHHUvliTEPRXsb/Zfcz4iaLXmo872
-	 YroeYCdo+pU8gZqqcuIBIW6654W4YZ9UsZTmUOQn2WNGX+pAcVhtRuhxpH/ipGCaSvw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=parentingdisasters.com;
-	spf=pass smtp.mailfrom=parentingdisasters.com;
-	dkim=pass header.d=parentingdisasters-com.20260707.gappssmtp.com header.i=@parentingdisasters-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=ieJamX0Z;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.52
-Received: from mail-ed1-f52.google.com (mail-ed1-f52.google.com [209.85.208.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797465840;
+	b=kCsLQNsAJE5rLQ5HNyf/vU6w0fEpkxbak8QQVyyVl7Bzxj7bCbAbViEy0I+DdKt+KFhh
+	 sFsxDvTaIwcmDTx4F+/G30nN55Yyz1xrQW/gVNGUL/R9mIF7UKb3UerVktS4DAqPeNzQW
+	 BOZdBhYZUFxImEQBP42jSFledSP+9l5uro3Isp9dmU6xb9UjLKJa3lp16HukmORWLFLYm
+	 +BTJfCjOIGVhQ+G5hcCS2QnjHrhTd+e5pRfA6j7dYpJ8KbE9CQo4P/4C3eHOMfMiSrs3L
+	 VKCYXyEPup6jB70iEAUAdMuYsOTEk9+9zsGupJ+H/+SSx8um48E7HrHtOwmhbGtunjw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797465840;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=X/+vAM5HV9nrTzNILCCGAkdKj90bj01U2TH7lhDt5to=;
+	b=W9f8iH6XOGCTU6pdSLTZtPlaRELxR1Qx3s1BMe37dBAfXwEnfBTZxi3olZ3elLiQHTD2
+	 ++jGOuZTLjtxvD0KC9jNlmqsXPCwxXZjarqbmOnco4tIXEMYQm8hTjcBDoF3br0J1iKpu
+	 8NdHEHjmTGwgDlcCEMcfH8+7wW1efXA5PuTEE7iwl5LvYp5H1NyTKPpxuf1wKw3eteuWE
+	 I8SUcLQ71MTxEZl/zslBfUyLA3w1biniWZStIm9Fh8y1MmmrSD6cLUUEWqsUOckNt2ynN
+	 DqEk5JHmfwgL0zh2TJbaus2RZBBeSlT4ZfNB2iKfHRdZ1ZPnSIb91vD6RsYwUZnVFDw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UZZKRksZ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66C26606A32E
-	for <linux-man@vger.kernel.org>; Wed, 16 Dec 2026 18:15:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 66C26606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=parentingdisasters.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=parentingdisasters.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F2CE606A31D
+	for <linux-man@vger.kernel.org>; Thu, 17 Dec 2026 00:04:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=parentingdisasters-com.20260707.gappssmtp.com header.i=@parentingdisasters-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=ieJamX0Z
-Received: by mail-ed1-f52.google.com with SMTP id 4fb4d7f45d1cf-6b8815693e2so2581854a12.0
-        for <linux-man@vger.kernel.org>; Wed, 16 Dec 2026 10:15:15 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797444914; cv=none;
-        d=google.com; s=arc-20260327;
-        b=YjLQOB3EX1aZrb3Xow7jzsBG0AlHkOrvFbdE05o4KWy6zWkcQ1MIdIXr5wDYbF92Vr
-         izKuFADM0xVDwxQ2GQtCKW9IzTDCnYo8UVzSAKUOW1KFX///R25xAGO+boJ6+4Uy8A9e
-         Bxw8FLOQz1pGY3FjFlwVAfl2OzS7hITTk4h9K0bOTiZer+rU42rU7xgrqzncFlUg8Uzq
-         hxY266upSrvSkc+/OUCvDEzo2Iko56KI0kvVgxZbiUUbNb1OQsovZI3OCT/U8wl5WOY2
-         7hSuyTAkeDvhgY2er/csBzRdCWSAWfS61V/V+NSlH1tCsg6f7LwCAC9CmHWRfJYugSG+
-         yZlQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:to:subject:message-id:date:from
-         :mime-version:dkim-signature;
-        bh=oTFT2mxvzFYaWKow+DbPyWPMO39LMVrmGDZkNfYd6p4=;
-        fh=OclAtLKJTQTIvPXBcbgjquIcuF1L0TED2I15vb2Dds8=;
-        b=hNxSeavQSB0wlF/cA3WzvBhHVAPZWrDTMRNOtYsnRNZzwc2ckY3s0Fukp/8oN4KIgG
-         X5xrcWMBaIwBEUSRzA9b6yKx2Dy6ROnGhENUKz6KcwUxyG0Vyjr3VqWD39NntW7m1PYg
-         JOmaIep6jxxiGor7ziznskRHdMvmyUp0RiPcsQg3JKo6cmVTqETar32Pme5xJTdvZBXC
-         xUgWXkwB8VzRVTQWlIU3rhSe31EPNo5Uhjf9tbxetRS0xBT51LAJORr8Gujk1YvJ/B8A
-         orWQy5JFFAqMsDWSqVS728lcCHLqR3AltuI4SWr4eO0Q9WdoschCIwYjd+VOK2KSQzBt
-         SNyA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=parentingdisasters-com.20260707.gappssmtp.com; s=20260707; t=1797444914; x=1798049714; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:to:subject:message-id:date
-         :from:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=oTFT2mxvzFYaWKow+DbPyWPMO39LMVrmGDZkNfYd6p4=;
-        b=ieJamX0Z0IjdmpH9VtTS0J8VKYHsOuVxPuZJEo3LKuxQQphoX2R2eYbwLndo3x8FCh
-         tgPRBscWPYeSW0MSlVb/+Dmv8PlUFOlLXmvKcQUZfAvrlz90lTMlEm25zFvhJwlvOEap
-         bZCrR9w4pTAfTZ372pPHQYgzpD9L3g1FPLUcb8M8HhY/27SyvDBZTXmzaO1mFdUvUNld
-         ArfIAQhUSyNuux58yV/DSFT6se+QfR4n7OoLji6otmr+y7w070VVxMudQg90XBe619Cu
-         wlFHbIcU4N2ZMXw6EZVEWvedaklENO772ElAz7TNvg+q3FT1sjtFT+c0GsfTN1UJofYx
-         tRPg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797444914; x=1798049714;
-        h=content-transfer-encoding:content-type:to:subject:message-id:date
-         :from:mime-version:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=oTFT2mxvzFYaWKow+DbPyWPMO39LMVrmGDZkNfYd6p4=;
-        b=OFIWK65QxSkWu4qJUzsnIfxXqML0eWIWsKIcA9s4aDWx4BUNNPohwny6ea3td83C4f
-         C9FgDyOKRhM4oGijkOfBdnNiDCoDWqGxD6cfitI3lQ+q0o7Ai6QnUQNPhaqCFVFggDUm
-         n/dme4bP5rBQGr3g9W6VNsdGJYtNZ423YtphvLGRRQvvq3I5IgveLrBxrlHaK3rZ/o1B
-         tBKsTzKcaT+5ol559ouS8pJjz4h6vu5um+keSkHs7RJsEGjG8vhP6Ilx6lpsEIRaahr7
-         x+xZ/H+ZG0yrS/d57usvgY5lhpTp6YFYLyWtB3VIBu2i2noaKz5bMqtIprb9AV4oeXGN
-         dbEA==
-X-Gm-Message-State: AB4q+uHubBqpXoTca69yD4T25rvJzx8lSFl2NtFqBkQi+iMU8PJrByVO
-	a1/k/GQAGAc+WyIVQtiFL3VxSQlArPK9O8mwc6LhAuE3REgEubHUWglB6X+ZjVL/DcXSlt4Ejy+
-	rqomX/5Yrma+fg53oymax894p6ci11VtYbpq+jRdrMpC4UaRbouGT
-X-Gm-Gg: AZFdTZfDj1wuNQr/zSq89vH/WWnj/pogRBBDUsmJUxHXvKgIAXJnwzToPPrkahVy6+f
-	3oVhrT/jxWoWzPvj0E46oKhcLS3g8KRXnr1PI0ZIeNcWpS1GE5ieBKV+QHxydwRJ6hJKorr5Vnq
-	1mWQBaTK9cvJTSNlbPc0xr0iw/jxuyUgbG9HdVTJmbNkMGM173U6aHrjHAnkWzSgnnM0CMFtI5M
-	Gnr0KTZphQggOKJn5OR0P4U6OLOmgUTSufjInkc2ZN9zATYeUMF3Y2zYB6jmlj8hnrtlGyg2sp9
-	OsDKr6OyySOQGRqYFj+D/I2eIEtg6YHFyLzi7X8j/t2ujcejKkdaiwWvBzwhhfu9nTAiCJh9DhY
-	9/vf8RVxDjGoHAJABSYF/LVMy17nyA2J40FLSQ6dt3s9DF1TZGBgKuNnGzgNfrQ3zHh12OqT+kF
-	rEqX40o6+V50O7nDx5trOjEmmMOVl53RHVC/SATUp9t9XNFkGRMuTQlsuVg9xh6ppe+Kq3
-X-Received: by 2002:a05:6402:e0f:b0:6ba:7be9:ad85 with SMTP id
- 4fb4d7f45d1cf-6c96265a8bfmr2215679a12.29.1797444913546; Wed, 16 Dec 2026
- 10:15:13 -0800 (PST)
-Received: from 861070791610 named unknown by gmailapi.google.com with
- HTTPREST; Wed, 16 Dec 2026 10:15:13 -0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UZZKRksZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 497EC1F00936;
+	Thu, 17 Dec 2026 00:03:59 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797465840;
+	bh=X/+vAM5HV9nrTzNILCCGAkdKj90bj01U2TH7lhDt5to=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=UZZKRksZqrSyc6RTx1lTeL09RcXnuqARSjMdV8Jb62XGZsP597pbi5c47P1GXM3KO
+	 pFNyrhHGdXwcgcXhVNa4FayB/fZ7Al5qFACAlwDcnWQIdkCt/+7s5NtROfom7y9nQk
+	 uSf2fBlwq7d+7lZAhZ+GMOazjo9FAODuqiByz20tK4+5/Pt+Bb0HNGMI5RwI6NGVGj
+	 L0Tsxpf/eEbA1g1wK47COg0jzW8HWHMm7f4b84M2Ha9SYJYbQm9WbH0vhpLNpLKWyy
+	 t/Rg8elOHa5cimj0UuOoKDNlkhpL501nc8md/b99+Hj8iypm9cX7Wx7i+ORIRIVh7C
+	 hvWWxgYzDpjjg==
+Date: Thu, 17 Dec 2026 01:03:55 +0100
+From: Alejandro Colomar <alx+linux-man@kernel.org>
+To: =?utf-8?Q?G=C3=BCnther?= Noack <gnoack3000@gmail.com>
+Cc: linux-man@vger.kernel.org, Kuniyuki Iwashima <kuniyu@google.com>
+Subject: Re: [PATCH v3 1/1] man/man7/unix.7: ERRORS: Document EACCES, EAGAIN,
+ EMSGSIZE, ENOSPC, and EPERM
+Message-ID: <ayMm1f-mHbnIIDRe@devuan>
+References: <20261120132535.20557-1-gnoack3000@gmail.com>
+ <20261120132535.20557-2-gnoack3000@gmail.com>
 X-Mailing-List: linux-man@vger.kernel.org
 List-Id: <linux-man.vger.kernel.org>
 List-Post: <mailto:linux-man@vger.kernel.org>
@@ -105,42 +57,171 @@ List-Unsubscribe: <mailto:linux-man+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-man+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: Janice Russell <janice.russell@parentingdisasters.com>
-Date: Wed, 16 Dec 2026 10:15:13 -0800
-X-Gm-Features: Aa3M54pGRDTZl3GJyRgG398Er1fHn6lDqEXzB3C-vk2gEZKNCjrdvrad6sZGAXE
-Message-ID: <CAKgg-SQoqDaLNJ-+1-Qu4XJFJVD_ga_wpBpJZTHGErcU5zm7Bw@mail.gmail.com>
-Subject: An Exciting Guest Post Concept
-To: linux-man@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="q5fpp46u3s23qtzw"
+Content-Disposition: inline
+In-Reply-To: <20261120132535.20557-2-gnoack3000@gmail.com>
+
+
+--q5fpp46u3s23qtzw
+Content-Type: text/plain; protected-headers=v1; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
+From: Alejandro Colomar <alx+linux-man@kernel.org>
+To: =?utf-8?Q?G=C3=BCnther?= Noack <gnoack3000@gmail.com>
+Cc: linux-man@vger.kernel.org, Kuniyuki Iwashima <kuniyu@google.com>
+Subject: Re: [PATCH v3 1/1] man/man7/unix.7: ERRORS: Document EACCES, EAGAIN,
+ EMSGSIZE, ENOSPC, and EPERM
+Message-ID: <ayMm1f-mHbnIIDRe@devuan>
+References: <20261120132535.20557-1-gnoack3000@gmail.com>
+ <20261120132535.20557-2-gnoack3000@gmail.com>
+MIME-Version: 1.0
+In-Reply-To: <20261120132535.20557-2-gnoack3000@gmail.com>
 
-Hello there,
+Hi G=C3=BCnther,
 
-Isn=E2=80=99t it funny how a rainy day can turn into the perfect chance for
-creativity? When the weather keeps kids indoors, it=E2=80=99s the ideal tim=
-e
-to pull out art supplies and let their imaginations shine, especially
-when their projects can become heartfelt gifts for the family.
+> Date: 2026-11-20 14:25:35+0100
+> From: G=C3=BCnther Noack <gnoack3000@gmail.com>
+>
+> These are all returned directly from linux.git net/unix/af_unix.c:
+>=20
+> EACCES
+> 	unix_find_bsd() checks path_permission(&path, MAY_WRITE) on the
+> 	socket file of the remote address.  The rule was already described
+> 	in prose, but the error was not listed.
+>=20
+> EAGAIN
+> 	unix_stream_connect() returns -EAGAIN when the listener's backlog
+> 	is full and the socket is nonblocking (there is no EINPROGRESS for
+> 	AF_UNIX).  unix_dgram_sendmsg() returns -EAGAIN when the receiver's
+> 	queue is full and the send would block.
+>=20
+> EMSGSIZE
+> 	unix_dgram_sendmsg() fails if 'len > sk->sk_sndbuf - 32'.  This is
+> 	the limit described in "Sockets API".
+>=20
+> ENOSPC
+> 	unix_autobind() fails when all 2^20 autobind names are taken.
+>=20
+> EPERM
+> 	unix_dgram_connect() and unix_dgram_sendmsg() fail if
+> 	!unix_may_send(), that is, if the target datagram socket is
+> 	connected to a socket other than the caller's.
+>=20
+> 	This is not something that the remote end normally does,
+> 	but it's a possible corner case.
+>=20
+> For EADDRINUSE, simplify and shorten the wording.
 
-From hand-painted mugs and homemade candles to personalized photo
-frames and keepsake cards, these rainy-day crafts aren=E2=80=99t just fun -
-they help kids express love and thoughtfulness in the most meaningful
-way.
-
-I=E2=80=99m currently drafting up an article that shares simple,
-family-friendly projects that brighten dreary days and make treasured
-gifts. I=E2=80=99d love to see it featured on your site - it=E2=80=99s a jo=
-yful
-reminder that a little rain can spark creativity, connection, and a
-lot of smiles.
-
-Thank you,
-Janice Russell | Parentingdisasters.com
+I've split this into two commits, and applied them.
 
 
-=EF=BD=9EEvery piece I write balances human appeal with strong discoverabil=
-ity
-across digital tools and platforms. If you=E2=80=99re interested in an arti=
-cle
-but on a different topic, just respond to let me know and we can come
-up with something else.
+Have a lovely night!
+Alex
+
+>=20
+> Cc: Kuniyuki Iwashima <kuniyu@google.com>
+> Assisted-by: LLM
+> Reviewed-by: Kuniyuki Iwashima <kuniyu@google.com>
+> Signed-off-by: G=C3=BCnther Noack <gnoack3000@gmail.com>
+> ---
+>  man/man7/unix.7 | 36 ++++++++++++++++++++++++++++++++++--
+>  1 file changed, 34 insertions(+), 2 deletions(-)
+>=20
+> diff --git a/man/man7/unix.7 b/man/man7/unix.7
+> index b7b14793c794..61f06a74359b 100644
+> --- a/man/man7/unix.7
+> +++ b/man/man7/unix.7
+> @@ -676,9 +676,24 @@ .SS Ioctls
+>  .\" and it may well change, probably best not to document this now.
+>  .SH ERRORS
+>  .TP
+> +.B EACCES
+> +Write permission is denied on the socket file
+> +specified as the remote address to
+> +.BR connect (2)
+> +or
+> +.BR sendto (2)
+> +(see "Pathname socket ownership and permissions", above).
+> +.TP
+>  .B EADDRINUSE
+> -The specified local address is already in use or the filesystem socket
+> -object already exists.
+> +The specified local address is already in use
+> +or the file already exists.
+> +.TP
+> +.B EAGAIN
+> +The socket is nonblocking, and either
+> +.BR connect (2)
+> +was called on a stream or sequenced-packet socket
+> +and the backlog of the listening socket is full,
+> +or a datagram was sent to a socket whose receive queue is full.
+>  .TP
+>  .B EBADF
+>  This error can occur for
+> @@ -715,6 +730,11 @@ .SH ERRORS
+>  called on an already connected socket or a target address was
+>  specified on a connected socket.
+>  .TP
+> +.B EMSGSIZE
+> +The datagram to be sent is larger than the limit imposed by the
+> +.B SO_SNDBUF
+> +socket option (see "Sockets API", above).
+> +.TP
+>  .B ENFILE
+>  The system-wide limit on the total number of open files has been reached.
+>  .TP
+> @@ -726,6 +746,11 @@ .SH ERRORS
+>  .B ENOMEM
+>  Out of memory.
+>  .TP
+> +.B ENOSPC
+> +The socket was to be autobound,
+> +but all autobind addresses are in use
+> +(see "Autobind feature", above).
+> +.TP
+>  .B ENOTCONN
+>  Socket operation needs a target address, but the socket is not connected.
+>  .TP
+> @@ -737,6 +762,13 @@ .SH ERRORS
+>  The sender passed invalid credentials in the
+>  .IR "struct ucred" .
+>  .TP
+> +.B EPERM
+> +.BR connect (2)
+> +or
+> +.BR sendto (2)
+> +specified a datagram socket as the remote address,
+> +but that socket is connected to a different socket.
+> +.TP
+>  .B EPIPE
+>  Remote socket was closed on a stream socket.
+>  If enabled, a
+> --=20
+> 2.56.1
+>=20
+
+--=20
+<https://www.alejandro-colomar.es>
+
+--q5fpp46u3s23qtzw
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAABCgAdFiEES7Jt9u9GbmlWADAi64mZXMKQwqkFAmsjJuoACgkQ64mZXMKQ
+wqnL5RAAu+Yei1c4rA+2Z3EgB5xZCJpIopp/Uie3ESKlYWhtAylgpuYBXKLcGCVP
+1ojQsG6eDqCmRIpJwwAJdaujxMxlDHvI7bZ+DZhu9TwkdIrIh4djWQpSdBDCGPfs
+VlSeRXCkq2oBhhDKP/W/8VvEVNTegwj6TX5IJxnP+3kMYBwP0qVvz+ZFBlcCRqK4
+MnpYqo1BVwWIaz5Mm6HOhWNMhdxqCMAwNtShZ+t521DHLfn9W2UAM1PYlibTFdWS
+B7wLWRhLvVB4+059YSmEe9TP8oGSheucU/C6+6NkmmwELt9s4zkKDtz70WnuRmYq
++VSu8dpGtwdes4zTblrTv5doIF4XVF92XVaFYCMYOFs95/yXKpKdQjQSZuTD4dOi
+kpstxbY39ZGJe9Pzf9pHIfXKwwfZK4dGtDu/oZyj7psXRQ1Q/D/oVzaKRDRe8LYS
+0c5hFP6FeyW8Q7xTFbIlOaSfA9qERqJCJVSShdgQMOHzkfanf3zlTe9T4GRY0iVS
+A35miIFmFcNM5XgfEDsj/6/hJlitS/c32yMVNZmAtUsuznpf5vdkIYHjIwfIAV0g
+6hTt7DRoZJscKpORNRNewUeIPwz0o1w+qbJ5O2lmnQ161ORhylfATdA/lyefWTaR
+QcEnMwD7YSeSa90CWgAxkp8VkB1+5zrp/Qpt+T0cQLCJVDslGRU=
+=aaPG
+-----END PGP SIGNATURE-----
+
+--q5fpp46u3s23qtzw--
