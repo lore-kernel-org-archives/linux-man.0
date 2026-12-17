@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797467324;
-	b=vRTTNh/m1px1hkTSTlPunRrlx7m2VGuD02DGH/1WT4exr/bt9kJFzMyRzjIkDynqu5Ni
-	 mIsjQa3Baq2YyGQ+mAn2SQyPdVav3HQVezaG9Ha2bUfsMa1MH3iSlVXDMANG5abc/Uwm5
-	 QqmJxpWurBMnMymr7j07CIWMl+QhYUkitG6uYyMl8gFeo+uDaXcU+K5qjzaBbeOrD2tWC
-	 mVsLOEYIOR18pnxK6JOkBR5+qoM1XWyj85FZborrJL7q9IXUQfnEc1MjibrBEhVHv0zu7
-	 fR/RCqHFSvWd4AQ1luTE1rZpG8X1u3Jg/r5Nx3ZOQY2VA6wG4uPP5kXZ3dKgk/MlvTg==
+	t=1797467473;
+	b=PrDVEe0LOOxTU4sxxNCliYiS9xo1HF5H/rSZlvQs+eA9uZAjR+1/lIX4BPgPbRywk996
+	 l1nwsJZe7Bh2HZ/W1RKcEBoeF/vl3HA+F0AItY4V5ogyH5MXMrrQVr2p7AxnSGrS0Ntrl
+	 BJJjzYd/VbKdSKMKQ+mx6+njaQTURg3Pun9ZXXds6bwtGazXZb7kiR+J+WH37pnQz1uAJ
+	 fOP7pFaqyXU8DloaOdiqwMK8e6m1p28L+8JdaNh1TaxzrBghTL6ItLkXyjcO/ZumgKqub
+	 VI/XOmA+Yw1v4vhYxBSErLpDhX7iReZV48TQTGv2HLAFwPgmy0Gvgf8BUXytyGb8AIQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797467324;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797467473;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=nLk7L8Up1k5WeOv/D1sh0Wde/VKKZZRl3jAM1Ufo5sM=;
-	b=lHw6N8AqiRerb5GceD3qKjIEWX4T/5oGZ2UR6ji983GAwLFJzWmRpSdFVjkGGafMKB7t
-	 3nh29RbQ6e3sDcRrIwmtWb0BVLtyystLc+OEhtH33mmybkIyMce9vcs+mdWn6k2Au72Or
-	 gOJyTL8TOOPtswGTby6tpT0v5JBlWZqeb6K+hrG5u9kED6lhjRTVuwFQUZzYhnsHk6XpK
-	 05DjbACVRA7S2OKvCRal2qAV+1OvFse6pC2Ra+Asmf9sQQS8Qmpd9U3MxjDkQTmTnYGuj
-	 7gDLADLtSuWuDGbAKQvoKv8CYnRV+1QPZLPlrM2p9FNCWlVqLDNCe04HqV7ib6sPbrw==
+	bh=EAzBjohs+hPhuMmWAMK29Cj2amI5mEpcygK9R+VinMs=;
+	b=aQtYTpqbtTQ0m4aVbMuyHqiQEmj9WK9Pz60gGKZ77dGMLwn4CBbMNfZ0BjazSO4Q+m26
+	 so43idUwhMiPnpL9YbchenQ7mwtZfR0yfvB7gWMIArJpSS+KOHQiEz0SuCDlwPXOGZ/1S
+	 WSbXvTgFpXm1LvzPHT3iIo2DA8JwxJAWS5pmPNWUC8dejVGNLjuMW+1R6lV3yvF/WITAw
+	 fVwD7a+VwEQkQ4JuXibIAVQB65UhX7iRYkeToY1s6MWsiyZy7mHoLl9WEMBOJTBcPL6Hz
+	 vKTGRBtu/eWxyKvFRl1fjg0TME2mzP8BHgogMo4uzurbE2HBKdmfbMY9fjZ+AQb/5/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XXng8U3g;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F30S+5vE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FA86606A31D
-	for <linux-man@vger.kernel.org>; Thu, 17 Dec 2026 00:28:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59126606A31D
+	for <linux-man@vger.kernel.org>; Thu, 17 Dec 2026 00:31:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XXng8U3g
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 27ED41F00936;
-	Thu, 17 Dec 2026 00:28:42 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F30S+5vE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5A8C61F00936;
+	Thu, 17 Dec 2026 00:31:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797467324;
-	bh=nLk7L8Up1k5WeOv/D1sh0Wde/VKKZZRl3jAM1Ufo5sM=;
+	s=k20260515; t=1797467473;
+	bh=EAzBjohs+hPhuMmWAMK29Cj2amI5mEpcygK9R+VinMs=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=XXng8U3g2fGZ/rgRFzCWjCINFxQImP6ss9PyYoh4qIc+8nFc/8o/ARF1EEkgKEtaF
-	 6ryO2/0yDmOp3wrP3Y7bn4a36Gy7YkotHru/N7/GiLRNZTgVfDG0DsWLfAc4jUTf9c
-	 vZXjC/gzuX4Y2YDkwXn9ClK0g/Kfjh/i2EElcdlW7VBMPcB7+xTchavTynWIpTHyZs
-	 tX9w0v2L0mWnh0qdbHmcKSRIeiuTaOCfbLk3PnBduDfGc0gFkh5PGoiKwxE/fA7qQD
-	 HU2XcDWGm8XqOdK45xWECWEv8KrEHEfs8MvVhmoMOjGdd59zb9hELHGKAVqtZqkqlw
-	 8cqZg9QXLLJgg==
-Date: Thu, 17 Dec 2026 01:28:41 +0100
+	b=F30S+5vEO0SbT31lbTo5naHDo07YiEAPho+4O0sArGG92ljZ926zODa+8bEtRvHHs
+	 NBHXsZHbSN1grvZLpyBKipijLTKDm7R1/A417l54qbOEGKhjiemCmR2fvNuoaVISfr
+	 +LHy8ClXq6dz5nNiMJHKFhzGFU7CjrSYAfd/WECcCJE6YlceB2/gfzgSDMCyxQh4n9
+	 0Kow4nVGfqTXyyy68lW7Y5JnvPBCBRiVQeorYm/TwhIhltML/awxduPXjKlxyU7beP
+	 qDFCD3UHNOZcUiEPKUqqQe/vEfPJ++pLapfRPVPuFeDVrF2JoezLIxiCkdapDNkNjv
+	 dHHWRDRrzTKBA==
+Date: Thu, 17 Dec 2026 01:31:10 +0100
 From: Alejandro Colomar <alx+linux-man@kernel.org>
 To: =?utf-8?Q?G=C3=BCnther?= Noack <gnoack3000@gmail.com>
-Cc: linux-man@vger.kernel.org, Kuniyuki Iwashima <kuniyu@google.com>, 
-	Willem de Bruijn <willemb@google.com>
-Subject: Re: [PATCH v3 4/5] man/man7/unix.7: Document SO_PASSRIGHTS
-Message-ID: <ayMsrQU-pgrNSRSI@devuan>
+Cc: linux-man@vger.kernel.org, Kuniyuki Iwashima <kuniyu@google.com>
+Subject: Re: [PATCH v3 5/5] man/man7/unix.7: Remove mentions of "namespace"
+ in the general sense
+Message-ID: <ayMtQNamxjhN6a9n@devuan>
 References: <20261120161202.27163-1-gnoack3000@gmail.com>
- <20261120161202.27163-5-gnoack3000@gmail.com>
+ <20261120161202.27163-6-gnoack3000@gmail.com>
 X-Mailing-List: linux-man@vger.kernel.org
 List-Id: <linux-man.vger.kernel.org>
 List-Post: <mailto:linux-man@vger.kernel.org>
@@ -58,54 +58,38 @@ List-Owner: <mailto:linux-man+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="3uwts4k4tshj5qla"
+	protocol="application/pgp-signature"; boundary="qznosjfxujutrop6"
 Content-Disposition: inline
-In-Reply-To: <20261120161202.27163-5-gnoack3000@gmail.com>
+In-Reply-To: <20261120161202.27163-6-gnoack3000@gmail.com>
 
 
---3uwts4k4tshj5qla
+--qznosjfxujutrop6
 Content-Type: text/plain; protected-headers=v1; charset=utf-8
 Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
 From: Alejandro Colomar <alx+linux-man@kernel.org>
 To: =?utf-8?Q?G=C3=BCnther?= Noack <gnoack3000@gmail.com>
-Cc: linux-man@vger.kernel.org, Kuniyuki Iwashima <kuniyu@google.com>, 
-	Willem de Bruijn <willemb@google.com>
-Subject: Re: [PATCH v3 4/5] man/man7/unix.7: Document SO_PASSRIGHTS
-Message-ID: <ayMsrQU-pgrNSRSI@devuan>
+Cc: linux-man@vger.kernel.org, Kuniyuki Iwashima <kuniyu@google.com>
+Subject: Re: [PATCH v3 5/5] man/man7/unix.7: Remove mentions of "namespace"
+ in the general sense
+Message-ID: <ayMtQNamxjhN6a9n@devuan>
 References: <20261120161202.27163-1-gnoack3000@gmail.com>
- <20261120161202.27163-5-gnoack3000@gmail.com>
+ <20261120161202.27163-6-gnoack3000@gmail.com>
 MIME-Version: 1.0
-In-Reply-To: <20261120161202.27163-5-gnoack3000@gmail.com>
+In-Reply-To: <20261120161202.27163-6-gnoack3000@gmail.com>
 
-> Date: 2026-11-20 17:12:01+0100
+> Date: 2026-11-20 17:12:02+0100
 > From: G=C3=BCnther Noack <gnoack3000@gmail.com>
 >
-> SO_PASSRIGHTS was added in linux.git 77cbe1a6d873 (2025-05-23;
-> "af_unix: Introduce SO_PASSRIGHTS."), in Linux 6.16.  It lets a
-> receiver refuse file descriptors passed with SCM_RIGHTS, so that an
-> untrusted peer cannot leave it with file descriptors whose final
-> close() blocks for a long time (for example, a file on a hung NFS
-> mount or a FUSE-controlled file).
+> In unix(7), the word "namespace" is often used in the general sense of
+> the word, which becomes confusing now that the man page also discusses
+> its interaction with the Linux namespace concept (see namespaces(7)).
 >=20
-> The option is enabled by default (unix_create1()).  When the receiving
-> socket has it disabled, unix_dgram_sendmsg(), unix_stream_sendmsg(),
-> and queue_oob() fail with EPERM if the message carries file
-> descriptors.  The check happens at send time, so messages that are
-> already queued are unaffected.
+> Remove the remaining uses of the word "namespace" in the places where
+> it is not referring to Linux namespaces.
 >=20
-> Also add the new EPERM case to ERRORS.
->=20
-> Link: [1] <https://uapi-group.org/kernel-features/#disabling-reception-of=
--scm_rights-for-af_unix-sockets>
-> Link: [2] <https://lore.kernel.org/all/20250519205820.66184-1-kuniyu@amaz=
-on.com/>
-> Cc: Kuniyuki Iwashima <kuniyu@google.com>
-> Cc: Willem de Bruijn <willemb@google.com>
-> Assisted-by: LLM
 > Reviewed-by: Kuniyuki Iwashima <kuniyu@google.com>
 > Signed-off-by: G=C3=BCnther Noack <gnoack3000@gmail.com>
-> ---
 
 Patch applied; thanks!
 
@@ -113,64 +97,61 @@ Patch applied; thanks!
 Cheers,
 Alex
 
->  man/man7/unix.7 | 37 +++++++++++++++++++++++++++++++++++++
->  1 file changed, 37 insertions(+)
+> ---
+>  man/man7/unix.7 | 12 ++++++------
+>  1 file changed, 6 insertions(+), 6 deletions(-)
 >=20
 > diff --git a/man/man7/unix.7 b/man/man7/unix.7
-> index 22fd3b3c6738..0f014fcb1c40 100644
+> index 0f014fcb1c40..f81611fa2523 100644
 > --- a/man/man7/unix.7
 > +++ b/man/man7/unix.7
-> @@ -337,6 +337,35 @@ .SS Socket options
->  .BR getsockopt (2)
->  is an integer boolean flag.
->  .TP
-> +.BR SO_PASSRIGHTS " (since Linux 6.16)"
-> +.\" commit 77cbe1a6d8730a07f99f9263c2d5f2304cf5e830
-> +This socket option controls whether the socket accepts
-> +file descriptors from its peers in
-> +.B SCM_RIGHTS
-> +ancillary messages (see below).
-> +It is enabled by default.
-> +When it is disabled,
-> +.BR sendmsg (2)
-> +calls that pass file descriptors to this socket
-> +fail with the error
-> +.BR EPERM .
-> +The option is checked when the message is sent;
-> +disabling it does not affect messages
-> +that are already queued on the socket.
-> +.IP
-> +Processes that do not expect to receive file descriptors
-> +can disable this option.
-> +Once the file descriptors have been passed,
-> +closing them is the responsibility of the receiving process,
-> +and this may block for a long time,
-> +for example for a file on an unresponsive network file system.
-> +.IP
-> +The value given as an argument to
-> +.BR setsockopt (2)
-> +and returned as the result of
-> +.BR getsockopt (2)
-> +is an integer boolean flag.
-> +.TP
->  .B SO_PASSSEC
->  Enables receiving of the security context of the peer socket
->  in an ancillary message of type
-> @@ -874,6 +903,14 @@ .SH ERRORS
->  specified a datagram socket as the remote address,
->  but that socket is connected to a different socket.
->  .TP
-> +.B EPERM
-> +The sender passed file descriptors in an
-> +.B SCM_RIGHTS
-> +ancillary message,
-> +but the receiving socket has the
-> +.B SO_PASSRIGHTS
-> +option disabled.
-> +.TP
->  .B EPIPE
->  Remote socket was closed on a stream socket.
->  If enabled, a
+> @@ -24,8 +24,8 @@ .SH DESCRIPTION
+>  efficiently.
+>  Traditionally, UNIX domain sockets can be either unnamed,
+>  or bound to a filesystem pathname (marked as being of type socket).
+> -Linux also supports an abstract namespace which is independent of the
+> -filesystem.
+> +Linux also supports an abstract socket addressing scheme,
+> +which is independent of the filesystem.
+>  .P
+>  Valid socket types in the UNIX domain are:
+>  .BR SOCK_STREAM ,
+> @@ -135,7 +135,7 @@ .SS Address format
+>  by the fact that
+>  .I sun_path[0]
+>  is a null byte (\[aq]\[rs]0\[aq]).
+> -The socket's address in this namespace is given by the additional
+> +The socket's address is given by the additional
+>  bytes in
+>  .I sun_path
+>  that are covered by the specified length of the address structure.
+> @@ -297,7 +297,7 @@ .SS Socket options
+>  ancillary data.
+>  .IP
+>  When this option is set on a socket that is not bound to an address,
+> -the socket is autobound to a unique name in the abstract namespace
+> +the socket is autobound to a unique abstract socket name
+>  when
+>  .BR connect (2)
+>  or
+> @@ -323,7 +323,7 @@ .SS Socket options
+>  As with
+>  .BR SO_PASSCRED ,
+>  when this option is set on a socket that is not bound to an address,
+> -the socket is autobound to a unique name in the abstract namespace
+> +the socket is autobound to a unique abstract socket name
+>  when
+>  .BR connect (2)
+>  or
+> @@ -978,7 +978,7 @@ .SH ERRORS
+>  See the appropriate manual pages for more information.
+>  .SH VERSIONS
+>  .B SCM_CREDENTIALS
+> -and the abstract namespace were introduced with Linux 2.2 and should not
+> +and abstract sockets were introduced with Linux 2.2 and should not
+>  be used in portable programs.
+>  (Some BSD-derived systems also support credential passing,
+>  but the implementation details differ.)
 > --=20
 > 2.56.1
 >=20
@@ -178,24 +159,24 @@ Alex
 --=20
 <https://www.alejandro-colomar.es>
 
---3uwts4k4tshj5qla
+--qznosjfxujutrop6
 Content-Type: application/pgp-signature; name="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iQIzBAABCgAdFiEES7Jt9u9GbmlWADAi64mZXMKQwqkFAmsjLLgACgkQ64mZXMKQ
-wqkOqw//dL8c7NU9tQwPiMOxS2/AQ0BKnCI5ohseN14LgCXVF2PhwQ9kW4h4C7f2
-8RMOOaM7K8LXFEViyBEvLFIVTGgVzkkGv6/wZrZCICq0Bos8YGOJwHy04FcWy0kc
-Ecg2DoKjUi5rK0ahpBOKUNgFtj5VrPpkS4ZasNybAmLvB+xxlHItFxzykQnFn8yT
-dfY4T18xtc0j3kLodjOcMbLPlF8l8tcbDW7/vjfJ9WKnGj6FT7f50kKJPbgrg2jr
-VC53yPXoQRkMG5p9vXlbSkTm4vV+MMEc1RlPlFVOWs9az2nnqsdIZl8joRiKHkZB
-6AmLKdCXYa/hC5oMbvBOIFPP5Vsy/Y6dr65juXkm5UqRCY4Vv2UyXqogQNpKfoaj
-Ko/eYPe8s8A6+o8bU9r7Di1lw2BWLdgnZ1Zcu3bCzj8c28GL09NORwRvAgfVfksf
-ZNvhh234RwULh0N03TNG9FUpMUADv96xilfJsq+1WAy1QjAVg25o5rQaLbM5A7W+
-c3iJCU87ybg6TM9Q4byVSujitfAtut8of5Xq0X7Tmf6TnMMGpkBq3kUxRtTFCH4J
-BUx1m+7J5Qs6IcR94XfyqynVr/gBUdpQ08IuKaUlnkmGxMy7UzpEK/NgA/weO7dq
-bdZ8GNC/J/fTIqxvrRIs33krbxUHt3oud2wca8pF3/G7VEXF2fQ=
-=sPvV
+iQIzBAABCgAdFiEES7Jt9u9GbmlWADAi64mZXMKQwqkFAmsjLU4ACgkQ64mZXMKQ
+wqkOOhAAiwBxXIjj7vEIHPQMFpXpF3bP8j7ceQIqYdygFtBzBffVjfG5T2R77tli
+qhGw8ItqwafKkP/cVoBbt9nomw1+aLjYQidou1BXGuGxK9CXfy0kVaLWEDRtFMIq
+SEhQfCrr3tPUE5MaHxSjHjYSW95xAml0aRsNNlu3H427HgHZnOQuHTOvkS6roPzm
+h16N9lXdjDWIIK/d50CxeioKXvrq2X/830FxPr3a4urRoJ/KMvNZKOmVF3PxxqaU
+wSrgwQvCYqoZvizMRwJLeD9YTdzppGl3CDUQQSMD6Uof2hGzGvfsxxer0dgyEXbb
+wVzPWTJMyjs9WlAChSl95Jqamj98DK2u28DzdXVmVvSseI56YMeKXkuHxNMntTH3
+b1OMf8y1kucdf0pet/eX2iChnNSsO5F4xQRYFbtFCAEzIWslJddhWutrMDxM6Srb
+vl11AkfqK63LVBsKIV73fPRM+oZ1q85grb7TLXKBB6qnhPYSC560xROntD3LAvGn
+sSDCcManHpU+LVZmHbRNkVaWELpCfxkDwndeK//MEZKs+mSPr8dMIipK/N+Lamu7
+zUgWob2ybHVuFeMQLkchO9O0hy50o5g50rmm8yITi4/7NfXQNHo4rtrjIgCO8X9G
+yuUrVAwbZrR+ri4r8JC5zYcyIi0upEE46WKs7sIiSCJKy+eIf2A=
+=YAJe
 -----END PGP SIGNATURE-----
 
---3uwts4k4tshj5qla--
+--qznosjfxujutrop6--
