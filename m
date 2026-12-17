@@ -1,52 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797468710;
-	b=CiaoKQmA8V8lijJZF+jSBWzJOGsOGg6oJcjaxWJhZQ9qqRvrgRPn/svhzjF7CQQWDnqy
-	 SkIiam5RGLnwtDPiu/wB5fsIzjMxrfrEfVLJ8I99Ii1n26OeBavSWZfOae9bgpHDVzfH1
-	 bk+6kfmVxze07RoYNtyghqpoD1OuZ2rGWy0z+uliIasD9CspzGMxcCQ8zsBVrg3ag6VXn
-	 SeD6N6mOd7Ln0fsm0AmxjFEZvdep6HRbOul9Py8/daVVXrfkCNjHq6eMCbP3mZzn0BkdC
-	 RVjy4s22/5HHYHqWlIX8GhwzxuL3GdKBY1hpS+Qvm1dfr9tOsafUu76xF6P+Kr7JjRA==
+	t=1797469303;
+	b=g1GsLNhyAImYYMLZFCcxvyfJz0GoCgrx2Mmqq/2wUopUgTFW6h9Lragc9Aj7vdCd+FIs
+	 CS0vtZAYp15afYVXQQD9vTPBt74Ye0y+TWJymPVlV1nmZOKCPxiGl5PJTPRwMtQfY6pJN
+	 XKKUTs+2xfeNH8IqNLbi62wVsS1y4YbTSmLo7aPn5XgAOoQGMJWPsEpgXjwOcfd7dRbbP
+	 uG9tT3Qvf1aejbQIEpJz4uFlYFcA6neh2H+PBt897uK/glIAL54rcyvOOjVAqZBMcLj7Q
+	 BVlATiquc7VBPPWyeSL7hmLX2MtJ5N7Rk/gHYBJWfhi5196KxuYRsbYZ9bt5DEIL6PQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797468710;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797469303;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=ZGf2nAeclVUM+QQsd2J8T/N5fw43OD+5NFdL5OZoHH8=;
-	b=S5WT6CQ1ejqJPIOD+UHVrXcyMVUnS82NPma5gFF7ANGPA/WvSmHCEM0e9HrK26Rp1oft
-	 0teEI/ZuN/HcHy+AUuHEhU9yPwT8/bwK7oMiRlpD7gz0TnG/kxpbeBzgw/jaTeduAIa81
-	 LpYd5zA1dMMdyc3amzJ3AhfU25Qcy8Cw5vD/OvdrAvEQUL5gv49EvPBPLJTily6lefdvA
-	 +bqhPu7tfiiD2FACszuVJfCk2fIX4DmuBcCyoWWjhxoBCtkbHB7JyakmIizchnY3GLGi7
-	 QowVj6D27P0lghm4gTbOQwLxz102UHVN1H7Yr1gjW2/xFluQNbeEapkE4WM7tWmW64w==
+	bh=5bmLpnbWRSY2jSWn0OohkmIwF5uVtsnzMbm2SHOU2T8=;
+	b=BQkaKm1rN2TLQXW9t2ncnldv0w+d9j5qlTqibFRbKXn04ojkAltD8IfMI5B7BTrS/YaC
+	 y7V44yML1YoI93GYA0Ny3eiyvGySVaeyGbi0MICPZX6fdKR0bY6ovtOu4DLZk37xn1baF
+	 sbOBUzOnhhCbnZp2Q5OSPHu8lkNPcTFmt2QYMOp1DSbFHtLaPT9PezsLdG/oc5e6z51cH
+	 Lm+UP1MqNlU7oPoVG1xhj+g47UDRx08P2mI/OIBGFflpBg4naxN5djYaUUzbwMDPnSFCT
+	 tRxvLqdNm9Y5YFylpckcQa+aw7MW13sBbTBb1bkHZsuHqzUQkhthEk4rr0DC+ZFSu5A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mki8SGir;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L61pfz5H;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DBF8606A31D
-	for <linux-man@vger.kernel.org>; Thu, 17 Dec 2026 00:51:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E80C606A31D
+	for <linux-man@vger.kernel.org>; Thu, 17 Dec 2026 01:01:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mki8SGir
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6F2F01F00936;
-	Thu, 17 Dec 2026 00:51:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L61pfz5H
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7EACA1F00936;
+	Thu, 17 Dec 2026 01:01:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797468710;
-	bh=ZGf2nAeclVUM+QQsd2J8T/N5fw43OD+5NFdL5OZoHH8=;
+	s=k20260515; t=1797469302;
+	bh=5bmLpnbWRSY2jSWn0OohkmIwF5uVtsnzMbm2SHOU2T8=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Mki8SGirXbLW0zlh09+KWB4aoAcHBlahO50m9Nz+rhOoH/tTztTSR7AKinrsAaTXI
-	 r+Gp4+XOIbsKSH2KMSei61eOM15eUBA+TULN5TPlgZOqe7r1GerOk0/z2/C1HVtwJ0
-	 nyP+22oLj+7jWhuCxq365z4j+KsytSEZ0cjOEuXQZ1CLYvvVpcCbsE1Olb4bcmpUvX
-	 45YnlYKFGNbMQEh5mI4HqN4bVvqxls79MfAIllKphQbWA+2xNvC9vd8DggKUJLNkyX
-	 gu8M18z006LRWqvzrZ8NV8Qha5yt9MHxSjO/ACZx6Zao39bnkVhgPDdZ1Cxye/OOqH
-	 OENddhWGqV+lQ==
-Date: Thu, 17 Dec 2026 01:51:47 +0100
+	b=L61pfz5HkGlcadNfQuiRnikHDjm6Y0KkoWs3DNkWbT52RWNJ3p+IKfXk9fzftUi+g
+	 M+8vlmJv8qYtNC+R6pb+yIUtYEOzL3cgE6BNUTuiBaQ7SKD1bB5lLnSGIkg0sInutC
+	 dLMVvB5ZFUjcj/J8UKFqDkYUwoubpuBnBXgy4y2F5pnlQgUxXglcyGcTT7mLPpb8r1
+	 Y6aZjeEMheTWrUiwA21RhyjA4thR4FOwDwndH1qn+1+eGNe9fL5klzjXQN3smjhBGE
+	 EXme6JQphhxrv/NpM7o7STtzzP9nELyfrrl/yRKMyRpZT3fD0OhD6stabiDn34A5Zb
+	 MvCgpEjMHmMtg==
+Date: Thu, 17 Dec 2026 02:01:39 +0100
 From: Alejandro Colomar <alx+linux-man@kernel.org>
-To: Michele Dionisio <michele.dionisio@gmail.com>
-Cc: linux-man@vger.kernel.org
-Subject: Re: [PATCH v1 0/2] man/man7/tcp.7: Fix the 255 limits of TCP_SYNCNT
- and tcp_syn_retries
-Message-ID: <ayMyDTL1pOWgR4Ew@devuan>
-References: <cover.1796568595.git.michele.dionisio@gmail.com>
+To: Carlos O'Donell <carlos@redhat.com>
+Cc: Alejandro Colomar <alx@kernel.org>, 
+	Xavier Leroy <Xavier.Leroy@inria.fr>, linux-man <linux-man@vger.kernel.org>, 
+	Michal Schorm <mschorm@redhat.com>
+Subject: Re: Two copyright notices missing in 6.20?
+Message-ID: <ayMz7zaQibkTOTnz@devuan>
+References: <9d4eec62-bfab-4cf9-ac48-c77dd57b60ac@redhat.com>
+ <aukT75oZFuvhwiEd@devuan>
+ <0b9233b7-3c3f-4209-9d01-a1c94aaa8439@redhat.com>
+ <aun6mEuYKQG-1IKv@devuan>
+ <40697762-75d5-4d08-9740-4e68b379d80b@redhat.com>
+ <aw7da6d3idmbHvgf@devuan>
 X-Mailing-List: linux-man@vger.kernel.org
 List-Id: <linux-man.vger.kernel.org>
 List-Post: <mailto:linux-man@vger.kernel.org>
@@ -57,77 +63,87 @@ List-Owner: <mailto:linux-man+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="3wgv4mm4qjmkjqkm"
+	protocol="application/pgp-signature"; boundary="hkwnbig5p6r2zvse"
 Content-Disposition: inline
-In-Reply-To: <cover.1796568595.git.michele.dionisio@gmail.com>
+In-Reply-To: <aw7da6d3idmbHvgf@devuan>
 
 
---3wgv4mm4qjmkjqkm
+--hkwnbig5p6r2zvse
 Content-Type: text/plain; protected-headers=v1; charset=utf-8
 Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
 From: Alejandro Colomar <alx+linux-man@kernel.org>
-To: Michele Dionisio <michele.dionisio@gmail.com>
-Cc: linux-man@vger.kernel.org
-Subject: Re: [PATCH v1 0/2] man/man7/tcp.7: Fix the 255 limits of TCP_SYNCNT
- and tcp_syn_retries
-Message-ID: <ayMyDTL1pOWgR4Ew@devuan>
-References: <cover.1796568595.git.michele.dionisio@gmail.com>
+To: Carlos O'Donell <carlos@redhat.com>
+Cc: Alejandro Colomar <alx@kernel.org>, 
+	Xavier Leroy <Xavier.Leroy@inria.fr>, linux-man <linux-man@vger.kernel.org>, 
+	Michal Schorm <mschorm@redhat.com>
+Subject: Re: Two copyright notices missing in 6.20?
+Message-ID: <ayMz7zaQibkTOTnz@devuan>
+References: <9d4eec62-bfab-4cf9-ac48-c77dd57b60ac@redhat.com>
+ <aukT75oZFuvhwiEd@devuan>
+ <0b9233b7-3c3f-4209-9d01-a1c94aaa8439@redhat.com>
+ <aun6mEuYKQG-1IKv@devuan>
+ <40697762-75d5-4d08-9740-4e68b379d80b@redhat.com>
+ <aw7da6d3idmbHvgf@devuan>
 MIME-Version: 1.0
-In-Reply-To: <cover.1796568595.git.michele.dionisio@gmail.com>
+In-Reply-To: <aw7da6d3idmbHvgf@devuan>
 
-Hi Michele,
+Hi Carlos,
 
-> Date: 2026-12-06 16:01:09+0100
-> From: Michele Dionisio <michele.dionisio@gmail.com>
+> Date: 2026-12-01 15:47:37+0100
+> From: Alejandro Colomar <alx+linux-man@kernel.org>
 >
-> man/man7/tcp.7: Fix the 255 limits of TCP_SYNCNT and tcp_syn_retries
->=20
-> Michele Dionisio (2):
->   man/man7/tcp.7: Fix the allowed range of TCP_SYNCNT
->   man/man7/tcp.7: Fix the maximum of tcp_syn_retries
 
-Thanks!  I've applied both patches.
+> > > > (2) Removal of Linux Foundation copyright statements
+> > > >=20
+> > > > There were ~116 of Linux Foundation copyright notices present that =
+were removed.
+> > >=20
+> > > I'm waiting for them to approve it formally.  I expect they will.
+> >=20
+> > Thank you.
+> >=20
+> > If you need any help there please just ask and I'll see what I can do.
+>=20
+
+This has been approved by the Linux Foundation.
+Message-ID: <CAP31P8sQH+j8gHULez=3D7uTb=3Dgi3OVc0ZB0p55H=3Dj62zE=3DzQr_w@ma=
+il.gmail.com>
+
+> > Until that approval arrives would you consider reinstating the copyrigh=
+t notices
+> > that belong to the Linux Foundation?
+
+Solved already.
+
+Please let me know if there are any remaining issues.  I believe all of
+them have been resolved.  I'm preparing for a release soon.
 
 
 Have a lovely night!
 Alex
 
->=20
->  man/man7/tcp.7 | 8 ++++++--
->  1 file changed, 6 insertions(+), 2 deletions(-)
->=20
-> Range-diff against v0:
-> -:  ------------ > 1:  295a86837ca1 man/man7/tcp.7: Fix the allowed range=
- of TCP_SYNCNT
-> -:  ------------ > 2:  906d15de0296 man/man7/tcp.7: Fix the maximum of tc=
-p_syn_retries
-> --=20
-> 2.43.0
->=20
->=20
-
 --=20
 <https://www.alejandro-colomar.es>
 
---3wgv4mm4qjmkjqkm
+--hkwnbig5p6r2zvse
 Content-Type: application/pgp-signature; name="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iQIzBAABCgAdFiEES7Jt9u9GbmlWADAi64mZXMKQwqkFAmsjMiMACgkQ64mZXMKQ
-wqnFfg//fxbNXtOh7bAHRlinjlhruaDo8tx08XoKAXuRW99Iv6DyApk9p3U7dHd3
-OetVINw6WsfspmsWFUog3uOlm5BSATIPy3XsPsDu75piBUeApkHMJGU0+3C5Ncio
-Ual4DEMH4/OuY6B7RCOg9q9Vs6EYsAm61eU2bKHGWPHlcbTDn1QsGXWfkaX02JdZ
-uhwgY+HInOibGLRe17gnvyqLqRIXlrKwtiqPV6HYnUvj2EK+xZpqFyrXrrLs6YD+
-uM/D3bH11ekPtKGgPGyCyLnq8QxyFPmNCWT987SenxH+YHDnrpkspOeKNmzwBwFr
-az4c8TUpXR9mGptXDSeXFqQvv/bwlmik/fJo1P6rYuQf7YRl7SMgGh7eHVbjp9jA
-sawHSAlCc7YTniaHZN0ze4oW3vpFzsJwQrUMM7jBGb922L/B98PsA3t1Cdxfv/54
-5k9TsTfkC2hA0cYJR7lmQTmCK5xJ2gjzT5d54pxtLMuaZAtG5yh6C3+0OClgKK3r
-gmHVms91BzJaS+E0biatYkj0V24AkAv4G4sfFQ5Ivvs/x+Qz9tG51zgrNoWjqCwo
-e6d6CG8OCuPqCXLF8v9s+lLiowqw+F8G7eR/rVxhe5pczps1s2vc31DE6NgU+m5a
-F15bzSb00p26jlhHiYB830OmJtlxV1xwYPvL8VTQGc8KxvCY7rg=
-=buF+
+iQIzBAABCgAdFiEES7Jt9u9GbmlWADAi64mZXMKQwqkFAmsjNHMACgkQ64mZXMKQ
+wqkv+RAAnnhWEFtQsYFD43Dz3HU0tH1keuRQ9gOBhwbOd8/oUuKMaP3021zLoTv1
+K78FCDBrzM5BD7tbegcEqnLUGZ/UEC0XA1V9eQ40sEB65n2ixBDoRTdHWj39q0gG
+IUW2VVGBra9l9oz36OMVwIA9qLuYDckkki3gP1DnF1RiPZ0MO/Id3n3KERjaWMbQ
+ZG6IoBLDeunPiNal6GZOWSmySUBgbeZcaX28QL7hhSIky5jScKPIDg9QovsWr/g2
+1t4WPXPHyVkMpa++UBgqasRBjQLWTPqVXW7pghySYkfBsDUg/umG/rHXOerF9mvO
+lwxFKosEgmj/EsmyaJbwEq31vARiPRIgxLJi6nExB391javMhZzZIlbUYjisBLsN
+LdWXF7YKMSHm4+bmmeOwityXDkfYgDdDENj/y3+bTGlgi5bZRV7cmhpKSsxsdHgt
+ipacC+WK/1Fd14qja5IqlOTclaLiY3kX0BT+ogV8sQPYM5Wwt64n39Tor24/ZHfv
+MY3Xm36vCCJ2ua8m3vp5ZyW6zn3q0xtjdMzsoB90aSi5DMr6e0zHl+aP0KyNgHyT
+kA/oq6OX9i1JOgE4YZJrzHRT6mVHuCpWWsAajUybVfh/KzG2zGd3Y++RWKh+k+9K
+eZ5iBYc62Wuc0BbLGJWvIwrDgYRfwDYCjTwgmIg4gqpF/D+ZS6c=
+=Ncr3
 -----END PGP SIGNATURE-----
 
---3wgv4mm4qjmkjqkm--
+--hkwnbig5p6r2zvse--
