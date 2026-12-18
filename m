@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797632104;
-	b=DJOBL1RZyTvgg+UBATnWeOpibp5Q64J6FZMJ06ynQyvLsQUuTAiawkdloWPQM/tbOgdj
-	 T526FO/3wHl0Ctwar/SljitYfpCjSiNVLd1UhbOtOb/hLpZAH8tEg/4LTybDeiDAYuUhO
-	 f03EkjH1V15NMgRL0S1wdHgZjeLxjzw7HnpjOat/SixIdv/iPsRMJmmWuiIKx1XwrlC/B
-	 nEXvzD+eqKeZXnPXL8FbytQZl/onlOtnuqU4K5vMoB/eq0jpv4N+7fp9fgQHCoSkboukm
-	 2SOnyIGOJU9N/My+3CnhxUIa7/MYEHPCu0oUerQmiGrXv4hwk7HmZGpkv8xlmCWJ3xg==
+	t=1797632146;
+	b=h1rQyq+S9Mm0yuDJrdWu//+x6PEm+suXqtQMkB0wHJHP3PZDPJftwr1Y8gIgERRWvL8v
+	 1SUT8WB1jYNz/odTF6sd6nu0R37hsy3wzfG4phuk3s8dZ7jKLxA4KLulaD6NQ7y5NMdUB
+	 JfpK2SuwsBbLFBZawimYYKP9u7AUmOtzpQhCPDDPg77lM9ddjRv7WDyk1ZF3PhtPJjZyE
+	 OLAiiu+14rKL1ijju8H4O+QP1/E9XU2BVDRnNpPfd83PKOnSAPSEQNRkqmVtydnYh+NOP
+	 IE8Nuc9JDuBhu0Uno83UAxbNlc2iFv4N778+9KqCW0BcQjIx4sPy95kiCR0NsJfO47A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797632104;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797632146;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=emXCOxUYBylXkncF2OBAxge43WfCko5OT+RmcqYQuqA=;
-	b=4Nx/NJIZHdxcXGFjKY1GJNA0yGylHS+4G4NlnWx5yXXigLnKew1cwngYwcPAqq9Z1/Nj
-	 DE1mVrn8meZ0vfu7eZv582Qbf4GIRxp6IaANqkuAkzLLO0Jd4oR9fRWUH0DLqWeNXVUJh
-	 KSp/WMI2ZDdXhVsE16vWPnk9d1wUcWktSavVrYH8+J/uwjwv7psE8h69np/WD9o4biwyx
-	 itC7pKXXT9eQjgtm1Ar7XWHEJgW9gwXg/ABUfmfXN1tLfaPHhpcIhjP+b7XhVtTDz+Jg9
-	 Wt7JFWaTtuyTPlOm7dMYqKi1qFSpyArg65Gp3gJw1uERBYUcW6cRpKPI/9wL1LLMBag==
+	bh=gGj5sjFPRcAVinPpDq7mDD4LZVe9wsltWiymMQ7tPGA=;
+	b=PEuU2iXGoyrSA2CF3JgLXBBoQLU9Oef8W5aMZrqmWwZ5Cmu7fb90+SHyLzMsuLc2Z1mv
+	 5MCMsHQkfAaVHdKCuwYyrU1GC6lQIZ/Nb1mqVfWOB1PLfz/RSgYN04u8T2A7lVmR6QQqc
+	 V1deG6ueTf+ZfFGOJgjBzMar/4iG1wMnctBDxfZhQhNDYMoZVkj7hzeenl8AsqMzHOYhJ
+	 Y+zQo/q3bkCNETxDy47ZjISmrYcKqTozFQgbgSsBCRUHGiRcl9E+XQhxmbUQu1hWGc+dz
+	 e93gV4kST+GXluLmWMpbZjDdKhBbMoA+HxTAk7cwWuZL2kv2z42EiWh3E8LnDPKMTtA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ADHheNac;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GRrzWW3X;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A8C1606A32D
-	for <linux-man@vger.kernel.org>; Fri, 18 Dec 2026 22:15:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E520C606A32D
+	for <linux-man@vger.kernel.org>; Fri, 18 Dec 2026 22:15:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ADHheNac
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9C3391F000D9;
-	Fri, 18 Dec 2026 22:15:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GRrzWW3X
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C3DDD1F000D9;
+	Fri, 18 Dec 2026 22:15:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797632103;
-	bh=emXCOxUYBylXkncF2OBAxge43WfCko5OT+RmcqYQuqA=;
+	s=k20260515; t=1797632145;
+	bh=gGj5sjFPRcAVinPpDq7mDD4LZVe9wsltWiymMQ7tPGA=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=ADHheNacp1MugdXMcEJhmaT1hjPGTv4L/zufBuYCKIfndKb9tMG8qVoyu8WIw/vg3
-	 smsvh4aQb6w5Nd4khN3le2iwws9Awi8YM9dvxBtZkK1CtPORXzsStwEqrNFnyl2fCG
-	 zplV17v/f1hIcfoDC8BCuKZkUBcQ9xxf5NwSPt5JKdRKuByIy+yTZuQxXduzji6vzU
-	 +wVYqY+xUU1arWxtLscSzfxHcvos7trj9lnFyDM91p62fcRxYn59wM9VUHcy+YlJrg
-	 IexeMD8NeBjnZBQ1jSMYY+mq+4+GmMTYX8Zu0b0Ki/uZm8ypacqBzw7aY1kJJVLFJd
-	 19KP8zGgcbX6w==
-Date: Fri, 18 Dec 2026 23:15:00 +0100
+	b=GRrzWW3XZAuzKQDPtQyodGH33NbtKz4BiyzkGu/5M/YnB/KusYQ8Xotl1PpJVB9Ej
+	 pUK597skftlUbJs/P2Ii00fHAOH0ZR9WKkoJLaUL6ZpDm3AHIgD/YTewAfXCOTN/BO
+	 xPftTtMGV0iIlIRLV0C1yhqa9aSUEUOB2qvawdEq6Nx9kKBPUqKnW1Q/OVpBcGc+Dc
+	 musK/BXWV8X8rM7Ni4JV47R6Vv2h4wZYlONWNar1Akl5Fmgn2rYCUjtfCjFEE6n9la
+	 D7fIKRLfXv5E3eiDrDaNFIsjs2J9gPA37ejGdS7YJBefcom+lE1Hq3RzSWoFpHq1kq
+	 tZaHhPHfJVCfg==
+Date: Fri, 18 Dec 2026 23:15:42 +0100
 From: Alejandro Colomar <alx+linux-man@kernel.org>
 To: Helge Kreutzmann <debian@helgefjell.de>
 Cc: alx@kernel.org, mario.blaettermann@gmail.com, 
 	linux-man@vger.kernel.org
 Subject: Re: Issue in man page mount.2
-Message-ID: <ayWwPfMYov5jNj8y@devuan>
+Message-ID: <ayWwgJ6E4nP9B61m@devuan>
 References: <awriczs9xWnf0hst@meinfjell.helgefjelltest.de>
+ <ayWwPfMYov5jNj8y@devuan>
 X-Mailing-List: linux-man@vger.kernel.org
 List-Id: <linux-man.vger.kernel.org>
 List-Post: <mailto:linux-man@vger.kernel.org>
@@ -57,12 +58,12 @@ List-Owner: <mailto:linux-man+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="4srh7nudo25cjknu"
+	protocol="application/pgp-signature"; boundary="mmwastizv4j5apwx"
 Content-Disposition: inline
-In-Reply-To: <awriczs9xWnf0hst@meinfjell.helgefjelltest.de>
+In-Reply-To: <ayWwPfMYov5jNj8y@devuan>
 
 
---4srh7nudo25cjknu
+--mmwastizv4j5apwx
 Content-Type: text/plain; protected-headers=v1; charset=utf-8
 Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
@@ -71,59 +72,73 @@ To: Helge Kreutzmann <debian@helgefjell.de>
 Cc: alx@kernel.org, mario.blaettermann@gmail.com, 
 	linux-man@vger.kernel.org
 Subject: Re: Issue in man page mount.2
-Message-ID: <ayWwPfMYov5jNj8y@devuan>
+Message-ID: <ayWwgJ6E4nP9B61m@devuan>
 References: <awriczs9xWnf0hst@meinfjell.helgefjelltest.de>
+ <ayWwPfMYov5jNj8y@devuan>
 MIME-Version: 1.0
-In-Reply-To: <awriczs9xWnf0hst@meinfjell.helgefjelltest.de>
+In-Reply-To: <ayWwPfMYov5jNj8y@devuan>
 
-Hi Helge,
-
-> Date: 2026-11-28 14:17:23+0000
-> From: Helge Kreutzmann <debian@helgefjell.de>
+> Date: 2026-12-18 23:15:03+0100
+> From: Alejandro Colomar <alx+linux-man@kernel.org>
 >
-> Without further ado, the following was found:
+> Hi Helge,
 >=20
-> Issue:    that this limit =E2=86=92 Note that this limit
+> > Date: 2026-11-28 14:17:23+0000
+> > From: Helge Kreutzmann <debian@helgefjell.de>
+> >
+> > Without further ado, the following was found:
+> >=20
+> > Issue:    that this limit =E2=86=92 Note that this limit
+>=20
+> I prefer just 'that' =3D> 'That'.  'Note' is superfluous.
 
-I prefer just 'that' =3D> 'That'.  'Note' is superfluous.
-
-
-Cheers,
-Alex
+Actually: 'that this' =3D> 'This'.
 
 >=20
-> "Number of mounts will exceed the limit after this syscall in some mount "
-> "namespaces.  This limit is controlled by I</proc/sys/fs/mount-max>, see "
-> "B<proc_sys_fs>(5)  for details of this limit.  that this limit applies b=
-oth "
-> "to the mount namespace where the mount operation occurs and to any mount=
- "
-> "namespaces to which the mount will propagate.  See B<mount_namespaces>(7=
-)  "
-> "for details of mount namespaces and mount propagation."
 >=20
+> Cheers,
+> Alex
+>=20
+> >=20
+> > "Number of mounts will exceed the limit after this syscall in some moun=
+t "
+> > "namespaces.  This limit is controlled by I</proc/sys/fs/mount-max>, se=
+e "
+> > "B<proc_sys_fs>(5)  for details of this limit.  that this limit applies=
+ both "
+> > "to the mount namespace where the mount operation occurs and to any mou=
+nt "
+> > "namespaces to which the mount will propagate.  See B<mount_namespaces>=
+(7)  "
+> > "for details of mount namespaces and mount propagation."
+> >=20
+>=20
+> --=20
+> <https://www.alejandro-colomar.es>
+
+
 
 --=20
 <https://www.alejandro-colomar.es>
 
---4srh7nudo25cjknu
+--mmwastizv4j5apwx
 Content-Type: application/pgp-signature; name="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iQIzBAABCgAdFiEES7Jt9u9GbmlWADAi64mZXMKQwqkFAmslsGQACgkQ64mZXMKQ
-wqmKVBAAoRCQH4fRhMQCi9p6a9+VwXJmXH4K3PSjqbzwQG5Lq5ZhLByjDqD79u9A
-jUdkK0vap+dPpEAL4SHjsrmenPvoxppoP9sqIiA9a7QpzNT0NkNvJGo7h+8Otr2h
-utZxMEhdkqqXkYtd10tzp/QE5TCPmHDxJVp901/CGByFS/uVNSJ6IB4+6IMVoTfr
-cuzjR/Ew7ikT82Twt+8Y9Hcx2DPeTmmxCgkoh4aU2XL3vIc56Ih4IkjTqQO9MBzq
-Ag0Gb4yqXF3Q1JcxsF99Zbf7maIP6bJXnqFuukg/slS4AVV3NUKTBQIr01zWqlNi
-iUIwBhdiU6MSYjc6/y9jRbjorV+zGsz2eCl0j9arWuYHURjiNNcgVHnGCzIq5bwE
-qTpy9U4r7erBwNloU+7toS9GBirP4LqnVLxzs/R98G2CAf7tWFigG+XGE4ntqtsV
-bKqTja+kpYlWq02O9twkx3pehLERNFiITKOqEzUt9bEk9Lz/gjBeOWSYuUeFJ6pw
-dwWnYihrF6EixtxwtTTJnJUSZbHhwKpFPzO6PFhiqFwGRigDU6h9N/X8FZYydAU3
-F34rnEDvMwhqkCjOuOBUrvKm9NXShF3itNzTqCiURaqq2hAEfLZQuEoaQs/3yQcd
-m7iXnsrLZuHsD7oPbEFmLcGZNdNjZVeG8C9KN51agE6QLbt9pWg=
-=dZxP
+iQIzBAABCgAdFiEES7Jt9u9GbmlWADAi64mZXMKQwqkFAmslsI4ACgkQ64mZXMKQ
+wqlfXBAAhAiNML+n18LhC0XBllAimky2PrlwJpSMtjLAKBCQBZ0DGghuoNT4Sbkb
+IiChy0lSeoIcunR008x3HM+MOwkZHxaWmqIvc2dIptyNaog0plAuoRuwQd8B+y47
+841BAE/Jbv9BAsbBFGieViUZPifQpNwU+W8F3FcNb5xP4pnTbtJKjAbzu8w+tZHt
+0zWHKWpkTpsoGNYykEdbYVexT1PLfXI6y6zKQpPFzijlrWHj5KwC2Rp8I9MLNphm
+HyusEL61BbhBxQJpQfzj+fqpJe1nPKXFHgw5GnspOXGTuG0gWDGpJwioJVz5DJf4
+AQPCV6hesGcRciYqB7sFXbEY+x90tje16DIK+2LFKqL+R+qwx0Wb+sYE0je3/RT9
+bK1e9su7myrDbg9rbmHM5BvZQxHAdy4Z8k3RAdK4iIK+BRfQaDORdt4K8LZB+D3p
+/olTSGzxNZbOYcDGYyZb61aGUoxeE86kLpKChm67M048iS7dq9j3OhL7IeRaDuPo
+aFhlRQST0TWLp2iXajNyxqj8+ppzbLyXIiY4wChLm4hizoDy9fA3AKsukYq3wmz/
+qYD05GykoyKHV9WkzhYlsI1wMoh43Aba5LV3IYKxa/H6JoPcSJK1t4gZ1M0M6NSD
+xT7TROylUpeRF/pMYJEBx1orPpAWuCLjKUyw+igbe7QcY6Npbuc=
+=GcWr
 -----END PGP SIGNATURE-----
 
---4srh7nudo25cjknu--
+--mmwastizv4j5apwx--
