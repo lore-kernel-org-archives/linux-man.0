@@ -1,54 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797631473;
-	b=dzJxkZYTy7wozD8SCQ1hHa0ntnn7WEqfJBykVyulFDrCAa7zW7Src2nZbn37OoJwqXRO
-	 ocO2oyiPjqYVWyifZFjAyPB/K3i7UkC7UCcjNuA7Lc6aE9QrY35/beazJ20ZBlWK2Dwv6
-	 ku/u+H2Aq3/cUTIPF6YhL82FMRhLJNWIb36BKQ5gphpx8eG5u6/cm8G76FzoefUZ1dTZo
-	 AdOBzjbBZz2WJGD7EG8KrcBQs58rZ7f5/mT4eQZo2a8xu4UQrgnd7nuwgJz5BU9ID14Bb
-	 07tQM8LNh0tIHV4hgDY6B52EFcTfrYe7xGYEj+Ih+pptNO6EfleXTdTYEVXjksrd/jA==
+	t=1797631578;
+	b=x32/PqQmbzQKP3BdS+nm/5QX3PoKZwLbpcE1x4LZgKUmgkhlNWRxK42royv1CtxUXfTy
+	 I7siKrKX/dtBuI6qiA3bLbBzliltk9PZigPCVIqN1N+5fl4bbysb7WerNEXr4lUpsUP/O
+	 g2MmY5kpibzwm6767wW7RqIKA2hEBb/tr7TzlbxB2XrzFtmA1KFGVILRAq2VTs+FxQeia
+	 NYyEbSFufAS1F4C2dgp5rpqNS/rs5wpaehC2Vbw2ZBmDyuNVPJvZIRyQN3hs0mMKOok3F
+	 2yhgaqft7DkRS2rXf2bwFOV96R8o+PK94dKn0WUK3vkzAabaVL23K/xXGU36UQyrtcQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797631473;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797631578;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=fwsRZVx52BT9O3K0gU35DlrEmDtd/fNA97ik1vr7vn8=;
-	b=fXGxXix+wXxq3BZ028Hoq0ZjZRp9L056N5Xk7j2wUBhSSYhwaok5xvRTgEWim+53sPlw
-	 ESUtBlsIUPa92yJJhKsweFNBKXvnRpm+uPkYfRRAW7pfSn1YtLnbVy3vK+o1lOE/a8b/R
-	 iP42vv/vwqctIBMss44r47ygHA7NmBgl7ixqQ5TSd/qX4AqSA4eefY4YyISfcrhnmQ71H
-	 Gaqp9qMw4sXahg3OfnyAH5a/zfqWC7pzQBk6xk3f3iNjQ9f8G3YbYoWHx+YKgvEt+pcBl
-	 99TimgozsYX/kKHbIdTRWmeL+SyUuvHeX09K+Ubl4FqhJsRlnG5vVvFU9pXkuh9EtTw==
+	bh=vUgnx0pLhMjlLk/LtUYdtA4iYrZfFF1TNJ90tNa92wg=;
+	b=F2/vYh+kCFp8riwfsVpcov9m0Xukb14WddUsK3sPQ0G9lrInqqNEFg7K+EiaIOGpmY8y
+	 5YMQo0jQTM5CvbfSkOivfJMzcR3O7T9AdA+dt8urQRCiIoLuY4wr++Q/LCI1IQeXzMla+
+	 tB6HX/rjzKe7b+S78nuBHpQDWmqXommjH+ia/4MMLvdNF8bdtTn9frBrynQ81nwtRTm+Y
+	 1qbtrLmGQS8bHYhOtZiIjyvktHjiRiDTZOE4BCYd8WhWaBEISN+wmcVRiMy8i6ImcwzHJ
+	 BR/lgbDBxPrPoo5HsRKd2d0TC8aNzNB7kVfYr142VUOSLmK4FyrHIosR3FKxQhYlIvA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TZwqCJPp;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TdHv9iFg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7154B606A32D
-	for <linux-man@vger.kernel.org>; Fri, 18 Dec 2026 22:04:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E1EE606A32D
+	for <linux-man@vger.kernel.org>; Fri, 18 Dec 2026 22:06:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TZwqCJPp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 523A61F000D9;
-	Fri, 18 Dec 2026 22:04:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TdHv9iFg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E85E51F000D9;
+	Fri, 18 Dec 2026 22:06:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797631473;
-	bh=fwsRZVx52BT9O3K0gU35DlrEmDtd/fNA97ik1vr7vn8=;
+	s=k20260515; t=1797631577;
+	bh=vUgnx0pLhMjlLk/LtUYdtA4iYrZfFF1TNJ90tNa92wg=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=TZwqCJPpGnK5PYtg4CSeX6VQp9V87Y2GO0EyQ/LCBU7KH5Vzy3L2jKVoOtPDlip5V
-	 z2zoGe+sS+cYlpjt0bpemcOhtEDFYz7khPef28TmbPVhtgOA9Fk4bQL/rvBmGjfmjd
-	 y8V7QUZSxiD+XCh+/6O852S7sXDIgr7hJONNc+6A997Hqj9R+JNx7JQ4DQOYHPoa4j
-	 L8y5jE4XyNMEIjEkbgXek3DZGFwPWQTqIfpqforzEIxS2a7gu0eZbpjcAfyGD7TKXT
-	 AqUXrPLd1qGjPwL1ZssQuJJSnDSrGdJdh/ifx+R4zUwc1peJ02balUA0n6Lf+q4CGk
-	 NWA2btXZQRdAQ==
-Date: Fri, 18 Dec 2026 23:04:30 +0100
+	b=TdHv9iFgHvRs5bDICd8orI5RGzhKQB5c5nt7rlCbjou6XmrHtPWZ6JhK/Nx9GkyZx
+	 Pqfh0RegeiY3PBCV+uJpAUR5+EU5H2kAzUaUSV0aH9J3AOCxh5s2ZYk8Dn32aqTu5K
+	 WMVGRIcGDU+3WsXKkzVKUHu+M2vgTFzgUBzSDRPID1JBLW8hdZi2omhmzV4stqTYmv
+	 4q3ujsydWche/YJVoIr1lXHQghHObDxISJz4ewwxIMqPDrRHm/BRIDMWbkq6miGbSG
+	 lKCAVzB/EnJ5SE+Tvs3uDO+LlV03Z/LADyAu8baBh86OnJpDt+eUf1Xk6GkGZf6A+C
+	 6FDbEoKQLABZA==
+Date: Fri, 18 Dec 2026 23:06:14 +0100
 From: Alejandro Colomar <alx+linux-man@kernel.org>
 To: Helge Kreutzmann <debian@helgefjell.de>
 Cc: alx@kernel.org, mario.blaettermann@gmail.com, 
 	linux-man@vger.kernel.org
-Subject: Re: Issue in man page printf.h.3head
-Message-ID: <ayWs4XKDG91eBVXr@devuan>
-References: <awridPFLGV_tpbc3@meinfjell.helgefjelltest.de>
- <ayNLCRP7bs6j_5_7@devuan>
- <ayQKkT55JUD66cmw@meinfjell.helgefjelltest.de>
+Subject: Re: Issue in man page libc.7
+Message-ID: <ayWuRJook7s1yeJZ@devuan>
+References: <awricxUcJV2RHHp-@meinfjell.helgefjelltest.de>
 X-Mailing-List: linux-man@vger.kernel.org
 List-Id: <linux-man.vger.kernel.org>
 List-Post: <mailto:linux-man@vger.kernel.org>
@@ -59,12 +57,12 @@ List-Owner: <mailto:linux-man+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="a4xw76ncptrpu5hy"
+	protocol="application/pgp-signature"; boundary="dyzxlpkfjitz5k2u"
 Content-Disposition: inline
-In-Reply-To: <ayQKkT55JUD66cmw@meinfjell.helgefjelltest.de>
+In-Reply-To: <awricxUcJV2RHHp-@meinfjell.helgefjelltest.de>
 
 
---a4xw76ncptrpu5hy
+--dyzxlpkfjitz5k2u
 Content-Type: text/plain; protected-headers=v1; charset=utf-8
 Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
@@ -72,114 +70,66 @@ From: Alejandro Colomar <alx+linux-man@kernel.org>
 To: Helge Kreutzmann <debian@helgefjell.de>
 Cc: alx@kernel.org, mario.blaettermann@gmail.com, 
 	linux-man@vger.kernel.org
-Subject: Re: Issue in man page printf.h.3head
-Message-ID: <ayWs4XKDG91eBVXr@devuan>
-References: <awridPFLGV_tpbc3@meinfjell.helgefjelltest.de>
- <ayNLCRP7bs6j_5_7@devuan>
- <ayQKkT55JUD66cmw@meinfjell.helgefjelltest.de>
+Subject: Re: Issue in man page libc.7
+Message-ID: <ayWuRJook7s1yeJZ@devuan>
+References: <awricxUcJV2RHHp-@meinfjell.helgefjelltest.de>
 MIME-Version: 1.0
-In-Reply-To: <ayQKkT55JUD66cmw@meinfjell.helgefjelltest.de>
+In-Reply-To: <awricxUcJV2RHHp-@meinfjell.helgefjelltest.de>
 
 Hi Helge,
 
-> Date: 2026-12-17 16:15:13+0000
+> Date: 2026-11-28 14:17:23+0000
 > From: Helge Kreutzmann <debian@helgefjell.de>
 >
-> Hello Alex,
-> Am Thu, Dec 17, 2026 at 03:38:35AM +0100 schrieb Alejandro Colomar:
-> > Hi Helge,
-> >=20
-> > > Date: 2026-11-28 14:17:24+0000
-> > > From: Helge Kreutzmann <debian@helgefjell.de>
-> > >
-> > > Without further ado, the following was found:
-> > >=20
-> > > Issue:    Is it possible to split the Code into separte parts?
-> > >           Would help (translation) maintenance.
-> >=20
-> > If you clarify how you would separate it, yeah, we can do it.
+> Without further ado, the following was found:
 >=20
-> Some years ago, long code listings were several paragraphs in our po
-> files, I'm not sure how this was realised in groff, though.
+> Issue:    http =E2=86=92 https
 
-I would like to understand how we can help you.
-
-For example, here's how we write the code for one of the functions in
-that file (I've indented it with an extra tab for the email):
-
-	static ssize_t
-	b_print_number(FILE *stream, const struct printf_info *info,
-		       const char bin[UINTMAX_WIDTH],
-		       size_t min_len, size_t bin_len)
-	{
-	    ssize_t  len;
-	\&
-	    len =3D 0;
-	\&
-	    /* Print leading zeros to fill precision */
-	    for (size_t i =3D bin_len \- 1; i > min_len \- 1; i\-\-) {
-		if (fputc(\[aq]0\[aq], stream) =3D=3D EOF)
-		    return EOF;
-		len++;
-	\&
-		if (!info\->group || (i % 4))
-		    continue;
-		if (fputc(GROUP_SEP, stream) =3D=3D EOF)
-		    return EOF;
-		len++;
-	    }
-	\&
-	    /* Print number */
-	    for (size_t i =3D min_len \- 1; i < min_len; i\-\-) {
-		if (fputc(bin[i], stream) =3D=3D EOF)
-		    return EOF;
-		len++;
-	\&
-		if (!info\->group || (i % 4) || !i)
-		    continue;
-		if (fputc(GROUP_SEP, stream) =3D=3D EOF)
-		    return EOF;
-		len++;
-	    }
-	\&
-	    return len;
-	}
-
-I suspect you want to translate the comments /*...*/.
-
-If you clarify how we could improve something to you, we could imrpove
-it.
-
-> I perfectly understand if this is low priority.
-
-I wouldn't say it's low priority.  If you can clarify it for me, I can
-work on it.  I'm just unsure of how I can improve this.
+Improved; thanks!
 
 
-Have a lovely night!
+Cheers,
 Alex
+
+>=20
+> "By far the most widely used C library on Linux is the E<.UR http:\\://"
+> "www.gnu.org\\:/software\\:/libc/> GNU C Library E<.UE ,> often referred =
+to "
+> "as I<glibc>.  This is the C library that is nowadays used in all major L=
+inux "
+> "distributions.  It is also the C library whose details are documented in=
+ the "
+> "relevant pages of the I<man-pages> project (primarily in Section 3 of th=
+e "
+> "manual).  Documentation of glibc is also available in the glibc manual, "
+> "available via the command I<info libc>.  Release 1.0 of glibc was made i=
+n "
+> "September 1992.  (There were earlier 0.x releases.)  The next major rele=
+ase "
+> "of glibc was 2.0, at the beginning of 1997."
+>=20
 
 --=20
 <https://www.alejandro-colomar.es>
 
---a4xw76ncptrpu5hy
+--dyzxlpkfjitz5k2u
 Content-Type: application/pgp-signature; name="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iQIzBAABCgAdFiEES7Jt9u9GbmlWADAi64mZXMKQwqkFAmslre4ACgkQ64mZXMKQ
-wqkIzA/8Dk9lgJ05S2riahkuWXO+1OhiPN0EQs0faq0GelAr+SBm2Xtc0iBxS3gq
-+zGQFK2eBBZc88qzWJP0AkwCGBU63/rvlopch/zev+6L9qDW6ehuNo5g5NuDSmi9
-nxgxOiDQh8uZYAf8dA+9aSBxEiKCTAcxKhdLzw3HmMz+2fT3KsnMHVn8uwJNX7c/
-joJBoXbdExjZHy617JqiMiC76R9WiJuqwcEPRr9iqnl4Ks6L02Xw9mOZAt9pxbOW
-HUX8kztbdq7Wf5ywzrxyVDPaCSnG4locXBJYdwZvcq3yaemSsH9c22f/zJyzgyly
-WLvECKdItkBu9xknFJArrjIJ81eUKeQR2seMrdl/Ur8ob0503ZqXIWIbdC0bXwkr
-dxlnURULRSlyj9eoL5SnlvS4zAZgE+iISwBBrR6XcgB5HluexBuLoNKAROj+/5Uo
-PfWdYV7NAnQ8Ixt8droq/eo8UlIC8RcHMwytneZN/qw/HKCBNJpOYxoKNx3wFRdS
-3c50Tg9nLEpvBZ43C0blpsbGOAuPXJ18vxgu/pZLN11bmocsRKpYiE7hOPJfXJ8Z
-8doMY1+jvcmSA8Sbl8wxjvNcNfufKtkM+w/16Q8PmKb+yjDMwhHwIa9HQYX2p1bD
-ywVOObYv//Jmum6jU7UOWv+UaRkS2XbEcyBerNvk1khEZoakipY=
-=5ySP
+iQIzBAABCgAdFiEES7Jt9u9GbmlWADAi64mZXMKQwqkFAmslrlYACgkQ64mZXMKQ
+wqnO1RAAiRpqs+zedNdOm6ol/CdO2Ykqcl0qsXL76DsgW/nlljLnFbZGvUxhZMqW
+IUBsnbEN2WstLwnr0bXB4s3NO/t8eCp5tHABJmT2P3SqibOZc99kIK85eNofV8bB
+Qqmdry8w+qHhqJE525egkFp8ZATZOG7OTUk7F7M1snDiIj2pVXZuMDkzuVoMKHoS
+MJm8SPzN/QJoT6VwxatoMzqGCPlYJzK+j3foaXmkIymqzsFxDSIG1D2aHmD/0SH3
+Esch93dbKvukyCQjlUcBwvtg+ZLTrLyxNJKFjerG/CBuUVDFugquIrYNCYk7Ro6e
+hjZ5Vp+wIfDSmZ/JIafGbSU4M9NMbXozmaGzOAIK/n9Mhwv0pQ3ffl7GV4UJVV4V
+01Fx2uzbb9/eMNxI8NRjVX9bObdaZbS41OoEYQGjrPtEzQjuP1TpROqk67yd41BJ
+392DfOFSqkERdouQ/gNFNQU+j5zVYTtNjyajmK23LaazX9bjLd7O/hl8eKcqycYV
+FudBFG82XQABFQBeCF5Cixs+PLqqHdaIPWT6UEZ7nmL5CvrsQjX8Od9yx5P++iRu
+uT4WFJ96cjzDNOpayL9etFFRE08PSESmGWUBRHwB5NXwYiw/y56DTUBLM85M0VfU
+e+GbbtNoKIU+kwHwqmnseD+EFqornEL2Ku4/rIWZx8++PWSaW7A=
+=enbQ
 -----END PGP SIGNATURE-----
 
---a4xw76ncptrpu5hy--
+--dyzxlpkfjitz5k2u--
