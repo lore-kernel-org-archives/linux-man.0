@@ -1,91 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797603580;
-	b=f++ZQI6wyhcWNvE5FUJ5Rev926wBYuYDC67+YODqq3IRf4Dez8E5vcPZSlVreAASm2Ic
-	 4g0Of0XXE5Ivn7wRbAINEVtHZJXpxSNXr5OT8sXeiFeKg/SAzyYIM2XeB/i71FP/Tr5Jy
-	 syJhHlIAFY8vVFT1AHm2NbD/9r+/bPCHYjIz7px///l54b5EYLZH8XMDwAQjSlsubNI67
-	 Sh9R/obFxt6i2iZfYc1ojHyHuDo9h09i5oBnCud+eiLVzPs3IkTitbj4RVcW5hIaC4YNe
-	 8gKaO0UgsIbgWvKauzYQkt/C4iEe+LV8cgVOHrl5yRZVFGYsJ0Gi29JBqif2AMiV6pA==
+	t=1797627434;
+	b=mi+fkxAfTG6nc4Wd7Ld7weL6Q/zVLKuYMi3vZlD6t6Xzw4HMIQCK3Oqh7ZuadmiXWx/S
+	 eoyiLcoVOWXLeKizUU06G9QVZOwuK3H7D6uO8NCzocPUUrAUXnLMw8mr/p/pcBknXDeGw
+	 klIZMTAJ2yytI6JX/4qqQTXhIGAu6i/GBh0NdsLsOizc6sssQ3DpOVym3LYRz4YI/Qyec
+	 NByQZb6KCX3Cj5LGTxzyyDWNwFaOQmxuT66aCkQAW5r5EqOhXQiFfEGHTIKfok9uybgq5
+	 jC5FBD0bQDzqpXsrxYBXysPQW/y/rWfAQy3Fy3TYAyLqvB+Bi1X2qzvXntdyftOkcpw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797603580;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=Ua3Mo3XCq+vtE6FvFNqNRUNsRGw9TOVLu+F92Aol7F4=;
-	b=37MlcaXr8Kk6TUwq3Zunt8+BJOrXCDIBTOc5TKhokDaOzDbxat/lRetgVffKE2qVfh5R
-	 Df4WNtuQm4mYE16cQhFUQtXu0IxzYquSUP/ZCLdiA7NpTw116+cTbUMs2HIgVpAKWlbB4
-	 VDInCtQYV4bJpJLwjflxqOUgx+Ua1rZyjnw3oNRn2z3md19MwpyDUgfK5wkz5/d4tvTpT
-	 VM51zkQ2uCgnXOiECJQX4eXTvX9+xvlRNLcRXXxdHE5mRErDsLldLCH7MqMtZZXC740yG
-	 UWD/U0xWy0J8Nr06a2mDw7Pi8eR0OgfxqzXydHm99aGMmnPfwElFAEPr4ADVPbuQKlw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797627434;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=xLGaJtL7KGeUQVCPIzHLW9GTq5TseUKaeM5ZvgWmKVs=;
+	b=kiXhpan1oOgO/UVcQFENA+MXpvNjk8pzFKCrXXE+KYKGN0AG/RSqz9qQNkVqFVQnNHMP
+	 tKmiYebETR/urOSpN8oKcwF71cDhGn5xFmvHMaWv7wm4Qdzm+wR1PB2/XOYFZd+lfGrfh
+	 t5JXQrEbVzD9Dw1MUc2+4eYJqklMNjS/8Tw5tiDgIS+eocRilbAN64oGiFn0z7s81/3UQ
+	 98sM60eaFylDZhpoCBC1c2RNs04rjtoWtbauPMeewTnmAaLmDe4M0NY2JOHDHHDZ9TfID
+	 9ylWCHE6Kr0qdGOmwrc1gyBJgbQmftEulVAMnb+n+wkC6dXU4afiqWyQAMcx0z5X/1g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XOx3xvTi;
-	arc=none smtp.remote-ip=74.125.224.46
-Received: from mail-yx1-f46.google.com (mail-yx1-f46.google.com [74.125.224.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UUHDQR1a;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12C34606A32D
-	for <linux-man@vger.kernel.org>; Fri, 18 Dec 2026 14:19:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 12C34606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA0B4606A32F
+	for <linux-man@vger.kernel.org>; Fri, 18 Dec 2026 20:57:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XOx3xvTi
-Received: by mail-yx1-f46.google.com with SMTP id 956f58d0204a3-680c3a138dcso1384855d50.3
-        for <linux-man@vger.kernel.org>; Fri, 18 Dec 2026 06:19:38 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797603578; x=1798208378; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Ua3Mo3XCq+vtE6FvFNqNRUNsRGw9TOVLu+F92Aol7F4=;
-        b=XOx3xvTi9kZo5e1i+zboX1W6RzFc4RQGwLskmgIlfMib7pruMx/YwjMeurTuPWYbmV
-         q7nDSnp10JexKNtbVvHoUSTf+26UPo7IUBa/WW8fXt9TfN1oQ/xJFDGDJ2lDhgGyqsJI
-         089fMuDoEsAzomoW/TAvMbj5NXZTtSiW5ibtnTV8Qf9Q1O/4sBEp3bs7kgIRoxIrgLbo
-         E5AlPAw+C9DH5RE61dqitF50mmw7Ep4qzmIgnkGeWfgpD4pu+FPcyo3ZdP0VnXSmrwgw
-         cPoPlTqPagknh1ankdfI62BNpdSLKhWLOtc+DPqKaRQapld06Pe0YUIV9eif86hiTcVI
-         FJMw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797603578; x=1798208378;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Ua3Mo3XCq+vtE6FvFNqNRUNsRGw9TOVLu+F92Aol7F4=;
-        b=q+kkT6Z0sLO4pJoSgPobPaOohhGrzJ1BZmfe411mATCtRQdQmbz8G65blR/IR8nZ4a
-         t55Cx5wvCwvf/pNDqDHZJat1do0U3agN+iS0Jebkk4RlpQRCUuXW04F1N5hhmG9nIU1B
-         Goj6ag3YKqMlqx4/0JoWdNwLzhPrNQvKgw86ZKo3VU5cCzYh/fpEz0OsEhEhiGaVhRv7
-         thZkumYLjAECTdbdG72IJkU7cP+BvuwOJcW47n3R1LYjMlO1kb4LLTFDeBL3iu0tQm+B
-         JEVB7m5iM7c6xwqlILxOSqOUNqmunXrcwLw/O1cnce/uObcNH530BSeF78mUemEGxEeL
-         FcoQ==
-X-Gm-Message-State: AB4q+uGqFrZ4Lh49UUwT8/eBk0sUXKDufxaOz4KIoR0nsGoY/iii5v3z
-	mqN7DPtyzIk2rOQIBbiaKsUAqTw1KPc81KwCNqiCGvwxKoLpXCwHtHWzsJOFqA==
-X-Gm-Gg: AZFdTZfmKMHJQ6ps/WdTMp5kHPHN7urktVAKUHxOqB+wUct6XC8pX5Afhoi2jmk2/Z3
-	wbaapDBlKav2/j333B0uiniZ0RmaTWhjYj4i3XMBIJWlSov4Dnz5a4JL55T8ZY8aji1TiK5fSs5
-	gi1j6Mf2DzrnXNOweWy9coinBRseNmxBvUPa3TLlgzAgG5o0Kk79ZOaprD92zKajYQsxag23LWc
-	m6FDMYjAyNG79it29CRouNXzlHdZWR2Q2LmrVPPpbp+LYGpeaFhpKmaxR6dNQ0EoSIp6hRMhCaH
-	kk7Ry6pIBsL8I/hzvm1A3GaREYt5+awg4P7u5gBliWVZBmOH1Afdce11GpB9OXwd3qukdDqCqOo
-	D9nGdgqwjnBBJM0PgY/b28iCRnN1fP1AfPXUmkF/5Z48OkLj7Da1rndfDcmXL3qKP6Aka2VtUGf
-	a1INevate/LUKDfra6L586gBBqDAQcXM3N7eTpyUp3aRjipFIwgeM9tLJHFrZ1dqYmYC8GxA9WQ
-	9YJhxAOnoCx77TMWzqxripBfvBsN9uDoClDmdIFU0Jpm9OFlZh05rgqA7m9FBdSxx/NnEtX1Y0s
-	oZzq4UYXBHPx2k4+Ky3whUcRZmW96DFd/SPhk2o=
-X-Received: by 2002:a05:690e:14c5:b0:680:5a73:a17f with SMTP id 956f58d0204a3-680cf8887fbmr932230d50.26.1797603577975;
-        Fri, 18 Dec 2026 06:19:37 -0800 (PST)
-Received: from illithid ([2600:1702:7cd0:e980::48])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b7c5bd9b1bsm34929397b3.43.2026.12.18.06.19.36
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 06:19:37 -0800 (PST)
-Date: Fri, 18 Dec 2026 08:19:35 -0600
-From: "G. Branden Robinson" <g.branden.robinson@gmail.com>
-To: Alejandro Colomar <alx+linux-man@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UUHDQR1a
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0B8F51F000DA;
+	Fri, 18 Dec 2026 20:57:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797627433;
+	bh=xLGaJtL7KGeUQVCPIzHLW9GTq5TseUKaeM5ZvgWmKVs=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=UUHDQR1aqz2NA/afv19WOgHqg+oOY6nLmoNNRiIOp7OS/RuqN/W3eebqFQFpl7O2y
+	 41stnxq5jB9Qqf2J940hZyRBiQryeRUPti9FpgTbhTiEdTQQV9FsqH4nfkghJdoief
+	 q6unMxl8T4dRAwA60vaOFEcgGOGnfBza+ysjUrD9UrAwoqc9YNuO1nOiaZ4tncWcPK
+	 /BVeDkWuQvcyQgD5pDE8caXTBCSb7ygfdpVR8WxTsinhZO9TvKfPppTaNqOD/vqu5L
+	 cHK0wI9hpVYJlbca10Z3gQkFud/MoYBoBUrejeBZPMwhDSHip16sIWnmfuRPIuKHS7
+	 WyqAxfxD+Fvrg==
+Date: Fri, 18 Dec 2026 21:57:10 +0100
+From: Alejandro Colomar <alx+linux-man@kernel.org>
+To: "G. Branden Robinson" <g.branden.robinson@gmail.com>
 Cc: linux-man@vger.kernel.org
 Subject: Re: "MR.sed" migration kit
-Message-ID: <20261218141935.pf4dloz5a6utd5pj@illithid>
+Message-ID: <ayWbxdwVCtnYixUE@devuan>
 References: <20261218131443.nff3x3xsu4hjmvrq@illithid>
  <ayU0Z6EHwNgOxOq7@devuan>
+ <20261218141935.pf4dloz5a6utd5pj@illithid>
 X-Mailing-List: linux-man@vger.kernel.org
 List-Id: <linux-man.vger.kernel.org>
 List-Post: <mailto:linux-man@vger.kernel.org>
@@ -95,136 +57,181 @@ List-Unsubscribe: <mailto:linux-man+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-man+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha256;
-	protocol="application/pgp-signature"; boundary="yd4gltmqjgabrvjw"
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="rxgo3epeyy3paqj2"
 Content-Disposition: inline
-In-Reply-To: <ayU0Z6EHwNgOxOq7@devuan>
+In-Reply-To: <20261218141935.pf4dloz5a6utd5pj@illithid>
 
 
---yd4gltmqjgabrvjw
-Content-Type: text/plain; protected-headers=v1; charset=us-ascii
+--rxgo3epeyy3paqj2
+Content-Type: text/plain; protected-headers=v1; charset=utf-8
 Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
+From: Alejandro Colomar <alx+linux-man@kernel.org>
+To: "G. Branden Robinson" <g.branden.robinson@gmail.com>
+Cc: linux-man@vger.kernel.org
 Subject: Re: "MR.sed" migration kit
+Message-ID: <ayWbxdwVCtnYixUE@devuan>
+References: <20261218131443.nff3x3xsu4hjmvrq@illithid>
+ <ayU0Z6EHwNgOxOq7@devuan>
+ <20261218141935.pf4dloz5a6utd5pj@illithid>
 MIME-Version: 1.0
+In-Reply-To: <20261218141935.pf4dloz5a6utd5pj@illithid>
 
-Hi Alex,
+Hi Branden,
 
-At 2026-12-18T14:33:43+0100, Alejandro Colomar wrote:
-> I have some doubts about the scripts.  For example, let's look at the
-> first one:
+> Date: 2026-12-18 08:19:35-0600
+> From: "G. Branden Robinson" <g.branden.robinson@gmail.com>
+>
+> Hi Alex,
 >=20
-> 	#!/bin/sh
+> At 2026-12-18T14:33:43+0100, Alejandro Colomar wrote:
+> > I have some doubts about the scripts.  For example, let's look at the
+> > first one:
+> >=20
+> > 	#!/bin/sh
+> >=20
+> > 	# xref lacks suffix, page lacks tables
+> >=20
+> > 	render=3D"nroff -d AD=3Dl -r HY=3D0 -man -P -cbou"
+> > 	pages=3D$(git grep -EL '^\.(TS|so)' man/man* \
+> >=20
+> > Why include .so pages?  They should be unaffected, right?
 >=20
-> 	# xref lacks suffix, page lacks tables
+> I'm not _including_ them, but _excluding_ them (from transformation).
+
+Ouch; I misread!  :)
+
+BTW, what is .TS?  At first, I thought I had read .TH, which is why
+I thought you were including .so pages in the same category as .TH
+pages.
+
+	alx@devuan:~$ man groff_man | grep '\.TS'
+	alx@devuan:~$ man groff_mdoc 2>/dev/null | grep '\.TS'
+	alx@devuan:~$=20
+
+[...]
+
+> > 	$render $pages > before.txt
+> > 	pre=3D$(cksum < before.txt)
+> > 	sed -Ei 's/^(\.\\["&] ?)?\.BR ([[:alpha:]_][[:graph:]]+) \(([[:digit:]=
+][[:alnum:]]*)\)$/\1.MR \2 \3/' $pages
+> > 	$render $pages > after.txt
+> > 	post=3D$(cksum < after.txt)
+> >=20
+> > 	if [ "$pre" !=3D "$post" ]
+> >=20
+> > You could try diffman-git(1).
 >=20
-> 	render=3D"nroff -d AD=3Dl -r HY=3D0 -man -P -cbou"
-> 	pages=3D$(git grep -EL '^\.(TS|so)' man/man* \
+> Being the groff maintainer, my instinct is to eat from my own bowl of
+> dog food...
+
+:-)
+
+> > render=3D"nroff -d AD=3Dl -r HY=3D0 -man -P -cbou"
 >=20
-> Why include .so pages?  They should be unaffected, right?
-
-I'm not _including_ them, but _excluding_ them (from transformation).
-
-grep(1):
-     -L, --files-without-match
-            Suppress normal output; instead print the name of each input
-            file from which no output would normally have been printed.
-
-The sed scripts take measurable time to run, there are 6 of them, and so
-I saw no point in repeatedly opening and reading a bunch of files that
-would be handled nilpotently.
-
-Excluding `.so` pages cuts the number of files the scripts process in
-about half.
-
-$ find man/man* -type f|wc -l
-3158
-$ git grep -L '^\.so' man/man* | wc -l
-1567
-
-> 	$render $pages > before.txt
-> 	pre=3D$(cksum < before.txt)
-> 	sed -Ei 's/^(\.\\["&] ?)?\.BR ([[:alpha:]_][[:graph:]]+) \(([[:digit:]][=
-[:alnum:]]*)\)$/\1.MR \2 \3/' $pages
-> 	$render $pages > after.txt
-> 	post=3D$(cksum < after.txt)
+> ...thus.
 >=20
-> 	if [ "$pre" !=3D "$post" ]
+> > $ MAN_KEEP_FORMATTING=3D. MANROFFOPT=3D'-d AD=3Dl -r HY=3D0' diffman-gi=
+t;
+> > should do something like this, I think.
+> > It would simplify the scripts very much.
 >=20
-> You could try diffman-git(1).
+> Not all _that_ much.  They'd then need to update the $PATH to find these
+> custom tools.
 
-Being the groff maintainer, my instinct is to eat from my own bowl of
-dog food...
+I was hoping you'd have it in your system.  I guess you're still on
+Debian stable, which doesn't have it yet, but you can install it with
+'make -R install-bin', which will put it under ${DESTDIR}${exec_prefix},
+which is /usr/local/bin/ by default.
 
-> render=3D"nroff -d AD=3Dl -r HY=3D0 -man -P -cbou"
+After that, it should run just fine.
 
-=2E..thus.
-
-> $ MAN_KEEP_FORMATTING=3D. MANROFFOPT=3D'-d AD=3Dl -r HY=3D0' diffman-git;
-> should do something like this, I think.
-> It would simplify the scripts very much.
-
-Not all _that_ much.  They'd then need to update the $PATH to find these
-custom tools.
-
-$ find -name 'diffman-git'
-=2E/src/bin/diffman-git
-$ ./src/bin/diffman-git
-=2E/src/bin/diffman-git: line 86: sortman: command not found
-
-> 	then
-> 	    echo page content changed: >&2
-> 	    diff -u before.txt after.txt
-> 	    exit 1
-> 	fi
 >=20
-> 	rm before.txt after.txt
+> $ find -name 'diffman-git'
+> ./src/bin/diffman-git
+> $ ./src/bin/diffman-git
+> ./src/bin/diffman-git: line 86: sortman: command not found
 
-Since the scripts seem to now work, here's something simpler than both.
+sortman(1) will also be installed by 'make -R install-bin'.
 
-cmp "$pre" "$post" || exit 1
+>=20
+> > 	then
+> > 	    echo page content changed: >&2
+> > 	    diff -u before.txt after.txt
+> > 	    exit 1
+> > 	fi
+> >=20
+> > 	rm before.txt after.txt
+>=20
+> Since the scripts seem to now work, here's something simpler than both.
+>=20
+> cmp "$pre" "$post" || exit 1
 
-> > I aimed for minimal cleverness in the scripting; the sed(1) scripts
-> > that do the work are (occasionally) clever enough on their own.
-> > They're simpler overall, I think, than the ones I submitted to you
-> > back in 2023 or 2024 or whenever it was.  It finally occurred to me
-> > that I could eliminate the use of labels and reduce the use of brace
-> > enclosures by doing some matches to filter out lines not of
-> > interest, branching to the end of the sed script when matching them.
-> > (That's what sed's "b" command does when not given a label
-> > argument.)
+diff(1) also returns a similar exit status:
 
-Correction: I ended up with labels anyway in scripts 5 and 6.  Those
-were the hardest to craft.
+	$ MANWIDTH=3D64 man diff | grep Exit
+	     standard input.  Exit status is 0 if inputs are the  same,
 
-How about I send you a revised archive with the following changes:
+cmp(1) seems meant to compare binary files, so I'd use diff(1) directly.
 
-1.  Change go.sh to use the `cmp` method of difference detection.
-2.  Change go.sh to pass an `--author` option to `git`.
+> > > I aimed for minimal cleverness in the scripting; the sed(1) scripts
+> > > that do the work are (occasionally) clever enough on their own.
+> > > They're simpler overall, I think, than the ones I submitted to you
+> > > back in 2023 or 2024 or whenever it was.  It finally occurred to me
+> > > that I could eliminate the use of labels and reduce the use of brace
+> > > enclosures by doing some matches to filter out lines not of
+> > > interest, branching to the end of the sed script when matching them.
+> > > (That's what sed's "b" command does when not given a label
+> > > argument.)
+>=20
+> Correction: I ended up with labels anyway in scripts 5 and 6.  Those
+> were the hardest to craft.
+>=20
+> How about I send you a revised archive with the following changes:
+>=20
+> 1.  Change go.sh to use the `cmp` method of difference detection.
 
-Is there more that you'd like to see?
+I'd prefer diff(1).
 
-Regards,
-Branden
+> 2.  Change go.sh to pass an `--author` option to `git`.
+>=20
+> Is there more that you'd like to see?
 
---yd4gltmqjgabrvjw
+I'd like to see a change using diffman-git(1), assuming it to be
+installed in the system.  But I won't insist too much.  :)
+
+
+Have a lovely night!
+Alex
+
+>=20
+> Regards,
+> Branden
+
+
+
+--=20
+<https://www.alejandro-colomar.es>
+
+--rxgo3epeyy3paqj2
 Content-Type: application/pgp-signature; name="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iQIzBAABCAAdFiEEh3PWHWjjDgcrENwa0Z6cfXEmbc4FAmslQPAACgkQ0Z6cfXEm
-bc4iKg//VgTnaQiVacbpanmTO9DBsw8pWCcXwmu7hDN0xJXhqsPC4LsBEJ8VAk1P
-EZaJx0+7EpLP0hItn+y3XPfy0n2qe0qoxqdAo1pPAFjAauvh0fHZOBP0clyn5U3f
-86n8HK0hofzl5Z5AP6qBGVzan97c/ybH6jehwMcXh6mFIBxVnqsBsAmISbExgr9b
-SX59RBo81lhcWpHsjQw3tfZAap11xmugl1ymySTWU8nrlsHlywL7d1qzdVWwaWPr
-O8FEc39VhfGASp0pBZsyX1lHrasdzA5Q1DLNPOROsaUt3kL5/w57gP+NLkHDxd9n
-svgHFOnVgGzrSWXVXe2EQXPid0wtxPm5xaKyJ0kGJqtnHNQlmSCyrFxfF05GF6q0
-+c7FplAKfTda2yVXND2E7lTsJkSJszcyywLOyW0VR9PGH0dgISuUZrHUKJkH/7M5
-aIbvkZHDdya5gPNBZwuV+apnuUwDlMLRuvBmyEvlhDxQYh8O7yKboCtrfqKE2QV+
-ljjH5Ec+8wA0/bGSbE2Ylk66qF59Z7HfFzxzBgIpx67DcyJDogqcAi1DY15+r2oR
-8bOM5addr62XrorLW8krMymbKkCOKnKcPE400ZTmjsRvs4RgCdZS+67WfXdPbp/e
-H54h9DLcM+jps4DGdGc7f6wXxqTBECa9h/o9lMxPxsCgZpSuWmg=
-=va0x
+iQIzBAABCgAdFiEES7Jt9u9GbmlWADAi64mZXMKQwqkFAmslniAACgkQ64mZXMKQ
+wqk67RAAtaUrueKHcRgBKxEDkCN3lRP8RrX4lGRCOD4DeojFe3NsXVCN8uEuPpm4
+dRCZuBd66zfxyCtRk7VEsry5htpNN2xlHYlUYnen9vfPgX6T3DS+Ve7kmTennk6j
+9RFaQoLZVTjYbC+3TTs0PKuuqs35zUIAEgj/qNKrb4ubW9zyv2s3KFcPr+8nUQ3I
+kQCwymsn/FdeNWQhLsJeB7kIKt5VHRQBwP7JkF5o/+RpUQupI/aGRY+sLs88Gevd
+zxRyiO/6WRWMZJ3Q1TTto8P8dhDDgZRLfPs+WxKVsO9QCNjXXgYUBoCHdlERdw+q
+1DF/FDwIsX/0YnL6q8yLhEkcbabuymMt4JD3iqvi8xWl/CZ4eHEosIfnfOv6B1Pk
+AycTpF7BnpWFrrfdIbkhEZcUa0/n92bAPNoOn19h+Jdq43oO+PtNYFDBlr75onkP
+9PyXrr4VtewgOOGIjC8OBNvDih3q2z1WJNAoNESDTEiF5Jk97pQjRvkINTcjI/b7
+z48FXRLxogr6Hxf1nsdhNPPeP41QgloV6MsBejCUuuDMYOJf48R2ufc4nB4bp+WN
+aYQxuQuLSlPDzL5xAq+ZP1YZgSVFHTPjlKJD4tL8C7LfrHXbkC7pdXQXbS7KPtbN
+7BXfR4plwMXrbsOEKeAklngi66n+kZnq7Op7YJP0dY8YZ7z2ebw=
+=VyFQ
 -----END PGP SIGNATURE-----
 
---yd4gltmqjgabrvjw--
+--rxgo3epeyy3paqj2--
