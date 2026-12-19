@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797711874;
-	b=hS4YnU+I8UjZA2ObZtD8KW91HDJd9nM2pkHtLESPIlmxNN4ndKErLj0iDzkQuSLKVSAO
-	 KawTvlataMPfcHLLP+VcsQXXZ5J4Lkw5iy+cnLfUe9okv5oCVPztlXRQr0/Jf3fEsoqNn
-	 Y2h05vJfMJddePm7D9eQ78ofhJnvWMHEvaouWFXSyfTFHb/ZJmBDdGAAoLbWsABu51tKT
-	 m0O9bN4SOPvjvmwCOolbby/gFFGU13rjkZ8veISiuCULwK6ZK5Oxcd6IF6xLDDi0qjwyT
-	 lpHB6oNGzgT8oYYf3P/Dgrht1Aompk/C7lXt/nsdr7o5Ga+m1Tri7DIjkEYhv/eL1gw==
+	t=1797712133;
+	b=K0P0NKOFmGygqgoZyL+JTUBNYANn5aY+g7qbkngh0B45+fzrADKSvxXA7xmRdL4YEY49
+	 ujEEhIIwQrMOdrKNYzkfKh5vL8gzawwAZzN7FrzHpRnx7HrpZO9MG7e1N0XYHWhbG5CHc
+	 0xwpKesAhmbCLCKf1SlSvKbaTeT1VQktDGL84+qw+rRMXRXb8Q5sj7KLepdw1SFR2MgAt
+	 NXCsxokxbb/Q5lk+j1vsCP1u7U5DI0gmKr6iUs0zK5OQkZUC8LFlaseOaHY0uZE/nv28Z
+	 8nvyQvfli8BR1+Hl3pcmvL/A/tBa6QnN38tHm72V4sEc/acaCBgFGVUtGtvVtX3y2BQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797711874;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797712133;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Y0XljYouAd7IXSDl0ygzsYLvgDfSHKKecr9Myyjl+D0=;
-	b=dY4lyJbJIeg6fjHIBxUzjhugBRz1cLa/m7IfQeq7rzuj9A8U5iDjNKPTQGlfisDDkFrT
-	 v5QB9KXPbEHep8JIhId2bVy9q4jkFGeE7jXZwZXRR/af73D44iBGe+s8csQ/MvehM2hcG
-	 H8Yt0/kGMo7Hv900jfpfQrxqInxUXpysmiO3j5xvSCHo1lv3BrKpTvkr75dBOicI1lvBI
-	 erF6aI5l2Ps3QQpwZvo9BXeZce5tOgf3SF8n3FpqZ4LgvxrekGssSnz4eUiZVeiSAcKnK
-	 agWCh4c6jZhmgx1Zys4ahgsrJ8wOsT8xQ/rN6IRcfM6cLvTgaaDcErVi74cFtgm8UgA==
+	bh=k0ik+Qru/2UDT37wpXn7g1TrPtfadCvvAXUAX6DOzto=;
+	b=mG/AcBAvRx2C5Ns3+u2PMHQo/oMgq6XqvjtDsCNhQSTBN8v2T88E1Mi81C/BBofAnoIt
+	 1KPpCuNey7hk52HzWhu8E2lB53Y5Ndu5hyMN1/jPcuGuH5FBxlbwOdWUJo+KeN0moJenl
+	 duuyXmbQkai/sa48SRTO0/gFSpCmSS9uL6Sp0njSNyHZVj+eStak6Nddq840RX2iQpaMn
+	 7ib/ziXsZtclj93sdp3zwi+ljwlxKQ/666jzwCqp/Stvu4F5t5xX9a431+jr+lZ0xIzX/
+	 y5PGMX7UtnvnQsbLEtyVyaY3cOfBawtEvxO058G4QOSyT8LwCZFeQLcHQZzyHl+ehEQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gi9OO3ix;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d6OryBfR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4506C606A32F
-	for <linux-man@vger.kernel.org>; Sat, 19 Dec 2026 20:24:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1C1F606A32F
+	for <linux-man@vger.kernel.org>; Sat, 19 Dec 2026 20:28:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gi9OO3ix
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ECAD81F000D9;
-	Sat, 19 Dec 2026 20:24:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d6OryBfR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 56EEC1F000D9;
+	Sat, 19 Dec 2026 20:28:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797711874;
-	bh=Y0XljYouAd7IXSDl0ygzsYLvgDfSHKKecr9Myyjl+D0=;
+	s=k20260515; t=1797712133;
+	bh=k0ik+Qru/2UDT37wpXn7g1TrPtfadCvvAXUAX6DOzto=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Gi9OO3ixNDVzh3ppdD2RR4/+j4QdubxrDbMqCsem0zNLPZXZCnttz2+wq+TJZS2B8
-	 1n23BtVskJGzxOxmlQIRzDNk0xAEDeK23QAw26loTKsslDX1sLW/YkVrkvkKBCPAg+
-	 RzkZuIh+4vkt8x7wfaW1Potl4tX6CvnR4rYCtiVSVMnSYn2jIlIkn5Gp8UL+7ipHdh
-	 DnnP5XV3nmuIF3POJoz/zeKb3pdyHrQOaG46dM/BxEh2+jgKTtxv73KSUY7wkHKGNJ
-	 ZA+BO5TO/yNH9W5EJQFfDXslKnap4W/0qQ5WQhQOx4w2D9TyZxPMc+bhVSvmOrmPAX
-	 Fa+r7gSGPW11w==
-Date: Sat, 19 Dec 2026 21:24:30 +0100
+	b=d6OryBfR4chkmTn7vfCoMxitmY4xiA7fU6D38r4I//AvalcFlKXgezUdcCMwZbxfh
+	 g1y23I7T8HdagaczDaCwJRJsSCPEGDT+4powpeJkiqqxTfDoL+I/4dqRnY9MfYP0vY
+	 Pc9JuNwTxgxYO4N2unFVbeYWFHYSTh1SIGpntdeiDTHdv59/q41ANYV4bGiBFAWjXJ
+	 nc8rpjNHcSzvXnYmIuUMJ7m0r+BRe35jWehvGhKMBw+/2qXt/cShwAK895oGUo8FPl
+	 uqXurAwfbYXurTP1RmcwIu+3iB5pc579zYxQ0QPhfXVDuu1Ho2DzK4oXCP1ddhnaxa
+	 fA5R8JsdTP/0Q==
+Date: Sat, 19 Dec 2026 21:28:48 +0100
 From: Alejandro Colomar <alx+linux-man@kernel.org>
 To: Helge Kreutzmann <debian@helgefjell.de>
 Cc: alx@kernel.org, mario.blaettermann@gmail.com, 
 	linux-man@vger.kernel.org
-Subject: Re: Issue in man page fmod.3
-Message-ID: <aybn8D8cMrODPr8y@devuan>
-References: <awricdBNlfG3QpgX@meinfjell.helgefjelltest.de>
+Subject: Re: Issue in man page fclose.3
+Message-ID: <ayboiqHZRRo05bFu@devuan>
+References: <awricU6E_acJaqio@meinfjell.helgefjelltest.de>
 X-Mailing-List: linux-man@vger.kernel.org
 List-Id: <linux-man.vger.kernel.org>
 List-Post: <mailto:linux-man@vger.kernel.org>
@@ -57,12 +57,12 @@ List-Owner: <mailto:linux-man+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="5pnnqwhr6blswffp"
+	protocol="application/pgp-signature"; boundary="zlfyqfnjcjmqetjv"
 Content-Disposition: inline
-In-Reply-To: <awricdBNlfG3QpgX@meinfjell.helgefjelltest.de>
+In-Reply-To: <awricU6E_acJaqio@meinfjell.helgefjelltest.de>
 
 
---5pnnqwhr6blswffp
+--zlfyqfnjcjmqetjv
 Content-Type: text/plain; protected-headers=v1; charset=utf-8
 Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
@@ -70,55 +70,84 @@ From: Alejandro Colomar <alx+linux-man@kernel.org>
 To: Helge Kreutzmann <debian@helgefjell.de>
 Cc: alx@kernel.org, mario.blaettermann@gmail.com, 
 	linux-man@vger.kernel.org
-Subject: Re: Issue in man page fmod.3
-Message-ID: <aybn8D8cMrODPr8y@devuan>
-References: <awricdBNlfG3QpgX@meinfjell.helgefjelltest.de>
+Subject: Re: Issue in man page fclose.3
+Message-ID: <ayboiqHZRRo05bFu@devuan>
+References: <awricU6E_acJaqio@meinfjell.helgefjelltest.de>
 MIME-Version: 1.0
-In-Reply-To: <awricdBNlfG3QpgX@meinfjell.helgefjelltest.de>
+In-Reply-To: <awricU6E_acJaqio@meinfjell.helgefjelltest.de>
+
+Hi Helge,
 
 > Date: 2026-11-28 14:17:21+0000
 > From: Helge Kreutzmann <debian@helgefjell.de>
 >
 > Without further ado, the following was found:
 >=20
-> Issue:    372/360=3D1.xxxx =3D> n=3D1 and thus as result 372-1*360=3D12 W=
-hy is this 348? Running this in a minimalistic c programm confirms the resu=
-lt to be 12
+> Issue:    behaviour =E2=86=92 behavior  (according man-pages(7) american =
+English is used)
 
-Already fixed in
-346bb648cc96 (2024-07-09; "fmod.3: EXAMPLES: Fix calculation").
+That page is generated from the Linux kernel source code.
+
+	$ cat CONTRIBUTING.d/external_pages;
+	Name
+	       External pages - pages imported or generated from other projects
+
+	Description
+	       A few pages come from external sources.  Fixes to the pages
+	       should really go to the upstream source.
+
+	       tzfile(5), tzselect(8), zdump(8), and zic(8) come from the tz
+	       project <https://www.iana.org/time-zones>.
+
+	       bpf-helpers(7) is autogenerated from the Linux kernel sources
+	       using scripts.  See man-pages commits 53666f6c3 and 19c7f7839 for
+	       details.
+
+	See also
+	       CONTRIBUTING
+	       CONTRIBUTING.d/*
+
+And the Linux kernel seems quite inconsistent in that, so I don't think
+we can fix this easily.  I could send them a patch for that specific
+occurence...
+
+	alx@devuan:~/src/linux/linux/master$ git grep -i behavior | wc -l;
+	4311
+	alx@devuan:~/src/linux/linux/master$ git grep -i behaviour | wc -l;
+	1897
 
 
 Cheers,
 Alex
 
->=20
-> "The call I<fmod(372, 360)> returns 348."
->=20
-> msgstr "Der Aufruf I<fmod(372, 360)> liefert 348 zur=C3=BCck."
+> "The behaviour of B<fclose>()  is undefined if the I<stream> parameter is=
+ an "
+> "illegal pointer, or is a descriptor already passed to a previous invocat=
+ion "
+> "of B<fclose>()."
 >=20
 
 --=20
 <https://www.alejandro-colomar.es>
 
---5pnnqwhr6blswffp
+--zlfyqfnjcjmqetjv
 Content-Type: application/pgp-signature; name="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iQIzBAABCgAdFiEES7Jt9u9GbmlWADAi64mZXMKQwqkFAmsm5/4ACgkQ64mZXMKQ
-wqns8Q/+MlOi1Nn96trp4WIFgOChuC0e2/jHJNPrWyPw6/AXKEIp/osda0TXAGtr
-tBlNgcYzWZdorz1orx+TMzIr8u+FmdE14A1CMuqZYmFmsQjOIKbaIq1QvUnwQ2dC
-SW+VdnOtn2cFZaQCOfAHImhazHswaG5OlCFXGPFzzzx/p0oNKYzVW8VJMRsZRRcR
-cIym9Wp79kkcaXraFKtIcTrPmS3XmxDlKd2lOJ81OapT5n2D2AgXrnnP2AKVVGhZ
-7GVJBrNWxqhpBblm6pJZDirA7tuihq6s7XVmhJstH8uKqJ834H8IQTd750GhthQN
-67rwZDJqGULXxDccg5u+wRFmajzc/TnlsRnpUWOa/e/o73dB6NsmPw8eBSMo4YLZ
-rtQ03+mitWVJDGueZBHy+bYSQchhwhWcRL1ogl9S3AMgVzCxHjuyP3gl835bXpkV
-1z343W3A1hF2lOyfsl347p9ROijjYrN7fR7xonHR5OYpF/NddlZqcB/1nC4aaoVc
-yqi/HKTgg7MrpeMMRo730KNgrQFWDloiTP9JnNvyG64Me2S6DhN7Phqje7COi0yZ
-dcwdH/zDARwY2qPXu2wtUudQhmfrtCYHhWPB2xNmIzqOH+QkQ/QNWRPMDBjLM2gv
-thUwSDKFK830bAhfDTY0VzE0/cGVlmpkDLRzZCfu7Zg58SQBA8A=
-=d3Bs
+iQIzBAABCgAdFiEES7Jt9u9GbmlWADAi64mZXMKQwqkFAmsm6QAACgkQ64mZXMKQ
+wqlqhw/+PIf1V/Y2mYlDe1QwuR6NRgD+6rPa0kS+vP2TETYkK+G7mbUxP8aWHcOG
+9CejhJjvGYHzr1wTM2/mG/gVcOWlCmMFMVwpcGsc/5xs0/PkfhKFva4ybJyKBWfT
+ZWNOGD0jE+7DcVpaHzOuRRJN8P6oBUEmFaogScFgSjeoanr6oe7dCCWIfdjFX1CM
+8PCmPiIuwOMZGAuzg3nCPgCEJ/2RMj0j7ckJqJrULvkcBRABa2QQQ+haBlHMak7v
+VA4vh9jHzXePVBjZyXKXPnI3wTDA9PfaKugUeUi5doA0al5WgrlZObRkxZsOWvJ+
+EyzdoC6qznfYAhePaD6evgN+GUlChJPrchmKciGZ7Ot8QaVHv7W1grwboHXTfc/F
+su19N3PeXkq24r3GQ3PXhkhOLOBYaLW1g4yTD68CgyIPO8UqRw1pvRel5/ikOzxt
+JYRve43FACw39XzIhxZTuw6r1eTDAu4Y5LMCAzmHlzbhzjh5cJBgk8cxFDbNiBNt
+JeQAvZ5JfLFBLMmV8dP3Lo1+40PxfHYer4ohk49LSGcxW92RzCNAFpxhgnvkuhYN
+bMNa+qaC1Baun1/L6wS1GB5sB5V223HuHEhx+eYvlLJanzVRG3Lg3nc2IrMTywf+
+jj1viRmVQrX1abE2LB6ayzKzyg1xTz31Hnvy9fkecNF1ollffC8=
+=jUV7
 -----END PGP SIGNATURE-----
 
---5pnnqwhr6blswffp--
+--zlfyqfnjcjmqetjv--
