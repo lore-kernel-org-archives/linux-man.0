@@ -1,66 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=142.132.201.35
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797742806;
-	b=KeSc2zC1SorzL1/mdm2R/DnZfQhurD1KQbz5h6O/hSaxWANKIfCMYKZQeP6E8rd5qihf
-	 RKnkxorOZbgMWAltce+Nje9I9ezJIU0249+1ffJSWaXS7p2+RBB3vmlUlDC71P7K0LRl1
-	 /rmka7wRTY1cNb8g/X5trh7loKCM3I8BJkl/OcZfFV+rL23G0hNcopMMUknQTD5rCbUJS
-	 yRuZyQSsfnfRx2enU8pvtDd/qz8rWq0wXTk5t348E0YtqnhDKYx1953GQrMsEgxFtK1+t
-	 jdVBjoQWv859w0gDhSIwWFPlrOTm53CDdidwJdoqRvIAvsxf/tS3mHiZRzmpIpt4PuA==
+	t=1797743108;
+	b=G+N7WYxIrhHZeOomj9m43KRzMryK26ssYVunrYnmhgNPnuQMjYW/jCFQi/W+FXZYibMq
+	 drA/EP0AGUXkWJOw/95qjLDqO8WhrWO/1FSzHJEI9VNA4HCIMuzy7l2PYo95nq0LpzPKU
+	 mw+Sb0wbyq6bLAP8KfYUoOr4oNlVsn3Bwmznq/wuhHCVrYFU+XBKhAWqn1Y0VbnwuXBpp
+	 tqRvnlBPQKo9M8H5jjJg0TXBW6OJj7kZanBb1NFl0vYHpsaFNaOgoG2DgMq2Mf/IO2xWo
+	 4AoUT4GsM1nzvk8AjeU6JQqCmMpOPizGMMfxORbaqdZ79btphh9wRehJFyxZtt/FxAQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797742806;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797743108;
 	h=DMARC-Filter:DKIM-Signature:Original-Subject:Author:Original-Cc:
 	 Received:Date:From:To:Cc:Subject:Message-ID:References:Mime-Version:
 	 Content-Type:Content-Disposition:In-Reply-To:X-Public-Key-URL:
 	 X-homepage;
-	bh=GYHQM3N60gq/swtnev7NVjUkQQYAaV5L+dNDD3MocwI=;
-	b=XTj76AqVTEwUDb8zxD+/oueWucd4NPGL8XWaW0gn8cKaF4gn8jdSDr6BrFwdKPXIgHIw
-	 5ujQfMoeGATm/l8hzlE6DxudC4uKyp4JVQj1NPXkpyy5NQC67hA6e85Lzysq9ueLKiFza
-	 ATjorGhLGhKuHdqu/GAf2x3hNWXk6uKNNJEvBaodeqOPHZlyzS+Xrw2sqPyCy5G6+W4UH
-	 5eIN7MP7HYrX2MzCeztJcbuoGcEP1K5MIGob2+6ULLzZd3xMrLuOtlqqfxdcmJOR4iV8e
-	 GkszA6ZwbKIsmZ8NX9Uoi7i9ZNsj4NzXaazJB2le7D5jfS14FtgNVc7AJhghpvfJPxg==
+	bh=avyGDu25xnKx0aB+K6kuU959rJNjLKZOgn8jKg9y/QE=;
+	b=y+YV6jh1PHUZP3lIjq04l0loNyA40EcJW3slu3DdIuz8Ft3FQhehDZ3jtDvijGR4hzfI
+	 ivqL3w1zlwDD7sdgA7qZ+X+yDAbSJfPKkpaGW2zHTjW/XCaDjOfM6mvenm9K61in2o6Ux
+	 6sZx7fFjObWk9U67FtClMqbmHJr7x2KV8flGWZCKjfCjHVSo/bUqu29lyIH/fq0iVuTXk
+	 QNBpswydcCXfkCgk2urmI0xaht3oRwU2Fnb8QiA0dgO9Y1M6tkUTAJEyvUSxnBwrvkiSr
+	 2f0auCv5neUewQ4zp6nPgLnO7vxGgDqb02MN23vlkDJsyUXoaJzqCZnY6j5iwmIyorw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=helgefjell.de;
 	spf=pass smtp.mailfrom=helgefjell.de;
-	dkim=pass header.d=helgefjell.de header.i=@helgefjell.de header.a=rsa-sha256 header.s=selector.helgefjell header.b=WKZDQp+R;
+	dkim=pass header.d=helgefjell.de header.i=@helgefjell.de header.a=rsa-sha256 header.s=selector.helgefjell header.b=JNs7fPdw;
 	arc=none smtp.remote-ip=142.132.201.35
 Received: from mail.helgefjell.de (mail.helgefjell.de [142.132.201.35])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6893B606A325
-	for <linux-man@vger.kernel.org>; Sun, 20 Dec 2026 05:00:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6893B606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25570606A31A
+	for <linux-man@vger.kernel.org>; Sun, 20 Dec 2026 05:05:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 25570606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=helgefjell.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=helgefjell.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=helgefjell.de header.i=@helgefjell.de header.a=rsa-sha256 header.s=selector.helgefjell header.b=WKZDQp+R
+	dkim=pass (2048-bit key) header.d=helgefjell.de header.i=@helgefjell.de header.a=rsa-sha256 header.s=selector.helgefjell header.b=JNs7fPdw
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=helgefjell.de;
-	s=selector.helgefjell; t=1797742803;
-	bh=GYHQM3N60gq/swtnev7NVjUkQQYAaV5L+dNDD3MocwI=;
+	s=selector.helgefjell; t=1797743106;
+	bh=avyGDu25xnKx0aB+K6kuU959rJNjLKZOgn8jKg9y/QE=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=WKZDQp+RXv8ru5y3Y8ch3WJdKBb2sSGPlhBlQl13BYHOvFiOcyufQoRz2w5iKffLy
-	 te+Llo7wvuoq4EZjZBTqCD5nNQFO8SXS4qM+w7Dr6lBmMiKoA37S+VGvkq+poF5mf4
-	 xgIUbEGDdtpBp46Kcij/1q2201MouhFTuSWPpCGsBaI76IFXdphKS3VyKQsNxK7X8e
-	 3Hzfbdk6+pumN0aKR6W1QwvJ40dD036aTsLS5BFVuBlDd0uw9KSlGiTJSvlN6fdBmC
-	 ZTNs4lUg8u1NdopkeQVJTjNwmVyt3nR84WTvr+3S7VaJ23qHUnmvOJFL1f6dURq3YE
-	 OcrFypFwgKMeg==
-Original-Subject: Re: Issue in man page feature_test_macros.7
+	b=JNs7fPdwhcACUhCyLDh+yhye565YEQMR7c1G04W+l02skDOjid4hScy6T4uXdBrOP
+	 rsjopkFyQwWRZVX9dkwK2q6lJyqStjYgTAkAq3LVoWLr0USR/UNuROVCkXY4pd2OmX
+	 eWwkusafuPgKk9J+4FkcvrQivR2gI/V63XW2ODU9dnedUYT2GOJwXH7g4X4/GF+Q/4
+	 K8VakztR21r37NiUoHyspgM77npnCJONiuLwZV8npRWTc1D3QXc0D5hMbl3mNCE+jI
+	 SPTol3iikHaOmZLxN7O/ecNFDXIAXYocntI2nKkIvYmxrIpxJDhcZw1xqLSnaYXa4x
+	 jnrPh5D4RIQYQ==
+Original-Subject: Re: Issue in man page fmod.3
 Author: Helge Kreutzmann <debian@helgefjell.de>
 Original-Cc: alx@kernel.org, mario.blaettermann@gmail.com,
   linux-man@vger.kernel.org
 Received: from localhost (localhost [127.0.0.1])
   (uid 1002)
   by mail.helgefjell.de with local
-  id 000000000002005B.000000006B2760D3.0022EAAC; Sun, 20 Dec 2026 05:00:03 +0000
-Date: Sun, 20 Dec 2026 05:00:03 +0000
+  id 000000000002005B.000000006B276201.00254142; Sun, 20 Dec 2026 05:05:05 +0000
+Date: Sun, 20 Dec 2026 05:05:05 +0000
 From: Helge Kreutzmann <debian@helgefjell.de>
 To: Alejandro Colomar <alx+linux-man@kernel.org>
 Cc: alx@kernel.org, mario.blaettermann@gmail.com,
   linux-man@vger.kernel.org
-Subject: Re: Issue in man page feature_test_macros.7
-Message-ID: <aydg0xy0b4pozxKt@meinfjell.helgefjelltest.de>
-References: <awricW5uPDBgQKUU@meinfjell.helgefjelltest.de>
- <aybEKUoDhzo_2Pj5@devuan>
+Subject: Re: Issue in man page fmod.3
+Message-ID: <aydiAQ3cZzrfaFPu@meinfjell.helgefjelltest.de>
+References: <awricVBLaPdir-CL@meinfjell.helgefjelltest.de>
+ <aybnVAKC9nCspu12@devuan>
 X-Mailing-List: linux-man@vger.kernel.org
 List-Id: <linux-man.vger.kernel.org>
 List-Post: <mailto:linux-man@vger.kernel.org>
@@ -70,64 +70,69 @@ List-Unsubscribe: <mailto:linux-man+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-man+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha256; protocol="application/pgp-signature"; boundary="=_meinfjell-2288300-1797742803-0001-2"
+Content-Type: multipart/signed; micalg=pgp-sha256; protocol="application/pgp-signature"; boundary="=_meinfjell-2441538-1797743105-0001-2"
 Content-Disposition: inline
-In-Reply-To: <aybEKUoDhzo_2Pj5@devuan>
+In-Reply-To: <aybnVAKC9nCspu12@devuan>
 X-Public-Key-URL: http://www.helgefjell.de/data/debian_neu.asc
 X-homepage: http://www.helgefjell.de/debian
 
 This is a MIME-formatted message.  If you see this text it means that your
 E-mail software does not support MIME-formatted messages.
 
---=_meinfjell-2288300-1797742803-0001-2
+--=_meinfjell-2441538-1797743105-0001-2
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
 
 Hello Alex,
-Am Sat, Dec 19, 2026 at 06:52:08PM +0100 schrieb Alejandro Colomar:
+Am Sat, Dec 19, 2026 at 09:22:04PM +0100 schrieb Alejandro Colomar:
 > > Date: 2026-11-28 14:17:21+0000
 > > From: Helge Kreutzmann <debian@helgefjell.de>
 > >
 > > Without further ado, the following was found:
 > >=20
-> > Issue:    I<-D_POSIX_C_SOURCE=3D1> =E2=86=92 B<-D_POSIX_C_SOURCE=3D1>
+> > Issue:    I<x\\ -\\ n*y> =E2=86=92 I<x>\\ -\\ I<n>*I<y>
 > >=20
-> > "Equivalent to I<-D_POSIX_C_SOURCE=3D1>."
+> > "On success, these functions return the value I<x\\ -\\ n*y>, for some "
+> > "integer I<n>, such that the returned value has the same sign as I<x> a=
+nd a "
+> > "magnitude less than the magnitude of I<y>."
 >=20
-> Snippets of code are formatted in italics.  This is correct.
+> Inlined code goes fully in italics.
 
-I'm not a programmer, but this is very confusing, because usually this
-is a call on the command line, where you would print it bold.
+I'm not a programmer, but I used to work in science. Calling this
+"code" seems very borderline, i.e. this is a formular (two variables
+and an operator, no assginement, no ";" or similar, not even a full
+line). Otherwise, everything is code and we can forget about markup=20
+alltogether.=20
 
 Greetings
 
-        Helge
-
+           Helge
 --=20
       Dr. Helge Kreutzmann                     debian@helgefjell.de
            Dipl.-Phys.                   http://www.helgefjell.de/debian.php
         64bit GNU powered                     gpg signed mail preferred
 
---=_meinfjell-2288300-1797742803-0001-2
+--=_meinfjell-2441538-1797743105-0001-2
 Content-Type: application/pgp-signature; name="signature.asc"
 Content-Transfer-Encoding: 7bit
 
 -----BEGIN PGP SIGNATURE-----
 
-iQIzBAABCAAdFiEEbZZfteMW0gNUynuwQbqlJmgq5nAFAmsnYNMACgkQQbqlJmgq
-5nDblRAAhff36mCYfcn8UPnPUi+dzUne2U2VTs1B/Eqdeqkt4f0hVTMRNtnATK/f
-keseRApLey61f0fDSlqH2MtqozhhQnsrsULHr30SWu7fYWT3xD0umCy3pXW8tKbn
-VLg4ETAe+vu8N84SozjV0jo9HYzkLzotzOXTn3hranbC04YjGBQdqHUH9isC5dZW
-cDJm9rHHUF586yuKoe0PUGHmLKpxkMYIdZNhZLoaMyQOUa5CC1p+zQegXeDHLseY
-bYJWOfdMkC34zJfuAlncOGblr9Q0J6vAkmTKLi06NAXsp3nsBcug9NxGlHz1Qout
-094H5ZsT1wK/Nq+btMbZk5OfRbdlV1JJqUo77dBwJOQWhaIUOHV3S3C1g1Xmgcxv
-3zoooj1DMO1rBALIhWYpP29fVIG5LbQABit5ImKONfd9dkXP6vQoZ1CYzOYlemK/
-TWlrmucoItWIHMr3f/l6xhAd3kvoMz7ztyLzBjCQO6k7kEy+8EKj181s65W9cVEn
-rKtkGtQ1BkI+DIk0byiLdt77H1rma+3GcMQ6pZa0812qZvQiWf2FH06kz4Np9amI
-2my5aFd83Sady2RwcCflGPrVPxqdGOwRX3nVPVFAzUgfRV3Qzfy/h1Qvd2donGG5
-+KFDsA4edMabCbf2q88NJxe0OdZaA2xn9EX4qZhs6JDrm7pwEGg=
-=qnGv
+iQIzBAABCAAdFiEEbZZfteMW0gNUynuwQbqlJmgq5nAFAmsnYgEACgkQQbqlJmgq
+5nCmyw//TVDGLjslQ1j4QXkSGHr4G9UqD0xq3xeD0a+RblZbIysneU4UEcx1mTyb
+4kkw377FBxSkhSqIY4Ul/vE3IPpuyOj1e56ROrUEmjwCTldPvzYKsUBBwiQrY6Uy
+HNyOE1wnLdzycJH731XI/C5Te5Z+La2J/W61XLJZ47cNmHso5fSrYiUy/lbbIPjv
+7guRlT8NPM4dsAuId1QOAcoRblh6/D0/pDx+wk9oml0lBhwD009q7UIuHY7t1xaa
+AScsqVQlJZzluBqbVov0jjTGIfbVP4llBNvq/9zZrH/aiVx6e6Nh897ckP7nVNAx
+WCkrfzMCUOOfAuXsLRlKkRbaH2e8OtuZXFDx+rxJkAueTFL4p4jIvN2PUSoOhKvO
+5MGly57ThIGEncDudrYK7+91ERRhciiGYWTWsUPkT7gXDlAEJ7/6fWqTN0aJWCNI
+vWgdv/usRFd0VUKsuprPGZKQT2Rd+lpX9LmHomC3hbQneuJ7owJlIrexdtkmrbLn
+ns+BxnTRoGxo8XHisSqKMCyZPFS3Q0tzJ9K+E6Z9OOh1CgBsX+oHU11/VlxaUaK7
+lR3EL6r6udtfC60EAxvNsdAQiuCP45KcNX9KLRFpfYQTaGmouAyrdn1msVLw41/x
+L+Gje0s4SgzpgxBmjXeblI5K5L/qcS7mzAnAZxcuS8EAQFZMg+8=
+=XJwb
 -----END PGP SIGNATURE-----
 
---=_meinfjell-2288300-1797742803-0001-2--
+--=_meinfjell-2441538-1797743105-0001-2--
