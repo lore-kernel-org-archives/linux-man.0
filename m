@@ -1,52 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797713569;
-	b=ojO13FcQ6XerEQ92k3zcmKIvl1WG1dhom5vQbIGlvw6ika1zFa+foRRpWVSSspAo9Rqv
-	 LtfoXUJYM5iyU5RZxnOmnvROxoXZ9854u+8mxNaU+Gwg6Wvh8iiHUKozISu0zJ9bQIDr4
-	 do7dRE+72jxiLrmBTpo/5qI5eE2Rw+RBK6zZ1HaSZwtt1y8z99bU+SIIR4U8+TSAWpYcl
-	 Wt2Z5IcvrzIMuAcpTCt28hcU5Orqffednf/o0PaNi2UCR2HWN/9JhZ+GP8pdLZGH7oVHR
-	 vqXOxnSFrPcBE7E+0acWX2mn6mEtZfLPLMk8gO5a//9iimTKklKb54gOef641EAlsBA==
+	t=1797728009;
+	b=BE28CzlpSAlYcJudymapGWjw++Av1WmE1nTw/T571bbZ2mrRC8tZ8Ljm2Oc8ppxBwf72
+	 ntL0K9Z5b4ybD6/3Z3Faaz7jZ1qatdqt1eY9lr2EEfXQgVSnMOdSfGxmTvaNaUTqWfiFk
+	 UntsPqSQ4UPtqHtSabWTbAkxeNFYnr/tNImi/C5milvHMKrTT4PThTBWNIe+QuHOpXbhV
+	 V3zDEDoEuZaMyL/GIKgkA0cwkDodsMEeQh8mVQpr4hI6uCmxPtlUzS3K8GNjRYAisAchX
+	 sCiiwm0SiPMwTIWrZb0z89urDvIPFtmsWHp2gUeqOdyAGjGFRIP0aXsXs95rp7UK4EQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797713569;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797728009;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=lvhffCz9T4DbCIh/RYbKhYEL39QP00dXNjmt/yGfE3g=;
-	b=wZw/+5l4ATsZkljoeco6HPc8+MaEQG3U3NURVSUiaG+V71svMKQCWtzMf0EugrB8axKI
-	 nzzfn4oYMjmbX9CyVCsKP/g9EUb22rzObWRnBuNF1Ko4yzBTgWM4nLkF17kQbXU+c5sBm
-	 c/+h9b/gEjSwhgc+tsfdkIrKWJkLwzNThyZoHi0akuUPPvNA0FUvp+OhSHszie+W11WXG
-	 LDZ3YTRn83gTtMigUOVpLImL9DC3dbAFaBgfgN20rDXFbgfcPniiuRSWSfOSKhh6Dp4Xg
-	 Uwojr7fbMWAZJRQbgXkTlsCrPFNlrOLfAfW3w8KpAR/yUS+mBtZmRknNtrsIOFa2Eeg==
+	 MIME-Version:Content-Type:Content-Disposition;
+	bh=9Z2TeeROHpRcbdMOMXCvYwYgtgOX7RQJFyfqr3DWJQ8=;
+	b=pod0dQ2uIs7sxcEYhBKE4g7abWn2oaICR+zYKI/LCcQ8QmMC+Ok/q3sGvM2TZnkbqJC2
+	 8KchFDMevMXzG4XyeR+sORSFYQRbjY9qvKOa04Ar5Rh/RCnQc1G6gpBxTb5/qdhfSjmmi
+	 I9iC4g22SNz+LsBiTMx5osKL8kUK5DnYwbtKg+QOqwRt9SrUuxA8d+GflGAyxwQbUoMEu
+	 2RGciTjsBbmLA7Vb+fJCSAXYy3fD3dMOcCeqRhj0MnjJl1TEPcmW1lroGiSKm9jwG6Q/z
+	 3Ucic1ag17qnFr69Lyn3S1PP7BOcasnebAqgiZZYYsl5x+CNfBydxuDzK6cDdoWKpwQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JYz5J68C;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JrSu6iH1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 776E6606A32F
-	for <linux-man@vger.kernel.org>; Sat, 19 Dec 2026 20:52:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E8A7606A33A;
+	Sun, 20 Dec 2026 00:53:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JYz5J68C
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0EA601F000D9;
-	Sat, 19 Dec 2026 20:52:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JrSu6iH1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 30DE21F000D9;
+	Sun, 20 Dec 2026 00:53:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797713569;
-	bh=lvhffCz9T4DbCIh/RYbKhYEL39QP00dXNjmt/yGfE3g=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=JYz5J68CjKEDYaeerIpCuG8IPvkWWdfJ29l7JiF2c65mj8S7Y/qeF3wATesmUD8V1
-	 0OcLQHlDdv1VtNQ+PZH3Nm+t4n5h39B7R+1EXul2DL+Wf0Xg1PPMYILGkKOMyLm3wG
-	 1DbmBSqSeP+zGVc+Agt1HYBRG/d9zN7382QTNX8QSgK+4KMpgEXtxaqfjoROd3fjQN
-	 7JWZ5UrE3fDqsP3itCzfnwnbH6/vLCPpZK/CwSNAl0syJ2QWjDKgnd3H695/aJG6FZ
-	 PRag9Irzf6Sfc20XB84yfOORw80Sd7qhcbWJjGjJJZzSSNFsEVLCULDzSIj3RGHzN8
-	 Qg2+l95TxmDag==
-Date: Sat, 19 Dec 2026 21:52:45 +0100
+	s=k20260515; t=1797728009;
+	bh=9Z2TeeROHpRcbdMOMXCvYwYgtgOX7RQJFyfqr3DWJQ8=;
+	h=Date:From:To:Cc:Subject;
+	b=JrSu6iH1baoblyRZYmCIqpm4bpvRRBMNiDWYLJBO7JR0fT386FUnpQYvB+/ga2Oxb
+	 TzA9aBnSdGuR19l2M354YS6A690pSwwPzYawWiGkyeD+QNoRbqJqJFVeyaULoF4fEV
+	 4Sa/cnlgipNE2fNKCgtujvBmiTR4sB4DCw2dgd9iqpkqoafQDedaNMb35AtQcxiFS+
+	 esuhF+32KnxSwWPjJrbLrJ0N7e4dRueXgPHeRN1HN+KkyZd1/uptxV8PbSAA7vzImV
+	 RNfPcbcapfSF50xG9eT5fUf/OMuwg9wM8P0A8/1OYC5YejrqdD7JXu5l3jwSdLl/oR
+	 jSROe//7WO4aw==
+Date: Sun, 20 Dec 2026 01:53:16 +0100
 From: Alejandro Colomar <alx+linux-man@kernel.org>
-To: Helge Kreutzmann <debian@helgefjell.de>
-Cc: alx@kernel.org, mario.blaettermann@gmail.com, 
-	linux-man@vger.kernel.org
-Subject: Re: Issue in man page libc.7
-Message-ID: <aybugUAmM9JsgwZ3@devuan>
-References: <awric-Jq6r5WLdkK@meinfjell.helgefjelltest.de>
+To: linux-man@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org, libc-alpha@sourceware.org
+Subject: man-pages-6.21 released
+Message-ID: <ayckpORvJkLy9Pdh@devuan>
 X-Mailing-List: linux-man@vger.kernel.org
 List-Id: <linux-man.vger.kernel.org>
 List-Post: <mailto:linux-man@vger.kernel.org>
@@ -57,81 +55,168 @@ List-Owner: <mailto:linux-man+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="he5wnll67bze3qrd"
+	protocol="application/pgp-signature"; boundary="jaenor734shkoujq"
 Content-Disposition: inline
-In-Reply-To: <awric-Jq6r5WLdkK@meinfjell.helgefjelltest.de>
 
 
---he5wnll67bze3qrd
+--jaenor734shkoujq
 Content-Type: text/plain; protected-headers=v1; charset=utf-8
 Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
 From: Alejandro Colomar <alx+linux-man@kernel.org>
-To: Helge Kreutzmann <debian@helgefjell.de>
-Cc: alx@kernel.org, mario.blaettermann@gmail.com, 
-	linux-man@vger.kernel.org
-Subject: Re: Issue in man page libc.7
-Message-ID: <aybugUAmM9JsgwZ3@devuan>
-References: <awric-Jq6r5WLdkK@meinfjell.helgefjelltest.de>
+To: linux-man@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org, libc-alpha@sourceware.org
+Subject: man-pages-6.21 released
+Message-ID: <ayckpORvJkLy9Pdh@devuan>
 MIME-Version: 1.0
-In-Reply-To: <awric-Jq6r5WLdkK@meinfjell.helgefjelltest.de>
 
-Hi Helge,
+Gidday!
 
-> Date: 2026-11-28 14:17:23+0000
-> From: Helge Kreutzmann <debian@helgefjell.de>
->
-> Without further ado, the following was found:
->=20
-> Issue 1:  http://www\\:.uclibc\\:.org/ no longer exists.
-> Issue 2:  http:\\://www\\:.fefe\\:.de/\\:dietlibc/ times out
-> Issue 3:  www\\:.musl-libc\\:.org/ =E2=86=92 musl.libc.org
+I'm proud to announce:
 
-I've updated the musl libc URL.
-
-I'll leave the others for now.
+	man-pages-6.21 - manual pages for GNU+Linux
 
 
-Cheers,
-Alex
+Tarball download:
+<https://www.kernel.org/pub/linux/docs/man-pages/>
+Git repository:
+<https://git.kernel.org/cgit/docs/man-pages/man-pages.git/>
+Online PDF book:
+<https://www.kernel.org/pub/linux/docs/man-pages/book/>
 
->=20
-> "There are various other less widely used C libraries for Linux.  These "
-> "libraries are generally smaller than glibc, both in terms of features an=
-d "
-> "memory footprint, and often intended for building small binaries, perhap=
-s "
-> "targeted at development for embedded Linux systems.  Among such librarie=
-s "
-> "are E<.UR http:\\://www\\:.uclibc\\:.org/> I<uClibc> E<.UE ,> E<.UR http=
-:"
-> "\\://www\\:.fefe\\:.de/\\:dietlibc/> I<dietlibc> E<.UE ,> and E<.UR http=
-:"
-> "\\://www\\:.musl-libc\\:.org/> I<musl libc> E<.UE .> Details of these "
-> "libraries are covered by the I<man-pages> project, where they are known."
->=20
+Thanks to all the contributors to this release (in BCC)!
+And thanks to our sponsors!
+
+	Google               <https://opensource.google/>
+
+
+You are receiving this message either because:
+
+        a)  (BCC) You contributed to this release.
+
+        b)  You are subscribed to <linux-man@vger.kernel.org>,
+            <linux-kernel@vger.kernel.org>, or
+            <libc-alpha@sourceware.org>.
+
+        c)  (BCC) I have information (possibly inaccurate) that you are
+            the maintainer of a translation of the manual pages, or are
+            the maintainer of the manual pages set in a particular
+            distribution, or have expressed interest in helping with
+            man-pages maintenance, or have otherwise expressed interest
+            in being notified about man-pages releases.
+            If you don't want to receive such messages from me, or you
+            know of some other translator or maintainer who may want to
+            receive such notifications, send me a message.
+            If you want to be added to this list (which I store
+            encrypted), send me a message.
+
+
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D NEWS =3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+
+Something interesting in this release is the addition of an --onto=3D
+option to git-bisect-rebase(1).  I've used it to backport patches to
+very old branches in other projects, and it was very useful.  If you do
+any backporting work, I recommend that you give it a try.
+
+We've also fixed some copyright issues reported by Fedora.
+
+
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D Linux Software=
+ Map =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D
+
+Begin4
+Title:          Linux man-pages
+Version:        6.21
+Entered-date:   2026-12-20
+Description:    Manual pages for GNU+Linux.  This package contains
+                manual pages for sections 2, 3, 4, 5, and 7, and
+                subsections of those.  Only a few pages are provided in
+                sections 1, 6, and 8, and none in 9.
+Keywords:       man pages
+Maintained-by:  Alejandro Colomar <alx@kernel.org>
+Primary-site:   http://www.kernel.org/pub/linux/docs/man-pages
+                2.7M  man-pages-6.21.tar.gz
+Copying-policy: several; the pages are all freely distributable as long as
+                nroff source is provided
+End
+
+
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D Changes in man=
+-pages-6.21 =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+
+Released: 2026-12-20, Aldaya
+
+
+New and rewritten pages
+-----------------------
+
+man1/
+	lman.1
+
+man2/
+	file_getattr.2
+	file_setattr.2
+
+man2const/
+	F_CREATED_QUERY.2const
+	F_DUPFD_QUERY.2const
+
+
+Newly documented interfaces in existing pages
+---------------------------------------------
+
+man1/
+	git-bisect-rebase.1
+		--onto=3D
+
+
+Global changes
+--------------
+
+-  share/mk/
+   -  Swap effects of the 'build' and 'build-all' targets.
+   -  Add target 'dist-sign' (part of 'dist').
+   -  Add target 'dist-push'.
+-  man/
+   -  Address copyright issues reported by Fedora.
+   -  Prepare for migration to MR macro.
+
+
+Changes to individual files
+---------------------------
+
+-  scripts/
+   -  Add colorful_papers.
+
+The manual pages and other files in the repository have been improved
+beyond what this changelog covers.  To learn more about changes applied
+to individual pages, or the authors of changes, use git(1).
+
 
 --=20
 <https://www.alejandro-colomar.es>
 
---he5wnll67bze3qrd
+--jaenor734shkoujq
 Content-Type: application/pgp-signature; name="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iQIzBAABCgAdFiEES7Jt9u9GbmlWADAi64mZXMKQwqkFAmsm7p0ACgkQ64mZXMKQ
-wqnIPw//dqlMz7xoy+7cLjIvw/YPRJ0BrNM2cHlUFeF1BDoROrKyuZL/Y++q7zGR
-DLuIiuy4BR+NNHlkhlmfnr4XjCQ+lVnhdfDtPuQduF32fmadbenQPsqJIOm6Upjg
-gPkRqoREHX4195kgjfyd/YDsvLttxkv3doWGOwlRaJ8GLdiIxz69v2RQhhMgwuHc
-a+8MtYVrpBwKCuAu/hLl2734m0mvrYnI0JMa3RY0RBpJwiEQ0o/90BDxrWubDS2J
-/F8fzOrbwkJo6oWPcGN7zY/G/8FJWfTJnhkIjXGyJ2VZuy5JN1Yza4jf8TsGk40Z
-pAKtW/K/YHgeBKJx8PZIl93SwS8AvoFv82Vert0QCa0vorF9qlDsJDGC9RJQlOEU
-WH3NuJxLsKXOxtx/5N30qjiTLPrVc9jX7mtPELKyLAxVKWMsI8GD+DdJpBAwJJF0
-xXoVWxmAlmw1ofdIES2T4ACbTtXg5jPNU1ayVtaKw/ztix3udNWwEhC0G005SCLL
-8QNlXHxdTfKAkzm+vhp2O6E9jHo16021U+jzZNL9poAWiTjtS0sJgPHDxGex27pj
-FwCsvgIyDn6mK+p4u33BoHbucseQPGY5q61YBafkJ1WJwP67DTAE6P7gV5izybMP
-cp+M+16vkSqUeul84ZrmQKFAXAuFuILhETtYqLXkpbZpmH4sGEI=
-=AEYx
+iQIzBAABCgAdFiEES7Jt9u9GbmlWADAi64mZXMKQwqkFAmsnJvsACgkQ64mZXMKQ
+wqmp2xAAlxdy45ULU1hub7klselOFYY4ScUdGo8QWn8zqE7KGTAhPLzgcevLBXeH
+eo4PSRawtV8M9hDvJ3C9npSLzcnub/GwcyBrg29eu48GvaJZIWPdmb64Par0dRcb
+3Z0rAb2hNTFNarPwQTVcIbv+LvUcCbFE8BBYmHq1IX50Ju84hCO1dIMO3nkpdgmr
+TdsAxpd6za7BeedKfzVmYkY6SJi/CXpWu3qgEuKNOnhRmesPG/OmK0y/CAT+Z4Iw
+GLfeq5cNzR7Iievs93OALJtMyX6cSySXja97OD6OstDeQhOL3jyPkpoGC3xWDeZy
+1AJ3x3iO0o83+z905eXerUI/wRLU51f9h1DX9eJS2yRNBn0E7Wx2svH4U1hBMgaO
+tBjypPXx0IoiilRmYupjaci/pRVOp8z7lQbJB+rBLs+hf3sS8pMnq9c4ivldP2gB
+R/bACcxxX0EHsV9ZHyqcCO77ZgkgS7nX/U6Ia4Prk/pfJO22EEjKXEYOusHGcKKb
+TvSjGyegqP/W+zbhxMHREoQWkqzx7cLwl2MzKTNqtOww5t52522PFEUPmZYPNQE7
+u+3yZohMdNvm0DnLaCUmWCvZXMZfUFdy4zeJOnAGtrHGtIcxFXPr+VPMtANo/IFv
+/P/PSCQxKbvjiQYu+hCBXEmMBCMv2lXmsUDhf8inAcWVCa+ZmoU=
+=1YOM
 -----END PGP SIGNATURE-----
 
---he5wnll67bze3qrd--
+--jaenor734shkoujq--
