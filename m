@@ -1,66 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=142.132.201.35
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=23.83.220.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797743653;
-	b=JbwehtriUIb1YtbG6ppXioEZzFM59GwvN2MHrp48T36pxrHuvep8uKAbVprDpARytsw6
-	 KJZnzEWU9PTEoo5aKXuB0msxEmdZ6SAFdkYlDKEDhWiXa5ss3Q+5BDr6FETUzzAueEtcG
-	 HExKuHor/ODcFsUSYQWRiZZ5Ji7i8mQcdfmACHQnACYUIsC7jb2GoJss48DSt+iI6X23u
-	 MbE0QbAClqx8rPyqI19F636/ofTxYuakiJomg6OMl2k45u9l/SoqMO7C+VhLxdPQ1kvMF
-	 BP0EST4BCmqEdH/Cv/KaixLgTWz+n0VKr1WUHpn7mAKimfUITpOA3MMfftPS+LDr8PA==
+	t=1797787396;
+	b=xBO3ruIqfNn+aMY/1K86nCQvLc7mvF8CzWg25cH1kmrFr3NHgPaVo8JezSPF+H8kFI5N
+	 uRJiazn8PxPzMdf0NuaefesW1vTEQxj8KscC9j9hVGBHTOLy/hO5zGGJKjdrjnLnu+qYw
+	 zouPZaF9sn/1kMm+cgVmXdSr96zCB4L+Z5lYXPMRQ7mgsOUrXRf0Zwp2Y6d3HF1cq1p08
+	 waEuyPs4lwM1IeTqLF1zyWuBJi+OnArufv404LoAotGvJYHl3tL6c58MQcMRd5N7jRj+/
+	 xZJE/Oc3SKAQnCT8X4hyuxOf3h6H7n+FRF1UlUBzvvFuTjp4hRBMe0V8t3KNf7gkSHQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797743653;
-	h=DMARC-Filter:DKIM-Signature:Original-Subject:Author:Original-Cc:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:Mime-Version:
-	 Content-Type:Content-Disposition:In-Reply-To:X-Public-Key-URL:
-	 X-homepage;
-	bh=mXUVWQ9m9OXgu4e0N/wi0zvUFKaAtIAKjVna9DbTlWo=;
-	b=dq4crVIJs3xvca423Lc9BEiMtC+MXe+4D2tPEahsYR3uaB6oFbkP+hdXeVCN2io/LcbF
-	 dxpkqZ1UPjpsU+0IhCyKFAQMXW38x/9wc6u3nuZo54Q3RF6CK9Aemwszx8IVHxRpaOXtd
-	 XqQqXQswISNnU4ahIxI87C3acF3l5mE+YAHdAFtxTAm//3Z3dJC6SVYz9OQqyWkjjSWeA
-	 EFgHrwLNekXNfZh+F+IXiRPNfUr0xKZCvL4JQqkvVObSR4SoXSTN8HU4/OBo6S4aKa1is
-	 S6JnNyJA25Dy9ybpA7vx1QZw2nJ9KUchOfo581ehmDTrvDkRRirVfC9JLxKs/8AoLeA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797787396;
+	h=DMARC-Filter:X-Sender-Id:Received:Received:X-Sender-Id:X-MC-Relay:
+	 X-MailChannels-SenderId:X-MailChannels-Auth-Id:X-Tangy-Occur:
+	 X-MC-Loop-Signature:X-MC-Ingress-Time:Received:X-Hostinger-Mail-Ref:
+	 X-Hostinger-Mail-Id:Received:DKIM-Signature:X-CM-Envelope:X-AuthUser:
+	 X-CM-Analysis:Received:Date:From:To:Subject:Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Cc;
+	bh=0NN6gB8rv1IVok60r3EzC9c70IgY+9wBZ65FJ8lnKs0=;
+	b=xC2/CDCPSn2GGDo/taSMfQVDVWRA8Ob++tFc3+EvbtP0QMs7xT7ILWvTeA3QHNvfeDWN
+	 9iiqnDaunVLdVYg4wnL8r9An6z3ZUrIWcYcfK7QH5OhZ9qAjpYMWG06ZaSabWXDkQPkTm
+	 8GF6oaJGQr8XxXH39Fr1yi9QET1FDjC+OEZgD8JZrq3Lhp5S8W0++ueZnWva/N0FhvR5n
+	 DinYbuqveLvuMls3/zMBOlUXNBzqhH9nq+SeCfBww/3SBYb8hcV1FMsoL5geD0FAcnT2D
+	 42hj7Dg/AIHB4iiz6XMcSRNTkWgRj2Bp6P/MXimQurVx80AEORN/ZO1gnBU5U1FPEtw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=helgefjell.de;
-	spf=pass smtp.mailfrom=helgefjell.de;
-	dkim=pass header.d=helgefjell.de header.i=@helgefjell.de header.a=rsa-sha256 header.s=selector.helgefjell header.b=C1VCEa2l;
-	arc=none smtp.remote-ip=142.132.201.35
-Received: from mail.helgefjell.de (mail.helgefjell.de [142.132.201.35])
+	dmarc=pass header.from=editorialinks.org;
+	spf=pass smtp.mailfrom=editorialinks.org;
+	dkim=pass header.d=editorialinks.org header.i=@editorialinks.org header.a=rsa-sha256 header.s=hostingermail-a header.b=RiOd4sOs;
+	arc=none smtp.remote-ip=23.83.220.46
+Received: from cross.yew.relay.mailchannels.net (cross.yew.relay.mailchannels.net [23.83.220.46])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33E56606A325
-	for <linux-man@vger.kernel.org>; Sun, 20 Dec 2026 05:14:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 33E56606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=helgefjell.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=helgefjell.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48009606A335
+	for <linux-man@vger.kernel.org>; Sun, 20 Dec 2026 17:23:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 48009606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=editorialinks.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=editorialinks.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=helgefjell.de header.i=@helgefjell.de header.a=rsa-sha256 header.s=selector.helgefjell header.b=C1VCEa2l
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=helgefjell.de;
-	s=selector.helgefjell; t=1797743651;
-	bh=mXUVWQ9m9OXgu4e0N/wi0zvUFKaAtIAKjVna9DbTlWo=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=C1VCEa2liNgX83U4ukDmuNdnnscSocKaOYGwgfsx72aL1XgVhff8CGsjIDPJOwHF9
-	 WarMVS4ZFCe9Jg8bppH+9D+aoXN9FvlYwEX9nyTdylWkPkalUK/QxUMmKc/9cxqQyW
-	 +843pta3YD6l8R9PU1WZsYddgSiw003SHLelF2XozpWzvhZ90zG44GtOP0Pyb1Izzd
-	 7+XtA8CVuyLUBm7thMItoKAZhz+RFFvj+6dG93Z8Ynmq1KtSPUEX/RyT6kq4P9wI8a
-	 1iDcZ28PBP+C/dcN87FHHYpn+t7iNkhk9Si6sieB2/aJDHmavP6HgzcOuUgweX079T
-	 7QGdDZg1EyLXg==
-Original-Subject: Re: Issue in man page io_destroy.2
-Author: Helge Kreutzmann <debian@helgefjell.de>
-Original-Cc: alx@kernel.org, mario.blaettermann@gmail.com,
-  linux-man@vger.kernel.org
-Received: from localhost (localhost [127.0.0.1])
-  (uid 1002)
-  by mail.helgefjell.de with local
-  id 000000000002005B.000000006B276423.00296AE1; Sun, 20 Dec 2026 05:14:11 +0000
-Date: Sun, 20 Dec 2026 05:14:11 +0000
-From: Helge Kreutzmann <debian@helgefjell.de>
-To: Alejandro Colomar <alx+linux-man@kernel.org>
-Cc: alx@kernel.org, mario.blaettermann@gmail.com,
-  linux-man@vger.kernel.org
-Subject: Re: Issue in man page io_destroy.2
-Message-ID: <aydkI5MSNFX-B9L_@meinfjell.helgefjelltest.de>
-References: <awricoQ0CNARgIaP@meinfjell.helgefjelltest.de>
- <aybsZh9oTRFk4q3D@devuan>
+	dkim=pass (2048-bit key, unprotected) header.d=editorialinks.org header.i=@editorialinks.org header.a=rsa-sha256 header.s=hostingermail-a header.b=RiOd4sOs
+X-Sender-Id: hostingeremail|x-authuser|nova@editorialinks.org
+Received: from relay.mailchannels.net (localhost [127.0.0.1])
+	by relay.mailchannels.net (Postfix) with ESMTP id D6FAC4C1E60
+	for <linux-man@vger.kernel.org>; Sun, 20 Dec 2026 17:23:07 +0000 (UTC)
+Received: from fir1.relay.mail.hostinger.com (trex-green-8.trex.outbound.svc.cluster.local [100.100.124.236])
+	(Authenticated sender: hostingeremail)
+	by relay.mailchannels.net (Postfix) with ESMTPA id 499ED4C26BC
+	for <linux-man@vger.kernel.org>; Sun, 20 Dec 2026 17:23:03 +0000 (UTC)
+X-Sender-Id: hostingeremail|x-authuser|nova@editorialinks.org
+X-MC-Relay: Good
+X-MailChannels-SenderId: hostingeremail|x-authuser|nova@editorialinks.org
+X-MailChannels-Auth-Id: hostingeremail
+X-Tangy-Occur: 6276e6440c6c69ac_1797787387792_1637795691
+X-MC-Loop-Signature: 1797787387792:1118975848
+X-MC-Ingress-Time: 1797787387792
+Received: from fir1.relay.mail.hostinger.com (fir1.relay.mail.hostinger.com
+ [148.222.54.65])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384)
+	by 100.100.124.236 (trex/8.0.2);
+	Sun, 20 Dec 2026 17:23:07 +0000
+X-Hostinger-Mail-Ref: eyJfQF8iOiJcXF8vIiwicmVjaXBpZW50IjoibGludXgtbWFuQHZnZXIua2VybmVsLm9yZyIsInR
+	lbmFudCI6Im5vdmE9ZWRpdG9yaWFsaW5rcy5vcmciLCJ4X2N1c3RvbWVyIjoibm92YUBlZGl0b3
+	JpYWxpbmtzLm9yZyJ9
+X-Hostinger-Mail-Id: ff77c2a0fc9911f1969bbc2411341cb3
+Received: from smtp.hostinger.com (46.202.197.66)
+  by smtp.hostinger.com (KumoMTA 172.65.255.143) 
+  with ESMTPSA (TLSv1_3:TLS13_AES_256_GCM_SHA384)  id ff77c2a0fc9911f1969bbc2411341cb3 for <linux-man@vger.kernel.org>;
+  Sun, 20 Dec 2026 17:22:57 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=editorialinks.org;
+	s=hostingermail-a; t=1797787377;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=0NN6gB8rv1IVok60r3EzC9c70IgY+9wBZ65FJ8lnKs0=;
+	b=RiOd4sOs9xz+jlyr30CsnjhxLn7UMSIkx4AfKtnBfldzP12sIdCbUwaD2/rnaIV2PiFaZ4
+	eKnw9YKJnSbhR0W3JxVsDJQ5pTWKVb+xMNOcrgBhYQgAPffTP0cTbsBvGfLT7xbxTANVa4
+	TBEBanITOl5bYQ0Fud1zCFKOuwIEnWkWXKbNVAFMnWLBpOZzUeQyorGjbwkJb8FkwPZwqK
+	QoLZ+8hAbw889mSP88ursd6hSs8rFtLQs/LYc4/KU2fT+aSkajv7+9MY/7rCumZOFHZlcR
+	jVj0RlQGCH9vZ938RQrH8nNmc5kXPjLCz7BuwGtdFF4tU3qSiwnxf0H7sX0puw==
+X-CM-Envelope: MS4xfDBvl5/sN3bOLq/xiwvhUuXLGKtT8T2p3vNZWgQIIX5+HM1/RFKjrA30ziccZsabnBWvHKepa4a1SvcgAXg7yomnmjf/BXsZNr//oEgmDqr/fWoZlDUg Jie/9WNRh3e5EqKYHHN9bxNud+c9D3ch0KpLagjEy5JfXCdTeHGOG3GbaDuT8jHEVYiPTeabOEJJhkvBqag8aETVyWn6G67zZMBjb4e3SjzdxJPLuNaQqB0m w+hX1+zqnFYnis0QyBlrWA==
+X-AuthUser: nova@editorialinks.org
+X-CM-Analysis: v=2.4 cv=LrzAyWdc c=1 sm=1 tr=0 ts=6b280ef1 a=Um5+JYu69DgARmnbYJSeOw==:117 a=Um5+JYu69DgARmnbYJSeOw==:17 a=GcyzOjIWAAAA:8 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=lxD5f7pnv24NV6bUZaoA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10 a=zgiPjhLxNE0A:10 a=hQL3dl6oAZ8NdCsdz28n:22
+Received: from editorialinks.org ([46.202.197.66])
+	by smtp.hostinger.com with ESMTPSA
+	id iJ3XAvAOKGuOog0ABx3Hxg
+	(envelope-from <nova@editorialinks.org>); Sun, 20 Dec 2026 17:22:56 +0000
+Date: Sun, 20 Dec 2026 22:22:55 +0500
+From: "Nova" <nova@editorialinks.org>
+To: <mtk@man7.org>
+Subject: Pricing details for man7.org
+Message-ID: <7eb51d1243c92bebce45f1f4@editorialinks.org>
 X-Mailing-List: linux-man@vger.kernel.org
 List-Id: <linux-man.vger.kernel.org>
 List-Post: <mailto:linux-man@vger.kernel.org>
@@ -69,81 +95,16 @@ List-Subscribe: <mailto:linux-man+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-man+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-man+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha256; protocol="application/pgp-signature"; boundary="=_meinfjell-2714337-1797743651-0001-2"
-Content-Disposition: inline
-In-Reply-To: <aybsZh9oTRFk4q3D@devuan>
-X-Public-Key-URL: http://www.helgefjell.de/data/debian_neu.asc
-X-homepage: http://www.helgefjell.de/debian
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+Cc: alx@kernel.org, linux-man@vger.kernel.org
 
-This is a MIME-formatted message.  If you see this text it means that your
-E-mail software does not support MIME-formatted messages.
+Good day,
 
---=_meinfjell-2714337-1797743651-0001-2
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+Nova. I’m contacting you regarding potential content collaborations on man7.org.
 
-Hello Alex,
-Am Sat, Dec 19, 2026 at 09:43:43PM +0100 schrieb Alejandro Colomar:
-> Hi Helge,
->=20
-> > Date: 2026-11-28 14:17:22+0000
-> > From: Helge Kreutzmann <debian@helgefjell.de>
-> >
-> > Without further ado, the following was found:
-> >=20
-> > Issue:    In the synopsis the parameter is "ctx_idp", here the =E2=80=
-=9Cp=E2=80=9C got missing.
->=20
-> I can't find this bug in this page.
+Could you outline your pricing structure for publishing both general niche content and material related to iGaming? We would need 2 dofollow links incorporated, with payment made once links are confirmed live. Are there specific word count requirements for submissions?
 
-It is present in all distributions we support, can you double check?
-
-> > "The B<io_destroy>()  system call will attempt to cancel all outstandin=
-g "
-> > "asynchronous I/O operations against I<ctx_id>, will block on the compl=
-etion "
-> > "of all operations that could not be canceled, and will destroy the I<c=
-tx_id>."
-
-helge@twentytwo:~/texte/TODO$ LC_ALL=3DC man io_destroy | grep ctx
-     long io_destroy(io_context_t *ctx_idp);
-     The io_destroy() system call will attempt to cancel all outstanding as=
-ynchronous I/O operations against ctx_id, will block on the completion of a=
-ll operations that could not be canceled, and will destroy the ctx_id.
-
-As you can see, in the first line it is "ctx_idp" (last letter is a
-"p"), while in the second line, it is "ctx_id" (no "p" at the end).
-
-Greetings
-
-           Helge
-
---=20
-      Dr. Helge Kreutzmann                     debian@helgefjell.de
-           Dipl.-Phys.                   http://www.helgefjell.de/debian.php
-        64bit GNU powered                     gpg signed mail preferred
-
---=_meinfjell-2714337-1797743651-0001-2
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Transfer-Encoding: 7bit
-
------BEGIN PGP SIGNATURE-----
-
-iQIzBAABCAAdFiEEbZZfteMW0gNUynuwQbqlJmgq5nAFAmsnZCMACgkQQbqlJmgq
-5nB2qg/9EblpGqyyYNtAe8DIVnszL99TB9hAf4h0obzm4sdA6C6QLtOxbM8VmrUW
-Ga++XW6xz8iBFKrRCXkI3WAkL/Br/x7lT2DWelVgKZZkXHw89XYJCmtMKJ7TU0tH
-SY3hdmja/G2F6jqD/ztDkyWWE0yNCfgt7ZHv2sM0jqG/TeKW2xc8PgdO9HtOmzj3
-4BRGp2Mzt3+FzMtXRspLKLR1xySydNsLEt1mrTqxE1gi+3oJFpsM4m2RaisOAowi
-j2+lMAanChQu3PxVo9Zqkyg9ubOMME9wKuPk7GAN2oursfw+u56rgnFV8i6gkZtJ
-ESf0W9yEVtdnnGK9bsNQ5wjLMnLK34rIinlS4d+Z/pMIvYiD7tmZCC+//la0YCDV
-77uAtaZl24hRn8RiS6TjbQIjTlbQXVkwxz8T+trrPsYO9FqM+XNwigmt2ViW6yGS
-Xn43TMOj2EDExj2yStK+0Y5TbGsbf0P6Y1WWj6dr4VLc6dqPGNYkkCPAW4hTEBoA
-l0UfKwGO3hoUAR9r3bKb2FrBvHolZn1dAyk0TthNT8tJpgrlRLzZWjxAXAorHa2G
-PfUHWSy3SIDoVl6bLiMcKkHH1LVvY35WNnO0BjtpfuhLpGdBNkTkgfKStvQeUyxW
-pqflnDwCOqaohPwA0TzfCVb4kOcoSrKOkkoZ36pbDxlrb1AI68c=
-=SOm+
------END PGP SIGNATURE-----
-
---=_meinfjell-2714337-1797743651-0001-2--
+Talk soon,
+Nova
