@@ -1,92 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=23.83.220.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797787396;
-	b=xBO3ruIqfNn+aMY/1K86nCQvLc7mvF8CzWg25cH1kmrFr3NHgPaVo8JezSPF+H8kFI5N
-	 uRJiazn8PxPzMdf0NuaefesW1vTEQxj8KscC9j9hVGBHTOLy/hO5zGGJKjdrjnLnu+qYw
-	 zouPZaF9sn/1kMm+cgVmXdSr96zCB4L+Z5lYXPMRQ7mgsOUrXRf0Zwp2Y6d3HF1cq1p08
-	 waEuyPs4lwM1IeTqLF1zyWuBJi+OnArufv404LoAotGvJYHl3tL6c58MQcMRd5N7jRj+/
-	 xZJE/Oc3SKAQnCT8X4hyuxOf3h6H7n+FRF1UlUBzvvFuTjp4hRBMe0V8t3KNf7gkSHQ==
+	t=1797811197;
+	b=CvH/dC2Uunta/WHwxbczaLcmltEaCbcFLSRgbsU4alyCcCS31GJ9Q8JOfKAt+poHZY2e
+	 jRLwI6NBj5M51SipYpNJSPY2xoL4wyWugIklwLqlqZrCKbgFqziPmp/VwjqVLR0b4ufh2
+	 nCcA7PdEHPtm/6D3QiLaeOHGfjIkRFlcwGFwhzRJTkotbwUNxicO361lNESy58hhFPNz1
+	 X6VF+z9z01yHbjtZ5hfCxO1lJwJ9GJK5LmOgSToS/B3dvVm5lcR+NZbhd68k6cWxVNJD+
+	 gLQO2QK0jEyXPOeoou+U/yGA2dCm64+umISYMA4+Aaiorea5Nz5p8Gi3sVqDJcf0WCg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797787396;
-	h=DMARC-Filter:X-Sender-Id:Received:Received:X-Sender-Id:X-MC-Relay:
-	 X-MailChannels-SenderId:X-MailChannels-Auth-Id:X-Tangy-Occur:
-	 X-MC-Loop-Signature:X-MC-Ingress-Time:Received:X-Hostinger-Mail-Ref:
-	 X-Hostinger-Mail-Id:Received:DKIM-Signature:X-CM-Envelope:X-AuthUser:
-	 X-CM-Analysis:Received:Date:From:To:Subject:Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Cc;
-	bh=0NN6gB8rv1IVok60r3EzC9c70IgY+9wBZ65FJ8lnKs0=;
-	b=xC2/CDCPSn2GGDo/taSMfQVDVWRA8Ob++tFc3+EvbtP0QMs7xT7ILWvTeA3QHNvfeDWN
-	 9iiqnDaunVLdVYg4wnL8r9An6z3ZUrIWcYcfK7QH5OhZ9qAjpYMWG06ZaSabWXDkQPkTm
-	 8GF6oaJGQr8XxXH39Fr1yi9QET1FDjC+OEZgD8JZrq3Lhp5S8W0++ueZnWva/N0FhvR5n
-	 DinYbuqveLvuMls3/zMBOlUXNBzqhH9nq+SeCfBww/3SBYb8hcV1FMsoL5geD0FAcnT2D
-	 42hj7Dg/AIHB4iiz6XMcSRNTkWgRj2Bp6P/MXimQurVx80AEORN/ZO1gnBU5U1FPEtw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797811197;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition;
+	bh=OTzZqOFXJufMHGdEy1oYrPBmL0m+rkeWCP9YWBZEnEA=;
+	b=igS3PZfOekMCek67SUuneJVdJAfZ0P2A70Kcrah307sNn+nm3H87cJk99E94OG2Yw5dz
+	 +Sqt+2kWfRr2JIV+SmCJ83EsHet19woXW+55Kccw2eMB0tFlsSnhoIZy9lf1AY6SrtP+G
+	 Eca47hM7DymroKb4TxMMvp8IxTR+XrZjH3+4gzF8WPb2zxxxE85knSEpXeWFKuUPzwjAd
+	 tL1iziF8sUQ1Aapgm+qGXNeO350g1+Q52u2Lh03qvybEeQi9DrIVL8GB+Uvug7qL/hKEo
+	 IDkHNgPoJJ/LrY+w3kFd3ap4EMWhF7NspXgU+HzIfXvPs3FKeBLvZc7L+WcKjn28NBA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=editorialinks.org;
-	spf=pass smtp.mailfrom=editorialinks.org;
-	dkim=pass header.d=editorialinks.org header.i=@editorialinks.org header.a=rsa-sha256 header.s=hostingermail-a header.b=RiOd4sOs;
-	arc=none smtp.remote-ip=23.83.220.46
-Received: from cross.yew.relay.mailchannels.net (cross.yew.relay.mailchannels.net [23.83.220.46])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V24upMot;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48009606A335
-	for <linux-man@vger.kernel.org>; Sun, 20 Dec 2026 17:23:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 48009606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=editorialinks.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=editorialinks.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B8A9606A31A
+	for <linux-man@vger.kernel.org>; Sun, 20 Dec 2026 23:59:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=editorialinks.org header.i=@editorialinks.org header.a=rsa-sha256 header.s=hostingermail-a header.b=RiOd4sOs
-X-Sender-Id: hostingeremail|x-authuser|nova@editorialinks.org
-Received: from relay.mailchannels.net (localhost [127.0.0.1])
-	by relay.mailchannels.net (Postfix) with ESMTP id D6FAC4C1E60
-	for <linux-man@vger.kernel.org>; Sun, 20 Dec 2026 17:23:07 +0000 (UTC)
-Received: from fir1.relay.mail.hostinger.com (trex-green-8.trex.outbound.svc.cluster.local [100.100.124.236])
-	(Authenticated sender: hostingeremail)
-	by relay.mailchannels.net (Postfix) with ESMTPA id 499ED4C26BC
-	for <linux-man@vger.kernel.org>; Sun, 20 Dec 2026 17:23:03 +0000 (UTC)
-X-Sender-Id: hostingeremail|x-authuser|nova@editorialinks.org
-X-MC-Relay: Good
-X-MailChannels-SenderId: hostingeremail|x-authuser|nova@editorialinks.org
-X-MailChannels-Auth-Id: hostingeremail
-X-Tangy-Occur: 6276e6440c6c69ac_1797787387792_1637795691
-X-MC-Loop-Signature: 1797787387792:1118975848
-X-MC-Ingress-Time: 1797787387792
-Received: from fir1.relay.mail.hostinger.com (fir1.relay.mail.hostinger.com
- [148.222.54.65])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384)
-	by 100.100.124.236 (trex/8.0.2);
-	Sun, 20 Dec 2026 17:23:07 +0000
-X-Hostinger-Mail-Ref: eyJfQF8iOiJcXF8vIiwicmVjaXBpZW50IjoibGludXgtbWFuQHZnZXIua2VybmVsLm9yZyIsInR
-	lbmFudCI6Im5vdmE9ZWRpdG9yaWFsaW5rcy5vcmciLCJ4X2N1c3RvbWVyIjoibm92YUBlZGl0b3
-	JpYWxpbmtzLm9yZyJ9
-X-Hostinger-Mail-Id: ff77c2a0fc9911f1969bbc2411341cb3
-Received: from smtp.hostinger.com (46.202.197.66)
-  by smtp.hostinger.com (KumoMTA 172.65.255.143) 
-  with ESMTPSA (TLSv1_3:TLS13_AES_256_GCM_SHA384)  id ff77c2a0fc9911f1969bbc2411341cb3 for <linux-man@vger.kernel.org>;
-  Sun, 20 Dec 2026 17:22:57 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=editorialinks.org;
-	s=hostingermail-a; t=1797787377;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=0NN6gB8rv1IVok60r3EzC9c70IgY+9wBZ65FJ8lnKs0=;
-	b=RiOd4sOs9xz+jlyr30CsnjhxLn7UMSIkx4AfKtnBfldzP12sIdCbUwaD2/rnaIV2PiFaZ4
-	eKnw9YKJnSbhR0W3JxVsDJQ5pTWKVb+xMNOcrgBhYQgAPffTP0cTbsBvGfLT7xbxTANVa4
-	TBEBanITOl5bYQ0Fud1zCFKOuwIEnWkWXKbNVAFMnWLBpOZzUeQyorGjbwkJb8FkwPZwqK
-	QoLZ+8hAbw889mSP88ursd6hSs8rFtLQs/LYc4/KU2fT+aSkajv7+9MY/7rCumZOFHZlcR
-	jVj0RlQGCH9vZ938RQrH8nNmc5kXPjLCz7BuwGtdFF4tU3qSiwnxf0H7sX0puw==
-X-CM-Envelope: MS4xfDBvl5/sN3bOLq/xiwvhUuXLGKtT8T2p3vNZWgQIIX5+HM1/RFKjrA30ziccZsabnBWvHKepa4a1SvcgAXg7yomnmjf/BXsZNr//oEgmDqr/fWoZlDUg Jie/9WNRh3e5EqKYHHN9bxNud+c9D3ch0KpLagjEy5JfXCdTeHGOG3GbaDuT8jHEVYiPTeabOEJJhkvBqag8aETVyWn6G67zZMBjb4e3SjzdxJPLuNaQqB0m w+hX1+zqnFYnis0QyBlrWA==
-X-AuthUser: nova@editorialinks.org
-X-CM-Analysis: v=2.4 cv=LrzAyWdc c=1 sm=1 tr=0 ts=6b280ef1 a=Um5+JYu69DgARmnbYJSeOw==:117 a=Um5+JYu69DgARmnbYJSeOw==:17 a=GcyzOjIWAAAA:8 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=lxD5f7pnv24NV6bUZaoA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10 a=zgiPjhLxNE0A:10 a=hQL3dl6oAZ8NdCsdz28n:22
-Received: from editorialinks.org ([46.202.197.66])
-	by smtp.hostinger.com with ESMTPSA
-	id iJ3XAvAOKGuOog0ABx3Hxg
-	(envelope-from <nova@editorialinks.org>); Sun, 20 Dec 2026 17:22:56 +0000
-Date: Sun, 20 Dec 2026 22:22:55 +0500
-From: "Nova" <nova@editorialinks.org>
-To: <mtk@man7.org>
-Subject: Pricing details for man7.org
-Message-ID: <7eb51d1243c92bebce45f1f4@editorialinks.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V24upMot
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A3EF01F000D9;
+	Sun, 20 Dec 2026 23:59:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797811196;
+	bh=OTzZqOFXJufMHGdEy1oYrPBmL0m+rkeWCP9YWBZEnEA=;
+	h=Date:From:To:Cc:Subject;
+	b=V24upMot3cD1eippI405ZHwTGpsTacnLPo0FoWpioB1VPB49maby51CLxu2j/m6Rs
+	 y70DFMhH15JjfR06DdLL/HuL+E6bNPET+f1GF5hmuZeT360eMXUMUUN6vJ+xhDi/V6
+	 VMS2l6aTiBLh73dWc+QMPKU4Bwrsdhq/jsflztP5lnoNzoKod8VQrD0nFjUeKu5vkb
+	 f4D6fivhlITcw+PcHcW5/hGZXFcS37tXbLlZJLFsBt0K4yb8RaLYcEdGeEwi3XUa18
+	 x8kwUshLgpQnIjql1wwkf0w29X9nBxuLFmrTei3f44XgYS1AeTmj2utLpApLglsmpw
+	 zGNbH+zEwQEow==
+Date: Mon, 21 Dec 2026 00:59:53 +0100
+From: Alejandro Colomar <alx+linux-man@kernel.org>
+To: "G. Branden Robinson" <g.branden.robinson@gmail.com>, 
+	linux-man@vger.kernel.org, Ingo Schwarze <schwarze@openbsd.org>
+Cc: groff@gnu.org
+Subject: [linux-man] man[23]/: SYNOPSIS: Use SY/YS
+Message-ID: <ayhp_nBbdYQrUuWd@devuan>
 X-Mailing-List: linux-man@vger.kernel.org
 List-Id: <linux-man.vger.kernel.org>
 List-Post: <mailto:linux-man@vger.kernel.org>
@@ -96,15 +55,70 @@ List-Unsubscribe: <mailto:linux-man+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-man+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-Cc: alx@kernel.org, linux-man@vger.kernel.org
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="iw6r5hleakcpuly3"
+Content-Disposition: inline
 
-Good day,
 
-Nova. I’m contacting you regarding potential content collaborations on man7.org.
+--iw6r5hleakcpuly3
+Content-Type: text/plain; protected-headers=v1; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+From: Alejandro Colomar <alx+linux-man@kernel.org>
+To: "G. Branden Robinson" <g.branden.robinson@gmail.com>, 
+	linux-man@vger.kernel.org, Ingo Schwarze <schwarze@openbsd.org>
+Cc: groff@gnu.org
+Subject: [linux-man] man[23]/: SYNOPSIS: Use SY/YS
+Message-ID: <ayhp_nBbdYQrUuWd@devuan>
+MIME-Version: 1.0
 
-Could you outline your pricing structure for publishing both general niche content and material related to iGaming? We would need 2 dofollow links incorporated, with payment made once links are confirmed live. Are there specific word count requirements for submissions?
+Hi!
 
-Talk soon,
-Nova
+I've finally migrated to using SY/YS in the SYNOPSIS.  This is something
+I had been working on for more than 2 years.  It will significantly
+reduce the amount of manual work needed for writing nicely-formatted
+function prototypes, and thus will reduce my work, and also the work
+(and learning curve) of contributors.
+
+This initial patch uses SY/YS in a way that is compatible with old
+versions of groff(1) and mandoc(1).  A minor issue with this change is
+the addition of one space before the opening parenthesis of the
+function.
+
+Once mandoc(1) releases (Ingo, do you have any updates on that?) their
+next version, I'll apply a small patch removing that spurious space
+(using a feature available in the latest groff(1) and mandoc(1)).
+
+I hope mandoc(1) will release soon, to make this intermediate state
+short.  In any case, I finally decided the maintenance burden of
+delaying this was not worth saving that extra space, so I've applied the
+change already.  Sorry for the space!  :)
+
+
+Have a lovely night!
+Alex
+
+--=20
+<https://www.alejandro-colomar.es>
+
+--iw6r5hleakcpuly3
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAABCgAdFiEES7Jt9u9GbmlWADAi64mZXMKQwqkFAmsoa/kACgkQ64mZXMKQ
+wqmyVxAAmRhRgp8K4+rF9Nc/s6FUNqQKY/fHXicERE8+BE+XQo/rr5mwTBAvH9Yp
+3VScsAqOVFF+mk/6fJpQianSAwhGcjdl91q/zjZTsUVYvYD9Jt3SkDsbFZDIbtGJ
+Bvw9xkSGeb00LwcIEONtBcRDY9dUS5E2ElBxajQ3R8jOX13cCQvdu+mLdEnuvgic
+jZZxJ5DRfZbyM5clyzCsOCiM7qZ9fBRXAUtTf3ofMVZmyR89kAN84uTvfBKJUWaR
+oZcrpZLubLZuqbZADBdN8MZ+A5KbUsDyEOpcM2aJGe7+n93I7hidrPOspFIkghcQ
+ksdYx7ZfYM58+j5QDYKgVTkDs+5+vmZyjyzdfxsOZXo2tiYoTpznfHD4FRiVHlqq
+69BTFt+fzYHf9c72HsGg3F2GV8hvmUx/EfocbiP72Bivx8GQ9rKL6FdaZBTYxO/Z
+3bQFJhDKG69PdrP9z7XwIuSnLWIaVMb/V3EstcuuX0kHH7pKTz1zedfS5Bq0K3O7
+uSEAFyK8GZJTfSekNfeiRelq7T5RLNmXMZToH4uIqvQX37SdfbjuLwGRr0finiFQ
+qn/EEp4o9eY3CNO3wax4NsKDJ4Ywvfs/jTYqbrc4zFIKa4blEfomNOnlM7k0Te3A
+klFJ78USCreLSv4UaOnzuT/Lge2cHxcqxHAhYU3x407Rn2jkdxA=
+=1bJQ
+-----END PGP SIGNATURE-----
+
+--iw6r5hleakcpuly3--
