@@ -1,92 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=23.83.208.66
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797817353;
-	b=THaNnbSapyhOOLEVC0uMO8uXns5iXp7HLVNlv22t1Gs6FA/H3yQS34w1ULCZLEjnX3yj
-	 HCij5WRrri9dw1qrWT7i/hJDt/4orZ8JMmDej5bZOEbhT0TG4VcW4O/1w5HSLVWV5HpgR
-	 UePezkz0Yry+m/nHWZmPgd6ueRtkYbxpZi1SpatoOw9n6hOejgWe47Z6S+ZlnYVvqRBgB
-	 4NGESGthl8JGne5BhUr2KBDSLEIsp6v6LRGtFSRGd4syfWSgOVmyubo7xRVl5CFEl1LLE
-	 0wam+FHy+71w4C/TO4EYJlIHebh4TRKgwE/3p0xttrhOYBKDct38tSqNQ2rmxAmkWEA==
+	t=1797897234;
+	b=NmNvQy8mdPk2sULZ0slHgLP0zWNTtLYRdWNdowPWeYlmali9UxGfyrwoftxkas8udciQ
+	 QRK7Cq2+sltJcE44xrXw2fG6ZxUfNrmp6nY5+H3J4qq9bDCNyFooR+SyqUYb7JRyJCDCC
+	 ijqW89RiQ8tfS8/+2uaPTyu0VHlTxKTnZ/GU3b7itpskSkwcEfxAbHtGfFsPOLn+Dj+cx
+	 y2ydfGBgRtA7k5zKffjDZNfj0WyCYLspapF0RvwH+hjIcwFiMCqEW3U6wqTFqrGiUp+CY
+	 u5sHzRouOYmVjOBihxn4OVSAZiCBkH/mqWmbKstNfLfzQuGuDDL37pHt551V3uH49jw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797817353;
-	h=DMARC-Filter:X-Sender-Id:Received:Received:X-Sender-Id:X-MC-Relay:
-	 X-MailChannels-SenderId:X-MailChannels-Auth-Id:X-Tangy-Cellar:
-	 X-MC-Loop-Signature:X-MC-Ingress-Time:Received:X-Hostinger-Mail-Ref:
-	 X-Hostinger-Mail-Id:Received:DKIM-Signature:X-AuthUser:X-CM-Envelope:
-	 X-CM-Analysis:Received:Date:From:To:Subject:Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Cc;
-	bh=Fgem5h4oYTntzPSGGm+WjiDZqfP+lAM7l4ksPRezSu4=;
-	b=NglyKbdJgi4o3Z05eo50LrUyT8XMueFcHYxm5RjgDYeeyD9Z+dQ17Z5b13+DvW5nIiA5
-	 DbDC+1BTTAiWCBmcpP+8ijcWFPlH8Nj5ED7dbMhe0P9WdA9MxsTl/nJLX2xfwjiS1LWfw
-	 EJxoxfhCG2rkDcKx8lOD91++AdxCnhz5M0R8PWCzVkoMhRqb61iHGOXPbVV1VYBdMdqV9
-	 ggHab1vcaJ2Qh9+jjdQUt4YEZLAYzmmK9gWdXDwhhaxxDU/I2kZ+eNWYFxOFFInKTeUhH
-	 Xc6x/NnhfDnqeE8mIGgjTc5n1/KONMG/ympu0JCNwaJpKiNpD83qaasjFivzzNnyyyw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797897234;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=6T3xwOdDNOExvgCc8PqnbL8X5sPHhqU3ofZBX4HKSU4=;
+	b=y7h+coYmLgU3j3PaAHv0shNs70B9f0z+LKgF5JcEUmKTVqt+qSrHqaso1FQoKNSHX1X3
+	 Q4eCIBTbe1vDIMOIIOsz2lsT7EHhpBeVVJ/Pxe8VFRREDHIgDtSVcOs8yIEXonSX9k6OQ
+	 cwaGLWFJ7rg+ZHJhM21GXUTDpts0vdoSq7kKZ3ggUf+ZAOpojoZZlZC49M3Npbd0VkW8t
+	 5Wa4ZQwJ0sjWp1VdqQ6pRMrZ4HkNDrleok+5wYc01QGCeH0ApkjG89IkCaAPLcmwamY4K
+	 3zYzN7pK0ZPThHxhv8IBDM67eCrK4FqXNbZig7PgNxzPssdZsTYDP9HaJptOasOzstA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=editorialinks.org;
-	spf=pass smtp.mailfrom=editorialinks.org;
-	dkim=pass header.d=editorialinks.org header.i=@editorialinks.org header.a=rsa-sha256 header.s=hostingermail-a header.b="pp/G8TeG";
-	arc=none smtp.remote-ip=23.83.208.66
-Received: from gecko.apple.relay.mailchannels.net (gecko.apple.relay.mailchannels.net [23.83.208.66])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JXws3InJ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A610606A332
-	for <linux-man@vger.kernel.org>; Mon, 21 Dec 2026 01:42:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6A610606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=editorialinks.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=editorialinks.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5382606A31A
+	for <linux-man@vger.kernel.org>; Mon, 21 Dec 2026 23:53:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=editorialinks.org header.i=@editorialinks.org header.a=rsa-sha256 header.s=hostingermail-a header.b=pp/G8TeG
-X-Sender-Id: hostingeremail|x-authuser|olivia@editorialinks.org
-Received: from relay.mailchannels.net (localhost [127.0.0.1])
-	by relay.mailchannels.net (Postfix) with ESMTP id 38A6D801D70
-	for <linux-man@vger.kernel.org>; Mon, 21 Dec 2026 01:42:25 +0000 (UTC)
-Received: from fir1.relay.mail.hostinger.com (100-100-247-33.trex-nlb.outbound.svc.cluster.local [100.100.247.33])
-	(Authenticated sender: hostingeremail)
-	by relay.mailchannels.net (Postfix) with ESMTPA id 8FD8D801C1B
-	for <linux-man@vger.kernel.org>; Mon, 21 Dec 2026 01:42:24 +0000 (UTC)
-X-Sender-Id: hostingeremail|x-authuser|olivia@editorialinks.org
-X-MC-Relay: Good
-X-MailChannels-SenderId: hostingeremail|x-authuser|olivia@editorialinks.org
-X-MailChannels-Auth-Id: hostingeremail
-X-Tangy-Cellar: 55ec80817232a6aa_1797817345142_3294509624
-X-MC-Loop-Signature: 1797817345141:3611464682
-X-MC-Ingress-Time: 1797817345141
-Received: from fir1.relay.mail.hostinger.com (fir1.relay.mail.hostinger.com
- [148.222.54.65])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384)
-	by 100.100.247.33 (trex/8.0.2);
-	Mon, 21 Dec 2026 01:42:25 +0000
-X-Hostinger-Mail-Ref: eyJfQF8iOiJcXF8vIiwicmVjaXBpZW50IjoibGludXgtbWFuQHZnZXIua2VybmVsLm9yZyIsInR
-	lbmFudCI6Im9saXZpYT1lZGl0b3JpYWxpbmtzLm9yZyIsInhfY3VzdG9tZXIiOiJvbGl2aWFAZW
-	RpdG9yaWFsaW5rcy5vcmcifQ==
-X-Hostinger-Mail-Id: c3d2ebddfcdf11f1be9cbc2411761c95
-Received: from smtp.hostinger.com (2a02:4780:b:2000:0:1885:bb1d:1)
-  by smtp.hostinger.com (KumoMTA 2606:4700:90:0:f225:a1af:129b:4ba1) 
-  with ESMTPSA (TLSv1_3:TLS13_AES_256_GCM_SHA384)  id c3d2ebddfcdf11f1be9cbc2411761c95 for <linux-man@vger.kernel.org>;
-  Mon, 21 Dec 2026 01:42:21 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=editorialinks.org;
-	s=hostingermail-a; t=1797817341;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=Fgem5h4oYTntzPSGGm+WjiDZqfP+lAM7l4ksPRezSu4=;
-	b=pp/G8TeG8NSUHfP5NF2ZndPxGpYSYBw/6VekAhsgzcWQcWltwXMcQ/fOZSy58SzeVn2kpr
-	DLxHNwk8ZG+zeTJ5ZQKy6UIicjN02BYs+V1ZLtmBqos5aT+rN23dFu7xu0xyQT9x5TJbbM
-	hqRg8nm1hnhXPrS3A/B/c6FKOgbiJ/+QKh5RDPAsNYbhcjl7nQGJPGghBl2hHnXWJeue6K
-	/53PQpcUV9aNZr+/1E4DUL4o6DDrftRhroKn4a3ynykvAIIYgQUHe/DaDdfeQNefTgfSzC
-	Z4h2aHvI2dlWLJ0DlRPDEZNiOGwPCK04KsldLpRVXZesiPcBOP2363GrbWVngA==
-X-AuthUser: olivia@editorialinks.org
-X-CM-Envelope: MS4xfEymK1K5XQC1CYaCuBnPD0xHogNZ9SI41SRq8oS9SLwW8jKbKcAFrCIeAIVsUjiw0SqCWwSKf12IA31Mn5Tv/rbjEBGpGHb0y+Fpymx21KowhNC9F9Wq vrS4Ec/OZqhvm0C9/54WpknsId8LGipXUWJdceJo/KF8mL9Jt6FBAaprwjvKLZuAu1wvDF+s+xLiHz7fXbBA+z0Cgkh0lruXF3TJdSiNjlcygjPUJBRWJtcH jpZaj9fJ6GLHAzQa9YItKuF6rEG3CNmO25CwZTFmf8tE9KlMjrcNHLfALtqvRdSB
-X-CM-Analysis: v=2.4 cv=ZJmFmm7b c=1 sm=1 tr=0 ts=6b2883fd a=HTs4S8pAQzLTO6vAEp9Z8w==:617 a=GcyzOjIWAAAA:8 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=zdhYZlImjVNJvQC9rmgA:9 a=QEXdDO2ut3YA:10 a=zgiPjhLxNE0A:10 a=hQL3dl6oAZ8NdCsdz28n:22 a=RADZSm3owst0GkL05-i7:22
-Received: from editorialinks.org ([2a02:4780:b:2000:0:1885:bb1d:1])
-	by smtp.hostinger.com with ESMTPSA
-	id WGOBJ/yDKGsuBxoAxlLz3w
-	(envelope-from <olivia@editorialinks.org>); Mon, 21 Dec 2026 01:42:20 +0000
-Date: Mon, 21 Dec 2026 06:42:19 +0500
-From: "Olivia" <olivia@editorialinks.org>
-To: <mtk@man7.org>
-Subject: Publishing options on your site (man7.org)
-Message-ID: <2e74463267483fb8777878fb@editorialinks.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JXws3InJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A462E1F000D9;
+	Mon, 21 Dec 2026 23:53:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797897234;
+	bh=6T3xwOdDNOExvgCc8PqnbL8X5sPHhqU3ofZBX4HKSU4=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=JXws3InJgLyNbX8W/0o40oUN7PFmxjaGH5bLbQS82VRNcgz+3UDVfaevWrmE8Z9Jq
+	 K5RxO3iqZ9VRU1Hd1bgbzu5lBAb315RDX5qX8pD/pjevzFGww0IMwjzw82HaKN95UL
+	 HoaoSe7CivkoSjhqDGkpy6yHC3Uzb5Jwi9sWbCR1xOhhl+iRjzBxXOVPlCi57KWVOU
+	 3IsVQ6aO9Tvhy47sjDBc2En1UmYXIgMbmTilI2oIJITGR9QQ3gm31W6cUzEG0PnHbh
+	 KAT5n/gFDny4UT4dwAIaHJO9CLnwQ69c7vzhAWfsvc84OsYy/P6il0qBbGxj5V89RM
+	 nco6ZSyVN+VzQ==
+Date: Tue, 22 Dec 2026 00:53:50 +0100
+From: Alejandro Colomar <alx+linux-man@kernel.org>
+To: Helge Kreutzmann <debian@helgefjell.de>
+Cc: alx@kernel.org, mario.blaettermann@gmail.com, 
+	linux-man@vger.kernel.org
+Subject: Re: Issue in man page io_destroy.2
+Message-ID: <aym64Olpjiem8rjH@devuan>
+References: <awricoQ0CNARgIaP@meinfjell.helgefjelltest.de>
+ <aybsZh9oTRFk4q3D@devuan>
+ <aydkI5MSNFX-B9L_@meinfjell.helgefjelltest.de>
 X-Mailing-List: linux-man@vger.kernel.org
 List-Id: <linux-man.vger.kernel.org>
 List-Post: <mailto:linux-man@vger.kernel.org>
@@ -96,15 +58,142 @@ List-Unsubscribe: <mailto:linux-man+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-man+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-Cc: alx@kernel.org, linux-man@vger.kernel.org
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="vxde3cy5zz3cqrlv"
+Content-Disposition: inline
+In-Reply-To: <aydkI5MSNFX-B9L_@meinfjell.helgefjelltest.de>
 
-Hello man7.org team,
 
-Olivia here. I've reviewed man7.org and am interested in understanding your publishing options.
+--vxde3cy5zz3cqrlv
+Content-Type: text/plain; protected-headers=v1; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+From: Alejandro Colomar <alx+linux-man@kernel.org>
+To: Helge Kreutzmann <debian@helgefjell.de>
+Cc: alx@kernel.org, mario.blaettermann@gmail.com, 
+	linux-man@vger.kernel.org
+Subject: Re: Issue in man page io_destroy.2
+Message-ID: <aym64Olpjiem8rjH@devuan>
+References: <awricoQ0CNARgIaP@meinfjell.helgefjelltest.de>
+ <aybsZh9oTRFk4q3D@devuan>
+ <aydkI5MSNFX-B9L_@meinfjell.helgefjelltest.de>
+MIME-Version: 1.0
+In-Reply-To: <aydkI5MSNFX-B9L_@meinfjell.helgefjelltest.de>
 
-Could you send details on pricing for general niche articles versus iGaming-specific content? Both permanent placements and 12-month durations are of interest, with 2 dofollow links required. Please also specify the article length expected for these publications. Our standard practice is to remit payment once placements are confirmed live.
+Hi Helge,
 
-Talk soon,
-Olivia
+> Date: 2026-12-20 05:14:11+0000
+> From: Helge Kreutzmann <debian@helgefjell.de>
+>
+> Hello Alex,
+> Am Sat, Dec 19, 2026 at 09:43:43PM +0100 schrieb Alejandro Colomar:
+> > Hi Helge,
+> >=20
+> > > Date: 2026-11-28 14:17:22+0000
+> > > From: Helge Kreutzmann <debian@helgefjell.de>
+> > >
+> > > Without further ado, the following was found:
+> > >=20
+> > > Issue:    In the synopsis the parameter is "ctx_idp", here the =E2=80=
+=9Cp=E2=80=9C got missing.
+> >=20
+> > I can't find this bug in this page.
+>=20
+> It is present in all distributions we support, can you double check?
+
+I see it in io_destroy.3, but not in io_destroy.2.  You sent two
+reports, one for each, so I'm not entirely sure if it's a mistake on
+your side or mine.
+
+Let's wait for a release, and if in the next release you still see this
+issue, please report it again; no worries.
+
+> > > "The B<io_destroy>()  system call will attempt to cancel all outstand=
+ing "
+> > > "asynchronous I/O operations against I<ctx_id>, will block on the com=
+pletion "
+> > > "of all operations that could not be canceled, and will destroy the I=
+<ctx_id>."
+>=20
+> helge@twentytwo:~/texte/TODO$ LC_ALL=3DC man io_destroy | grep ctx
+>      long io_destroy(io_context_t *ctx_idp);
+>      The io_destroy() system call will attempt to cancel all outstanding =
+asynchronous I/O operations against ctx_id, will block on the completion of=
+ all operations that could not be canceled, and will destroy the ctx_id.
+
+This seems to be io_destroy.3, for which you reported this in
+a different email.
+
+	$ mansectf SYNOPSIS man/man2/io_destroy.2 | cat
+	io_destroy(2)                 System Calls Manual                 io_destr=
+oy(2)
+
+	SYNOPSIS
+	     #include <linux/aio_abi.h>    /* Definition of aio_context_t */
+	     #include <sys/syscall.h>      /* Definition of SYS_* constants */
+	     #include <unistd.h>
+
+	     int syscall( SYS_io_destroy, aio_context_t ctx_id);
+
+	Linux man=E2=80=90pages (unreleased)         (date)                       =
+io_destroy(2)
+	$ mansectf SYNOPSIS man/man3/io_destroy.3 | cat
+	io_destroy(3)               Library Functions Manual              io_destr=
+oy(3)
+
+	SYNOPSIS
+	     #include <libaio.h>
+
+	     long io_destroy( io_context_t *ctx_id);
+
+	Linux man=E2=80=90pages (unreleased)         (date)                       =
+io_destroy(3)
+
+>=20
+> As you can see, in the first line it is "ctx_idp" (last letter is a
+> "p"), while in the second line, it is "ctx_id" (no "p" at the end).
+
+Yup, I acknowledge the typo in io_destroy.3, which I fixed last week.
+You reported it in
+	Message-ID: <awricgGc2xtTqM0v@meinfjell.helgefjelltest.de>
+
+
+Have a lovely night!
+Alex
+>=20
+> Greetings
+>=20
+>            Helge
+>=20
+> --=20
+>       Dr. Helge Kreutzmann                     debian@helgefjell.de
+>            Dipl.-Phys.                   http://www.helgefjell.de/debian.=
+php
+>         64bit GNU powered                     gpg signed mail preferred
+
+
+
+--=20
+<https://www.alejandro-colomar.es>
+
+--vxde3cy5zz3cqrlv
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAABCgAdFiEES7Jt9u9GbmlWADAi64mZXMKQwqkFAmspvA4ACgkQ64mZXMKQ
+wqlHSQ/9H8G+a6J4gMmr3QvcERskUUSwOlBRoN3BpZYM/prxAaULGKwyxjc5R9Ob
+FRfAB7b3UtswcXT/mGqeywfPSKEILP9XBxo4BLJu9OHfuJ1ps0uKid/QXwKwNXa9
+61Ab+e8GbJE2BG6DdRqK7rEMrKvPb3bEo02pdHejXiT/Jp+xVkR+yHszC5hXwrRp
+8l8B5EejGu/5RO7aOAXqgPYH2YBWuSazh17XxxUX8Cj8fIm44Gwo5MvEY5PBAC7F
+/Yv0B6ytw+2VTz+XRHTJA+xxoSksKvRfMbk0KaQ2GkIvbqKK71X8PYD55aupR2Po
+UWDgjh6CgjbMuymJN+DzuoAsqlQk4XjANafWBG3rWp1ZJMtezzqlEn7DcBskHqv6
+jrRp/a+5QpONzgsxKn/dMYV3X2/5R1ABLU0R5hnqeGai5/7ZYeMA28bKNmhVrljz
+UJKC2R/9Aa591fTGxy6FWK1FF7iTmpzbZQimabOuisnWItLYremQ+jRlqeTnXvZI
+5kklEnByBGwyJxvACxlGzFu7RyQEbst0nTgiKP3M16MVsTKyj7Cmv+jBQe1KRxhC
+y+PA5ga/+T0yOR33cO98O6DDVsq0pjS9vkk6U3+q7cDDXvrV7xT4nUZTWEZNqVoS
+VF6/cmzShlgWCxf4jM1szXWRRvyk41DK1ap9RuwTbK4/X+FeWS0=
+=A5s4
+-----END PGP SIGNATURE-----
+
+--vxde3cy5zz3cqrlv--
