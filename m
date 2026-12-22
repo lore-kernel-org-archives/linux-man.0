@@ -1,65 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.33.249.212
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797956837;
-	b=4Xx8FEpocDoHrRrDgFKetoOvcYs7GSr6rNhdjqPt6a1wcY+9v9GPCvVxnXUDR+e2GRTZ
-	 9+rIKgLZufoS9LygtdQ8G5yRytJBSD7YmYjS+ShLxKrRvsLMHH6ljU7OA9sAVCY7xw0PD
-	 xiquk8twAQ+3gNXB6DeTi+Uee7PARUQubcKX+pngG/S8uidQPhahmnQTQG4MYnupnClLa
-	 EbuIAjXsNSwQPPvpVmnLI8FZv5sUNMdb338A6daDxeW4giAFOzvNzs5cWCgj2ba3jdOsf
-	 gv8ReJ7/S7PMsTyOyD4tQRDPv+BU6Jz/hUfGdFzToGRqe9v6hz8edmkQoXcK77tu1Eg==
+	t=1797958197;
+	b=blPWABAly0cBHwf/At2R5FwSrfUQXO0v9MaGDScJnYb6LVI+qD5mQqvMslweL+JMdcaq
+	 yoFCK2Wn3loVRgc9/wlJl6NL7MKKjwMy7MXcWGIdmItQ+x4acU175NGotFb6b1dRDrJM0
+	 wzsjVO6U3nMuloWyzH3bm+yeHWLVx/2ypRHeMSeRVXKhoZ8BYy9n7U3r4RIr93+pc70TT
+	 IYX4XIlJhDBOtlyrC/CV3SHWjv1xvwKX0XLxz2lTs1z7pVYVaMcA/BTzKYt2P6pomikpe
+	 GbkkRFtFouZezrPabHfg9zEBI1YqHJL2B/vHQus3VhVHEjvM1hbuiACDd436tmMu+5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797956837;
-	h=DMARC-Filter:Received:Received:Received:Received:From:To:CC:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy:DKIM-Signature:x-ovh-tracer-id:X-VR-SPAMSTATE:
-	 X-VR-SPAMSCORE:X-VR-SPAMCAUSE;
-	bh=E9o+q7XMHavJXN91XRQW3wmgBxEAcmWlMtUXqzOwReg=;
-	b=UZ1GjzEWXTDNZiaa8AD6acuCgi2jcN2plpAeb0TiGC7jsrH2zHgImsGNENySjpdyDDQf
-	 J5v2IY4NOZz75cBRwVxQqsq2YBAZdfYdka2k3L5mbxLsVvOKmNZTIJ9jNDgEcBOqfmJYG
-	 oKr5rQMZDHIomzwfzXzoefHSc0XWSpiKMiUKmPMwrUP2+JKfiD6ZI20ngLxN+SyRZN52I
-	 imdG4qpM39l5XCajjLCEj3TE8zZwogsklThsH1LBNCH/86l91lDnVjNJAw0Hc9FVyzXrN
-	 RVhSzPXLlzdxiMzR9I0cL/LGjo3XRachtxgOB2n1uLjvadcVypajSAfvjmAIYl9d4Aw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797958197;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=6QWygTTCA/4hAe/pb/Vp8AZJU5tTJ79IswNAktoTPEI=;
+	b=n0JeV2L8uQ09QvgkUAy+Rv+Cqeh1T4U1HnA9fwGKFliJyLWJAXp1hgteVN4dK8lEhZSA
+	 6k2gFluArSF+mtzsqgnv7v3vSAo/EUUrVRUhrbdkgFWVwYosSxcnDWyHpWaYBZbwQyhT3
+	 bmF0cZPlm5tbFcn6pucgjWIuWzMT4nYQqNaOcEGDVlHDL9vMVDdF+Wd6u8AJzFdibfEBP
+	 LOgbiZQvKxWcQNPS8Lva1e796rHku5ZxTFV5FrginYvWLjtPVCcydNImhpthIST90YIbI
+	 EBk/GDESHjiestle3ogO5C80+UOtZfEsu3iebd86vHc6Knfa/kp/zsYw6zWFj293rjA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=buffet.re;
-	spf=pass smtp.mailfrom=buffet.re;
-	dkim=pass header.d=buffet.re header.i=@buffet.re header.a=rsa-sha256 header.s=ovhemp1250268-selector1 header.b=CNIpjdsu;
-	arc=none smtp.remote-ip=178.33.249.212
-Received: from 4.mo565.mail-out.ovh.net (4.mo565.mail-out.ovh.net [178.33.249.212])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EdYBNUOu;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BD2A606A684
-	for <linux-man@vger.kernel.org>; Tue, 22 Dec 2026 16:27:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6BD2A606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=buffet.re
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=buffet.re
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFC01606A31A
+	for <linux-man@vger.kernel.org>; Tue, 22 Dec 2026 16:49:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=buffet.re header.i=@buffet.re header.a=rsa-sha256 header.s=ovhemp1250268-selector1 header.b=CNIpjdsu
-Received: from director3.derp.mail-out.ovh.net (director3.derp.mail-out.ovh.net [79.137.60.223])
-	by mo565.mail-out.ovh.net (Postfix) with ESMTPS id 4jv0rh3ybPz5y8n;
-	Tue, 22 Dec 2026 16:27:00 +0000 (UTC)
-Received: from director3.derp.mail-out.ovh.net (director3.derp.mail-out.ovh.net. [127.0.0.1])
-        by director3.derp.mail-out.ovh.net (inspect_sender_mail_agent) with SMTP
-        for <mic@digikod.net>; Tue, 22 Dec 2026 16:27:00 +0000 (UTC)
-Received: from DAG5EX1.emp3.local (unknown [10.111.182.185])
-	by director3.derp.mail-out.ovh.net (Postfix) with ESMTPS id 4jv0rh0VC0z1y2G;
-	Tue, 22 Dec 2026 16:27:00 +0000 (UTC)
-Received: from localhost.localdomain (88.142.38.18) by DAG5EX1.emp3.local
- (172.16.2.51) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Tue, 22 Dec
- 2026 17:26:59 +0100
-From: Matthieu Buffet <matthieu@buffet.re>
-To: Alejandro Colomar <alx@kernel.org>
-CC: =?UTF-8?q?Micka=C3=ABl=20Sala=C3=BCn?= <mic@digikod.net>, "G . Branden
- Robinson" <g.branden.robinson@gmail.com>, =?UTF-8?q?G=C3=BCnther=20Noack?=
-	<gnoack3000@gmail.com>, <linux-man@vger.kernel.org>, Matthieu Buffet
-	<matthieu@buffet.re>
-Subject: [PATCH] man/man7/landlock.7: Clarify AF_UNSPEC sendmsg wording
-Date: Tue, 22 Dec 2026 17:26:43 +0100
-Message-ID: <20261222162643.46648-1-matthieu@buffet.re>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <ayRbhN8AbcPPPXpH@devuan>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EdYBNUOu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1F9301F000D9;
+	Tue, 22 Dec 2026 16:49:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797958197;
+	bh=6QWygTTCA/4hAe/pb/Vp8AZJU5tTJ79IswNAktoTPEI=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=EdYBNUOunDQKgtcP8q0yXpM82uYXazIU/ZpXmEwJTI6CG9xNaJz4xtby66IOmMkNx
+	 4dCN+9/NzW39PUYwck+X5OJdEcxVaOkcJMQC9yEZO2V02XsdJMU7PhzICbdYWRYAY7
+	 +QDV7atdvU0TO5j72R0+n8/oL5Mf7S/MuTgZ2tqetLgQHrVQFm9yQWwUrWAJRe6Ivi
+	 xwwsv7s2CuE7rP8xIyFFf2v4wJsT/ffSW9wvIso8cjWd7lixPDqw/rbmDOKu7hoZoQ
+	 yxH1PDX+Mmdp3WYAEK2eiGBCqKTebQOl/O8bjWWIN5Fl/IRpLjfwk+mPm6Qj7HPX0E
+	 CCU9BqEU6IoHQ==
+Date: Tue, 22 Dec 2026 17:49:53 +0100
+From: Alejandro Colomar <alx@kernel.org>
+To: Matthieu Buffet <matthieu@buffet.re>
+Cc: =?utf-8?Q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>, 
+	"G . Branden Robinson" <g.branden.robinson@gmail.com>, =?utf-8?Q?G=C3=BCnther?= Noack <gnoack3000@gmail.com>, 
+	linux-man@vger.kernel.org
+Subject: Re: [PATCH] man/man7/landlock.7: Clarify AF_UNSPEC sendmsg wording
+Message-ID: <ayqpzBHwglMNTzX0@devuan>
 References: <ayRbhN8AbcPPPXpH@devuan>
+ <20261222162643.46648-1-matthieu@buffet.re>
 X-Mailing-List: linux-man@vger.kernel.org
 List-Id: <linux-man.vger.kernel.org>
 List-Post: <mailto:linux-man@vger.kernel.org>
@@ -69,65 +58,111 @@ List-Unsubscribe: <mailto:linux-man+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-man+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: CAS7.emp3.local (172.16.1.7) To DAG5EX1.emp3.local
- (172.16.2.51)
-DKIM-Signature: v=1; a=rsa-sha256; d=buffet.re; s=ovhemp1250268-selector1;
- c=relaxed/relaxed; t=1797956819; h=from:to:subject:date;
- bh=E9o+q7XMHavJXN91XRQW3wmgBxEAcmWlMtUXqzOwReg=;
- b=CNIpjdsuiYu8aYWD7lnVS6VkWHMq2fKo6WzbQjaCD8Do/7GKBNkbm/y8NqEEzBx1JdKVEZ+O+XpNtONsdLmZ53tPetGuhyFImTDjN3OmQ1nRpukLQLneW6SnfZkW6KzERn1OZIV0cMaIuFu4IhGn8OoK8h8aSFelVhryK7mmY4R5vr0qZ+kl+LfpUeafbFhrktABnmJhFYPTQrKc69EdcNrX5uyteXbaV3gXFvegQGQBEmbaFySZxY5X9BQwRpksnwPeFcv4G4XTF9A6VxY2FnxcApY6UMIFG9xqcxMG1mfcU9Ipjl09RwsfwM+WUKGEFBGMaeS9NCCciAYCikXhUw==
-x-ovh-tracer-id: 11877118121235800598
-X-VR-SPAMSTATE: OK
-X-VR-SPAMSCORE: -100
-X-VR-SPAMCAUSE: dmFkZTEeMabV9ykT2DAnq+dqUnhmp+EXZrcKL6P6Fu/e/0Atqf0QLc3+p6+PFrxB5T7ZPSIrJpZPcEfNCBfAcrZ8uZwXhjlEPNe1t61TThP28yuph7WtX8BS1CUTm0ogMXVUjtCNnlx0yLgKrU3GK/joYkyecI15UniC/lokJ01zJfUAR0hsdP1rnB8FJx++TT+1ohhE/95qKEOtgDI2EdqbThcV2DBlMDqWeRADUhTP4SFpqAG5v2bJEJ2LXCuv0xLD275lBomk2XG5eXOofElP7ojVgmTvlSkKQQWY4QE0JQNzRpIa6EFQKAotcUMr9zmUzijPcFASiNYWCYy42MZweW3UM1As6//MBb2D0bu5b+53fPx64TtzdfKat6Q/93dsFlI8zx1XLVoWi7u6dWdOaKLSizFSYSgTwZz8uwP7INk+LhJXToRsKzy40wakYvJRBAFVyhdxQjViqOoHQ9u8PKbD5EFFzMrkW/nNqUB5tPlfMiDOEV45o24zC3CO/Hs8raO1BVim0nS4zLkL9cw5jowJNL6tmY/cEdb4qO7hd8fymVCHpe05QHzzeqnpWhMnelPaT5ScKwoX44mCcq2NLVDiKn2CYX5glxA3HEMUsCnjHexqMAil/NQGiAkvKs3gf21CQpvuKXBuEGGSwkmPuGO9+rh1vBR2GarA+j4X7l9zDw
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="mq632jsi4qpatstj"
+Content-Disposition: inline
+In-Reply-To: <20261222162643.46648-1-matthieu@buffet.re>
 
-"sending datagrams" can be interpreted as connect()-ing then using
-send(). But this paragraph on AF_UNSPEC is only meant to be about
-sendto(), sendmsg(), sendmmsg(), and IORING_OP_SENDMSG. The connect()
-syscall does not accept AF_UNSPEC at all. Make this distinction clearer.
 
-Signed-off-by: Matthieu Buffet <matthieu@buffet.re>
----
-Hi Alex,
+--mq632jsi4qpatstj
+Content-Type: text/plain; protected-headers=v1; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+From: Alejandro Colomar <alx@kernel.org>
+To: Matthieu Buffet <matthieu@buffet.re>
+Cc: =?utf-8?Q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>, 
+	"G . Branden Robinson" <g.branden.robinson@gmail.com>, =?utf-8?Q?G=C3=BCnther?= Noack <gnoack3000@gmail.com>, 
+	linux-man@vger.kernel.org
+Subject: Re: [PATCH] man/man7/landlock.7: Clarify AF_UNSPEC sendmsg wording
+Message-ID: <ayqpzBHwglMNTzX0@devuan>
+References: <ayRbhN8AbcPPPXpH@devuan>
+ <20261222162643.46648-1-matthieu@buffet.re>
+MIME-Version: 1.0
+In-Reply-To: <20261222162643.46648-1-matthieu@buffet.re>
 
-Indeed, I see now how that could be read as being about connect(). I
-wanted to avoid listing all functions explicitly, hopefully this fix
-is clearer.
+Hi Matthieu,
 
-Have a nice day,
+> Date: 2026-12-22 17:26:43+0100
+> From: Matthieu Buffet <matthieu@buffet.re>
+>
+> "sending datagrams" can be interpreted as connect()-ing then using
+> send(). But this paragraph on AF_UNSPEC is only meant to be about
+> sendto(), sendmsg(), sendmmsg(), and IORING_OP_SENDMSG. The connect()
+> syscall does not accept AF_UNSPEC at all. Make this distinction clearer.
+>=20
+> Signed-off-by: Matthieu Buffet <matthieu@buffet.re>
+> ---
+> Hi Alex,
+>=20
+> Indeed, I see now how that could be read as being about connect(). I
+> wanted to avoid listing all functions explicitly, hopefully this fix
+> is clearer.
 
- man/man7/landlock.7 | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+Thanks!  I've applied the patch.
 
-diff --git a/man/man7/landlock.7 b/man/man7/landlock.7
-index 394e8e725f2a..0899edce8276 100644
---- a/man/man7/landlock.7
-+++ b/man/man7/landlock.7
-@@ -335,13 +335,17 @@ and as such is always allowed.
- If
- .B LANDLOCK_ACCESS_NET_CONNECT_SEND_UDP
- is handled,
--sending datagrams to explicit addresses of the
-+passing an explicit destination address of the
- .B AF_UNSPEC
--family on IPv6 UDP sockets
-+family to a datagram-sending call such as
-+.BR sendto (2)
-+or
-+.BR sendmsg (2)
-+on an IPv6 UDP socket
- is not supported
- and always results in a denial,
--as if the policy rejected it:
--use a NULL address instead to get the same semantics
-+as if the policy rejected it.
-+Use a NULL address instead to get the same semantics
- inside and outside a Landlock domain.
- Other uses of the
- .B AF_UNSPEC
+>=20
+> Have a nice day,
 
-base-commit: 92c460cd6894da7a28f6ca83234190290d2a3716
--- 
-2.47.3
+Merry Christmas!  :)
+Alex
 
+>=20
+>  man/man7/landlock.7 | 12 ++++++++----
+>  1 file changed, 8 insertions(+), 4 deletions(-)
+>=20
+> diff --git a/man/man7/landlock.7 b/man/man7/landlock.7
+> index 394e8e725f2a..0899edce8276 100644
+> --- a/man/man7/landlock.7
+> +++ b/man/man7/landlock.7
+> @@ -335,13 +335,17 @@ and as such is always allowed.
+>  If
+>  .B LANDLOCK_ACCESS_NET_CONNECT_SEND_UDP
+>  is handled,
+> -sending datagrams to explicit addresses of the
+> +passing an explicit destination address of the
+>  .B AF_UNSPEC
+> -family on IPv6 UDP sockets
+> +family to a datagram-sending call such as
+> +.BR sendto (2)
+> +or
+> +.BR sendmsg (2)
+> +on an IPv6 UDP socket
+>  is not supported
+>  and always results in a denial,
+> -as if the policy rejected it:
+> -use a NULL address instead to get the same semantics
+> +as if the policy rejected it.
+> +Use a NULL address instead to get the same semantics
+>  inside and outside a Landlock domain.
+>  Other uses of the
+>  .B AF_UNSPEC
+>=20
+> base-commit: 92c460cd6894da7a28f6ca83234190290d2a3716
+> --=20
+> 2.47.3
+>=20
+
+--=20
+<https://www.alejandro-colomar.es>
+
+--mq632jsi4qpatstj
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAABCgAdFiEES7Jt9u9GbmlWADAi64mZXMKQwqkFAmsqqjEACgkQ64mZXMKQ
+wqkLCg//fQrvPXg2ADiEDvBs1PXtvFj4o7JjqYrp6W5W/3s+4R9uISg7vb76QkXl
+5t/l0ZsfVoURwJ19EfKQ4P2opnjuJAqO+PEA2VxSJudP02KydV+ua02j+/DnZjNI
+aTbLO50oiUoqRa5i5qzDFmcUTGyrxRh3ezdHDneRURvs05lvt8DwjZfrYN4YyFka
+0uEWeySKqjYB3LOI4iplsT6vo2R/UhoXMnRy7OTCM3lKot4An2i/+AjXPspwXR0C
+5lnB/pDgHEWaQ6cs/QiduRkOhGzc4l7d3TZJq5rbjoGfxb5F36Z8w9bcLsmVlTcJ
+ZFqQIydfevgc9JSIuy68skKj7KAUOtlOxD+LgjeL99jiz2esRpWzaPb+SfNlwwFA
+ziKTJOotQmOOhjQPUMV1vDSaZdQFCdYtGxu4mRA2DqNJNMME1+jfrElj6wNa43sT
+jC28HtYwQMPOst7fH35X+Jenlzs+7tCdTOpXFlBCIoumxGurAE6hhIpKtTZm5tY/
+lls0jkjiHXAqle5toeAq5cQZiHvutmzHunv/87S3Q8JJJmQTvOXHwLeTWzRrw9Rq
+WSRx4bvDD4dRuVmJ0uM+a60a2/ldaXYmmYpsV2rryYCJyJRBe7U2xjlsEUB0IOmK
+r8GGpzdw6k97SyHPCrpxdgt+z3Xw4tRYqq3UzbKlGZ4MnxlRBWo=
+=Jk7a
+-----END PGP SIGNATURE-----
+
+--mq632jsi4qpatstj--
