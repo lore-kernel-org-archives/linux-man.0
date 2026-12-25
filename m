@@ -1,81 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798030182;
-	b=RtyBytCuINHJiT2g/mOPGH73he2TYPh8E3LKpnixD0Oco0AVRUDslD5hndcB+o/Sd8OV
-	 kpBvl1ECu6gs6Re1J9c5BUtHC88uYInrdADjuI0DCsLs5ipnm2ICGPVErsVyyG78N9C3u
-	 121qcEWhZHzB/Covrr1mf/9pnkOCJXNSE2VvCMSH7u3vVlWnHxQJmEUyw80sQRzBruEku
-	 p23SVo4TqwxhjvHy47gu5jlwD4cIFM3znVrSTfSNzqZn514VGtJ9vUGJHmBQrd2cEMVx9
-	 ddWLa/claKkDzxdiY2KBJko6Rup8o13LlX8p6yz9ZAp/Pdv4M4PsV437MCQbYAU1wNg==
+	t=1798157328;
+	b=B+hwHCiQyQLwegY0EXsxRQ9vqXcaC8yDJTefP3DXakQA6b2akFSVnEu+XgIGkUzmGpf6
+	 nfNiQfpU5FIS1OIpXLmegpNMLWYwU4HTsAeaAYiagBf9ap8F2f1CKUGnoPQO6VAxT2RKT
+	 81GcfD3T5YzoSd4ui62ixgxCL8hof4f+a1DFGyumYVXQRf8Iv6UHaP+D3fszFJ5f84iLa
+	 LDZ+8+r4PJsOchvap5jqPNd3dMiTFmAhtuIl0fDLLgSXVzW0B9xK/HRqqMrKeoWbpIfX+
+	 JAEPvmicY87qEE/UAKC+eHN9ZyXOg5Td7DgrjL3URLQdD02pLIvtzwKQhcmWbOR5iMw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798030182;
-	h=Received:DKIM-Signature:Received:From:To:Subject:Date:
-	 X-Bugzilla-Reason:X-Bugzilla-Type:X-Bugzilla-Watch-Reason:
-	 X-Bugzilla-Product:X-Bugzilla-Component:X-Bugzilla-Version:
-	 X-Bugzilla-Keywords:X-Bugzilla-Severity:X-Bugzilla-Who:
-	 X-Bugzilla-Status:X-Bugzilla-Resolution:X-Bugzilla-Priority:
-	 X-Bugzilla-Assigned-To:X-Bugzilla-Flags:X-Bugzilla-Changed-Fields:
-	 Message-ID:Content-Type:Content-Transfer-Encoding:X-Bugzilla-URL:
-	 Auto-Submitted:MIME-Version;
-	bh=Jt2fOz8S68XKSGhH4yDR8G21PRP/whbjdFo/Qg3RibA=;
-	b=HX1PnuvLJqSMV9eG1h52fqZ+NPFo2Zsi66nXRtMADOsLly5afHdMS+A98jdJ3y+mmL/x
-	 /LvQ/yaP30OR38n0g3/YTe3UQn2Q1jOMex0WiB9KU5cA0+59zed6ZGhFBnCZ2jhm4pm7J
-	 FgWt1yDNQuZgkHfUwtWGmB3SUVhpD+2qy8i+STSTxc94i/JV1yRRZ+dZgSen2Nrd0q+uQ
-	 AbTOsoPkMohkZsMcKP7OipfE1V51DCe48ZILmwmHcDButTHIkejxXkeWKXgR5MK4HhY9e
-	 v1I/9MlRlV01dzNtpZyZpc/fQQ/g2DFQR2Q6fXG8Q15eIf4QvOW6PfZ1j88F+LLsx0Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798157328;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition;
+	bh=cK0X84ZlogtVkalSAXISCFyqweRml0NzLLy70nMzp9M=;
+	b=EW+QbRZamWrfILN6KfR7/soUARElW4aS1XH721yZNGijoAxdJ2OickmSceQMq7FRzWsU
+	 NHQhdii/0C8BTil7lRUFqOk8Hjn8R8QUjGj8voc9cGm0mOKwJND/W5o6Y6aS89OdVzsFV
+	 k0VC18zTYe2U5liLBwWVYiwRlyWXPGQrIs9D9SL0g35o/LKlirNFiGwy7P/Sz2SnkiA9S
+	 udlJ6kYlIkPGVE6Jd07zzJiWwd8/YRoAde0UcgsmzVJ8z9onen4V6wQYZH5xM87duMdXd
+	 V5Hu7ShOFj8s4g+jeslcmeKO+ejylOKMbB3PoLFC0YQFdcfCtvG9743c6wI4W7DbMQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="GJ/sWKyg";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JVKfKlvO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73E7C606A31A
-	for <linux-man@vger.kernel.org>; Wed, 23 Dec 2026 12:49:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F886606A321;
+	Fri, 25 Dec 2026 00:08:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GJ/sWKyg
-Received: by smtp.kernel.org (Postfix) with ESMTPS id 339BF1F000DB
-	for <linux-man@vger.kernel.org>; Wed, 23 Dec 2026 12:49:42 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JVKfKlvO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7A91C1F000D9;
+	Fri, 25 Dec 2026 00:08:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798030182;
-	bh=Jt2fOz8S68XKSGhH4yDR8G21PRP/whbjdFo/Qg3RibA=;
-	h=From:To:Subject:Date;
-	b=GJ/sWKygpZ39hvEefrL9F8LHM4o9oHaTd6DNc0OVMnqGbxToqB17Fm455BNsBZYb/
-	 rpZu19PjSCgcanTcYNRHFIVWXJE9lvjFETI6ZZ/uzbmSJsUNc9ba55lR2uMMS7Dtk/
-	 D2ck5tGz58Tu0+9qDPM5JLGw2fCfaKQashiARxiLWFDopKOCBMYTO2izJOYqDx7wqJ
-	 dr12qBR7n61534kWV2wktQ/tZtMpL/Egx8VLS+hyxMswPW6G196YeR08DnWmwLy73r
-	 GfoQZ+uu5ZFTsgaSugm8Lz6uFTtkglfHnvBC6YwQ+lbFZv/ZvdLILVJd0XG0KXLKqj
-	 DzwTu9odg3dzA==
-Received: by aws-us-west-2-korg-bugzilla-alma10-1.codeaurora.org (Postfix, from userid 48)
-	id 294B924006A0; Wed, 23 Dec 2026 12:49:42 +0000 (UTC)
-From: bugzilla-daemon@kernel.org
-To: linux-man@vger.kernel.org
-Subject: =?UTF-8?B?W0J1ZyAyMjI0NzNdIE5ldzog0JrQvdC+0L/QutCwICfQntGC0Lw=?=
- =?UTF-8?B?0LXQvdCwJyDQt9Cw0LLQtdGA0YjQsNC10YIg0L/RgNC+0YbQtdGB0YEg0LI=?=
- =?UTF-8?B?0LzQtdGB0YLQviDQvtGC0LzQtdC90Ysg0LTQtdC50YHRgtCy0LjRjw==?=
-Date: Wed, 23 Dec 2026 12:49:41 +0000
-X-Bugzilla-Reason: None
-X-Bugzilla-Type: new
-X-Bugzilla-Watch-Reason: AssignedTo
- documentation_man-pages@kernel-bugs.osdl.org
-X-Bugzilla-Product: Documentation
-X-Bugzilla-Component: man-pages
-X-Bugzilla-Version: unspecified
-X-Bugzilla-Keywords: 
-X-Bugzilla-Severity: normal
-X-Bugzilla-Who: matre22224444@gmail.com
-X-Bugzilla-Status: NEW
-X-Bugzilla-Resolution: 
-X-Bugzilla-Priority: P3
-X-Bugzilla-Assigned-To: documentation_man-pages@kernel-bugs.osdl.org
-X-Bugzilla-Flags: 
-X-Bugzilla-Changed-Fields: bug_id short_desc product version rep_platform
- op_sys bug_status bug_severity priority component assigned_to reporter
- cf_regression
-Message-ID: <bug-222473-11311@https.bugzilla.kernel.org/>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-Bugzilla-URL: https://bugzilla.kernel.org/
-Auto-Submitted: auto-generated
+	s=k20260515; t=1798157328;
+	bh=cK0X84ZlogtVkalSAXISCFyqweRml0NzLLy70nMzp9M=;
+	h=Date:From:To:Cc:Subject;
+	b=JVKfKlvOgQgFSoKqCvwX5MD2Ytlir9yRVBy7b08fmj3kIxbbVwoRn111wCWk6x2DZ
+	 PSV6EC1Wma5zAeWjMpeKXVo04/qb7ucX7XXMRHANHJoFC5SmcpU1y1Wc32CKuK6RWv
+	 hiQlCXi7Ygst32YcdBwuMQe+ryIr5alVHA4qKNEARz9f7Tq4jX/JiBmzavdirY/rak
+	 0HD/mOSH1KXDxw4eZWqIQCjAl11pl5llS7XAELiIunkLSM4rI6pscWBg9SmRJ8c28p
+	 nTjc+WhQpYIIcP9v6ZZVFwNQoKTbYWmw0OCGPewMj63dMAdZy44ulB74fu+RhHivZK
+	 OQ1650iJipNjA==
+Date: Fri, 25 Dec 2026 01:08:42 +0100
+From: Alejandro Colomar <alx+linux-man@kernel.org>
+To: linux-man@vger.kernel.org, shadow@lists.linux.dev
+Cc: libc-alpha@sourceware.org, linux-kernel@vger.kernel.org, lwn@lwn.net
+Subject: Linux man-pages project maintenance
+Message-ID: <ay2sbs7hA4yy04_x@devuan>
 X-Mailing-List: linux-man@vger.kernel.org
 List-Id: <linux-man.vger.kernel.org>
 List-Post: <mailto:linux-man@vger.kernel.org>
@@ -85,59 +54,91 @@ List-Unsubscribe: <mailto:linux-man+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-man+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="z3y5mhwzelj34uc2"
+Content-Disposition: inline
 
-https://bugzilla.kernel.org/show_bug.cgi?id=3D222473
 
-            Bug ID: 222473
-           Summary: =D0=9A=D0=BD=D0=BE=D0=BF=D0=BA=D0=B0 '=D0=9E=D1=82=D0=
-=BC=D0=B5=D0=BD=D0=B0' =D0=B7=D0=B0=D0=B2=D0=B5=D1=80=D1=88=D0=B0=D0=B5=D1=
-=82 =D0=BF=D1=80=D0=BE=D1=86=D0=B5=D1=81=D1=81 =D0=B2=D0=BC=D0=B5=D1=81=D1=
-=82=D0=BE =D0=BE=D1=82=D0=BC=D0=B5=D0=BD=D1=8B
-                    =D0=B4=D0=B5=D0=B9=D1=81=D1=82=D0=B2=D0=B8=D1=8F
-           Product: Documentation
-           Version: unspecified
-          Hardware: All
-                OS: Linux
-            Status: NEW
-          Severity: normal
-          Priority: P3
-         Component: man-pages
-          Assignee: documentation_man-pages@kernel-bugs.osdl.org
-          Reporter: matre22224444@gmail.com
-        Regression: No
+--z3y5mhwzelj34uc2
+Content-Type: text/plain; protected-headers=v1; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+From: Alejandro Colomar <alx+linux-man@kernel.org>
+To: linux-man@vger.kernel.org, shadow@lists.linux.dev
+Cc: libc-alpha@sourceware.org, linux-kernel@vger.kernel.org, lwn@lwn.net
+Subject: Linux man-pages project maintenance
+Message-ID: <ay2sbs7hA4yy04_x@devuan>
+MIME-Version: 1.0
 
-=D0=A8=D0=B0=D0=B3=D0=B8 =D0=B2=D0=BE=D1=81=D0=BF=D1=80=D0=BE=D0=B8=D0=B7=
-=D0=B2=D0=B5=D0=B4=D0=B5=D0=BD=D0=B8=D1=8F:
-1. =D0=9D=D0=B0=D1=87=D0=B0=D1=82=D1=8C =D0=BF=D1=80=D0=BE=D1=86=D0=B5=D1=
-=81=D1=81 (=D0=BD=D0=B0=D0=BF=D1=80=D0=B8=D0=BC=D0=B5=D1=80, =D0=BE=D1=84=
-=D0=BE=D1=80=D0=BC=D0=BB=D0=B5=D0=BD=D0=B8=D0=B5 =D0=B8=D0=BB=D0=B8 =D1=80=
-=D0=B5=D0=B4=D0=B0=D0=BA=D1=82=D0=B8=D1=80=D0=BE=D0=B2=D0=B0=D0=BD=D0=B8=D0=
-=B5 =D0=B4=D0=B0=D0=BD=D0=BD=D1=8B=D1=85).
-2. =D0=9D=D0=B0=D0=B6=D0=B0=D1=82=D1=8C =D0=BA=D0=BD=D0=BE=D0=BF=D0=BA=D1=
-=83 =C2=AB=D0=9E=D1=82=D0=BC=D0=B5=D0=BD=D0=B0=C2=BB.
+Hi all,
 
-=D0=9E=D0=B6=D0=B8=D0=B4=D0=B0=D0=B5=D0=BC=D1=8B=D0=B9 =D1=80=D0=B5=D0=B7=
-=D1=83=D0=BB=D1=8C=D1=82=D0=B0=D1=82:
-=D0=94=D0=B5=D0=B9=D1=81=D1=82=D0=B2=D0=B8=D0=B5 =D0=BE=D1=82=D0=BC=D0=B5=
-=D0=BD=D1=8F=D0=B5=D1=82=D1=81=D1=8F, =D0=BF=D0=BE=D0=BB=D1=8C=D0=B7=D0=BE=
-=D0=B2=D0=B0=D1=82=D0=B5=D0=BB=D1=8C =D0=BE=D1=81=D1=82=D0=B0=D1=91=D1=82=
-=D1=81=D1=8F =D0=B2 =D1=82=D0=B5=D0=BA=D1=83=D1=89=D0=B5=D0=BC =D1=80=D0=B0=
-=D0=B7=D0=B4=D0=B5=D0=BB=D0=B5, =D0=B2=D0=B2=D0=B5=D0=B4=D1=91=D0=BD=D0=BD=
-=D1=8B=D0=B5 =D0=B4=D0=B0=D0=BD=D0=BD=D1=8B=D0=B5
-=D0=BD=D0=B5 =D1=82=D0=B5=D1=80=D1=8F=D1=8E=D1=82=D1=81=D1=8F.
+As you may know, I've been maintaining the Linux man-pages project
+thanks to an agreement with several sponsors that paid me for working on
+them, for the last 2 years.  That sponsorship agreement came after
+<https://lwn.net/Articles/989215/>.
 
-=D0=A4=D0=B0=D0=BA=D1=82=D0=B8=D1=87=D0=B5=D1=81=D0=BA=D0=B8=D0=B9 =D1=80=
-=D0=B5=D0=B7=D1=83=D0=BB=D1=8C=D1=82=D0=B0=D1=82:
-=D0=9F=D1=80=D0=BE=D1=86=D0=B5=D1=81=D1=81 =D0=B7=D0=B0=D0=B2=D0=B5=D1=80=
-=D1=88=D0=B0=D0=B5=D1=82=D1=81=D1=8F, =D0=B8=D0=B7=D0=BC=D0=B5=D0=BD=D0=B5=
-=D0=BD=D0=B8=D1=8F =D0=BD=D0=B5 =D1=81=D0=BE=D1=85=D1=80=D0=B0=D0=BD=D1=8F=
-=D1=8E=D1=82=D1=81=D1=8F, =D0=BF=D0=BE=D0=BB=D1=8C=D0=B7=D0=BE=D0=B2=D0=B0=
-=D1=82=D0=B5=D0=BB=D1=8C =D0=B2=D0=BE=D0=B7=D0=B2=D1=80=D0=B0=D1=89=D0=B0=
-=D0=B5=D1=82=D1=81=D1=8F =D0=BD=D0=B0
-=D0=BF=D1=80=D0=B5=D0=B4=D1=8B=D0=B4=D1=83=D1=89=D0=B8=D0=B9 =D1=8D=D0=BA=
-=D1=80=D0=B0=D0=BD (=D0=B8=D0=BB=D0=B8 =D0=BF=D1=80=D0=BE=D1=86=D0=B5=D1=81=
-=D1=81 =D0=B7=D0=B0=D0=BA=D1=80=D1=8B=D0=B2=D0=B0=D0=B5=D1=82=D1=81=D1=8F).
+That sponsorship started with a quantity on the low end of what I had
+proposed them, on the idea that companies didn't have time to look for
+more money, and that it would be increased in the future.  However, not
+only it has not increased, but it has stayed the same, and inflation has
+certainly not stayed exactly flag.  Moreover, we've lost some sponsors
+(from 5 to 3), which results in the total quantity having significantly
+dropped below reasonable levels.
+
+On top of that, the renewal process takes several months, and I remain
+uncertain of whether the agreement will be renewed each year.
+
+I was also getting some money from Google (thanks for that!) for
+improving the safety of the shadow project under the program at
+<https://bughunters.google.com/about/rules/open-source/patch-rewards-progra=
+m-rules#open-source-patch-rewards>,
+but that also seems to have stopped (Google doesn't consider the project
+in scope for that program anymore).
+
+I thank all of the sponsors for these two years of agreement!  It's been
+a pleasure to be able to do this work during this time!  Even those who
+dropped from the agreement, I understand the situation might not be easy
+for them, so thanks for what they've done!
+
+I'm sorry, but I cannot sustain this work economically any more, and
+will temporarily and indefinitely stop working on both the Linux
+man-pages project and the shadow project.
+
+The Sovereign Tech Agency and other entities have ignored so far my
+requests to get sponsorship for this work.  The Linux Foundation itself
+has also not been part of the sponsorship (even thought they've helped
+deal with the sponsors).
+
+As I did a bit more than 2 years ago, I'll ask again: If any company has
+interests in the future of the Linux man-pages and/or my work in the
+shadow project, I'd welcome an offer to sponsor my work here; if so,
+please let me know.
+
+
+Merry Christmas!
+Alex
 
 --=20
-You are receiving this mail because:
-You are watching the assignee of the bug.=
+<https://www.alejandro-colomar.es>
+
+--z3y5mhwzelj34uc2
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAABCgAdFiEES7Jt9u9GbmlWADAi64mZXMKQwqkFAmsttAQACgkQ64mZXMKQ
+wqkYDw/8CfHdQqXaQZBDaetXJhD+nUKrmUnA1eiViygLhF7Ldgnx+x26D+uG/mRZ
+hjW6vZaaucBJkKegh0bqrGNCQ+J7Tv7FkISpAshdVve+wXLbPlD5NYd1k/GksnTL
+oIdaYNtyj7bt+gYawRQVvMIn7wBUjl0cm5NSq8FDjIr19xwZYZIiBV3AP5B8CZVF
+c68Wb8qZhwE3vCz/Ht6QP9/S3JNgbYtuRQd0nIZDuuLyW8vmwWvqCRZOmXM2MZTo
+6LW/c18U0knR8ZPjBXRn5iTue9Jjpj7JKmcN68qUVoUDVQfuf7/0cEgCdi1OtQJx
+CEqVNZB0LsYkMW4a7cg+h4PiG8nYpjv15RBrn1h9htv5noPyE1v82H575j81taPu
+6X0pljQg13tugh1OOGGG+hrKkPLNhgr0XU6+V9RzqupE1W84/xfwmBLPLLON8flG
+TbrlJwBbSv4cxcsqzaUBqbcaQUPPYf2nZzh7CWGl0p0oBgV1waImoNhQnHGd8tio
+tVIp5AjutAwDWYb3NR6aYIwrlrIkYB0lI2cKztZPBvh8gdrsJTaRhpU+Wz11qKok
+2i9ppH0shQnzpy8wXWQrbXpOqQ/spbnh4Z6pseVNAdSANTcy3b8WddeYoASOAf4b
+v7/bfFq+/T6t6rl5vrQHAuB5XtQItp2eVVrjvsYsR23n5/DzCfo=
+=7sRM
+-----END PGP SIGNATURE-----
+
+--z3y5mhwzelj34uc2--
