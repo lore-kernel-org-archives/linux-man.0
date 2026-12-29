@@ -1,51 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798568153;
-	b=4hRFZFPuOqkW0lGGk07kSJ4vF0N7oZIQabVVmxGcxQnou8UBDa8/I2GhBMOqUSFUTrZl
-	 ZM7BRRrQXt4fixG11BfOCd8Kanp/TcMXUsMH6+K24zl54fYHNhYPgyii8Fm7b97kUcq5I
-	 1/MhJRtGs+7crImRRa/mg8VwvHUfqujzvuIgmM/3EvgE/hSrD/YJF45ZJhhxwZQJGESib
-	 bdAGnjcmjbo59+7akk0EgPigRGfQ3F9MIOjuZ3dmz3pfA5e6qKIqcgiS0jrKuLgGd/U1r
-	 SCrb8igZqX5whPToxx3pTTeRHoKnYcr4l5DbtmjvrwU24q6xx7mKG81H6ZTDJeIn7lA==
+	t=1798569662;
+	b=0IPq40IGwCyXvB/bk9plVS1WyusIBxnnAu221Wu1wbfYIl4CMa/EqirKCtfp5D+AaGaS
+	 PIlsEznVpe1IBkWY/FCtRT9WLeLq50LrvLRiuRuKZzDwdjFqEwm03xKRl+bNpEohfObyZ
+	 oOPBQkNMbSlKDXMNzwqTeL16HhHTawza5WBRqlb0qDS2HA1S6EL0+Xf/9qM7mqOLGGjrV
+	 MGvQx7wDJVKDiyvXbu5CPl31bfXmIqFkjO/2shlKfT5NOGpV+Qp8XkfpWM2K/biSNjzV+
+	 47qJkWlL6lxnhHZaWo3Z0L6yTtgFrJMNwkRkVqK1Z2coO3y2Ulbtx/lQkJ5B9GH/CNQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798568153;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=ejt9EAwh7gwrRpPgwn7eg3obRVpPW+8J7Bg8a39hVmU=;
-	b=TbQQew3Mr+jzZhA89zJ3pnsRWDHF3vOckHuu6iEmsy0eOeEeWYZBc2pvDsGolnXNXkXW
-	 U54EWPdj7DvD6TP97KDXb3T7MfIjIaE39zAg3nd4m6fenC+tQvN6t3SXwZqcGj+Kmosrn
-	 ElOLIpVxEIkSQfMwEkBIMMi7ESc/ctTKheMMIhj6VeKW+6WhdAc+ud/CAvNGTtDtyV/Bf
-	 425qqYiqRZLKJiGBbOrKty5JByXFYNJVzfT61Enrz57SR+cOd3r/3J7mnfksnRX6AknKH
-	 0tIzBCfC1j+i+M1VHCbejqXQHTu4j55yBVZrdGS7SVVWqI9pZZc/PJLzry+WiRuMF1w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798569662;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=swoOo9p2+B/utzvvoLqaCJ8LNgsHBbz/yhYhOY6Xnfg=;
+	b=xNhdf764L5sZIqzmzGl1Qwy+LxLbJvKlGWQ8oqkb+cMS+IFMzFtLbehHmVXr3zwZGUkW
+	 dkkOpO9q/h/Te5JocS61pjro2wJOtp4+2IhCIg9j0os3WxXwhJ3X+So858PmPI1J6XPqp
+	 +CwJbGTGeVmx7OZ54K7bZaevrihNnAPUUH/yREFQb7v2ICU8kK+l8YWXTypmy92lV+BSb
+	 6iWPMzuGjtShdTGqKR62i9xjxdUTTsB+P+pUd9TJTwTKVzATir1Qhd8Igzb7hA8Ojd1PN
+	 RWmuRk1ozUo3aqB4w0MyYxdj2eKt5bT2OtCjnp8mdow/osq8OTOdhkx7jgSHw4WI9HQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ccANxnlM;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cynnlahb;
+	arc=none smtp.remote-ip=209.85.128.49
+Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A380606A31F;
-	Tue, 29 Dec 2026 18:15:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03751606A335
+	for <linux-man@vger.kernel.org>; Tue, 29 Dec 2026 18:41:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03751606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ccANxnlM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 932B21F000D9;
-	Tue, 29 Dec 2026 18:15:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798568152;
-	bh=ejt9EAwh7gwrRpPgwn7eg3obRVpPW+8J7Bg8a39hVmU=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=ccANxnlMXAHIvZKKaYG0r5FB/fm9rtceOeGCOm2FiPziw7e4i2Hc/1ndET9/aA3th
-	 q/R8gNVuCNeuj9jlnDHh/2ji93eTSJmCozkFbO304K8ZQpmMYi2MUxi2iCLeYKaveA
-	 s+WU92Omq+hlrtFo1sZWp1ntay9Ze3V/Swr23pRx05MuuaT8zoP3r6jpve1l/8qeMV
-	 5LWT9E6weIiJcyyieXgNQCA+Cj+6go1Zpzg4VNFOgYocrJmDK4+AnStQyUlNtvp5PB
-	 2yeHO5GVzrH3kQ/IeH9HvhIw3Paq/kxKlt6nS5pRPWdJxOSd344npaEjXmIQgUULxe
-	 SrUCCSoFz+/wA==
-Date: Tue, 29 Dec 2026 19:15:49 +0100
-From: Alejandro Colomar <alx+linux-man@kernel.org>
-To: linux-man@vger.kernel.org, shadow@lists.linux.dev
-Cc: libc-alpha@sourceware.org, linux-kernel@vger.kernel.org, lwn@lwn.net
-Subject: Re: Linux man-pages project maintenance
-Message-ID: <azP0I8E5O5GGdg4b@devuan>
-References: <ay2sbs7hA4yy04_x@devuan>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cynnlahb
+Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bd84544573so43217675e9.0
+        for <linux-man@vger.kernel.org>; Tue, 29 Dec 2026 10:41:01 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798569660; x=1799174460; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=swoOo9p2+B/utzvvoLqaCJ8LNgsHBbz/yhYhOY6Xnfg=;
+        b=cynnlahbVV770uAxxEsUcQREVQldNCl2L5qoa30t2N8/s9iacnxJRP1EGKLjdA5RDF
+         Pk+oRWvuGTJEjWxq0mZcd2ksjLCMgTtzWGzrbdjhjirKvKxgSKhKotAKycSr3JXm4TKZ
+         pZrgbMB1gD9ppl3P0odm3tBItwiZ4lL9X4mv8idlpqjrpdjh9pbVLKqjHJL14UpC2QM0
+         n8SP/LD1zbA0lh7MW+IHLs4gjHS2ASW9dGHr73WxM5h9GAqY7cS1WUEve83tj36dR3gM
+         3gb2sYvBl1TubU1/HAw0gtFgnmYbhB0UZSKxoFnl8A+LWIQJdZdeeAFkT42mOtoIH3wS
+         5eoA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798569660; x=1799174460;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=swoOo9p2+B/utzvvoLqaCJ8LNgsHBbz/yhYhOY6Xnfg=;
+        b=isAX0xdIDafvmubFBWF3cNvyEfMQuaQxcSVPr4qwyho4Za/Xk11HoYGyNTpTkxVerH
+         OLFFcuRT/BJjxiG/nfH/tvwu58iESWcPxVyX68Tu4uqFm5JnGUkOAlsbSLu9Yb4hbwW8
+         AanwgNk7SbNOTVbnnA97S4+lQXE+27GQl0L0c8g3AK2LdCNtOIwE3rydBjcViuFNw0LE
+         x2+P7NVBE1YkwX0D2w792nuH//qGaH9G0JFKV20v3O8bFE8Ge/9rGan8S2xHcXtCnJWJ
+         T5f4BZX4ZTdex7z7Ne/ZhOjMOwQeAMUlhehriXVnGBGB3781Wq45ZKxCKpNZnZxZxe0R
+         ed/w==
+X-Forwarded-Encrypted: i=1; AL+hErFe3mceP7Y3Bb/XtkL6PeDvh8FNSg0coke+ZBbAtFQWrSSEyG00P4WJQ3pUTPT/Yu8e6CTOniznRk8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG49o40AdHiKB9RcdLG9z0VWoNF2qJ12dFMlv+SsSCuGGNiAZiJ
+	zvmruX9LBs22PLPDOBO7vXdQRCbfL8jQ47lwJpSlN8F6tHPK5q+ABEBf
+X-Gm-Gg: AZFdTZcwItHkyElSKFeKshA5grZTWz/yinlrSGkBqMieHWCaDablbmXQHwZPLOl0+uw
+	8yz+Pt4teF5719i592XW/WrGAqzJMpz8uHIoj7FoETnkvJoKJnuorAdiyg7HeFmJrz96DGNaYy8
+	ahdhVNaOKx3FnvZaAcYONR+fruE4WyTZrtHVGc8B8tsvzYWb2gk6NRGb7sRAFJ36JB02A+R9HBA
+	zjwM8QYBy+94duN9u1wnm620oU4gXJNz8/6wP8IBuS33bO1yioADI/rz8yFqXKHkXDZGu+ul5qk
+	CI8gFa10EPgzSclxcM2lec0/rqxTJmnxF6XUjILv/TaOx/VEoM1DPsoxllMAML1Sq1q+thTkDzh
+	J7xqfrs9Z2598+qrmzO7RB0CbHDgQ0uTArAjQsZQlTc7nHFRArLHq1a32vKcqElBqzB4x7755Ky
+	USi3Z3nlWyYs8StZuVfJygQ8Qyy40tFUbK9KEsjxcA+TlIjENh74b6tesvisEgrMXCHMK33CQI+
+	bFWZETEOTZkZsedq5fgwOdJoiWrK+JyjXW0SceaR2bisVz4va6rgI1PEVmV6rNPVvvTeg+YNIyg
+	TGMIw26KExdj2LDsNw6tMz9vI2+ZhquEZ9piPqYTMi4el2khp2ghtAaP9vqqS2Jb+5oZbOXGQbR
+	5UZQ2NQVHxKgKcdsk76JA8ubNpXIr7Hz6J8C6xrTE0FhaeKlTmIs/Sg==
+X-Received: by 2002:a05:600c:620b:b0:4bd:828c:22f3 with SMTP id 5b1f17b1804b1-4bdcf8b0938mr383152425e9.22.1798569660258;
+        Tue, 29 Dec 2026 10:41:00 -0800 (PST)
+Received: from localhost.localdomain ([88.239.134.139])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda37132a1sm618307655e9.2.2026.12.29.10.40.59
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Tue, 29 Dec 2026 10:41:00 -0800 (PST)
+From: =?UTF-8?q?Ey=C3=BCp=20Can=20Akman?= <eyupcanakman@gmail.com>
+To: Oleg Nesterov <oleg@redhat.com>
+Cc: Christian Brauner <brauner@kernel.org>,
+	"Eric W . Biederman" <ebiederm@xmission.com>,
+	Raphael Bauer <raphael.bauer@atsec.com>,
+	Alejandro Colomar <alx+linux-man@kernel.org>,
+	linux-kernel@vger.kernel.org,
+	linux-man@vger.kernel.org
+Subject: Re: [PATCH] signal: make sigtimedwait() sleep again after a spurious wakeup
+Date: Tue, 29 Dec 2026 21:40:43 +0300
+Message-ID: <20261229184043.15571-1-eyupcanakman@gmail.com>
+X-Mailer: git-send-email 2.54.0
+In-Reply-To: <azO-Q4U-QYK2XtZa@redhat.com>
+References: <azO-Q4U-QYK2XtZa@redhat.com>
 X-Mailing-List: linux-man@vger.kernel.org
 List-Id: <linux-man.vger.kernel.org>
 List-Post: <mailto:linux-man@vger.kernel.org>
@@ -55,76 +103,36 @@ List-Unsubscribe: <mailto:linux-man+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-man+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="z2z3mjg7phh2djxx"
-Content-Disposition: inline
-In-Reply-To: <ay2sbs7hA4yy04_x@devuan>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
+On 12/29, Oleg Nesterov wrote:
+> Well, this is even simpler. A thread T sleeps in sigtimedwait(), a signal
+> comes and wakes it up. Another thread calls get_signal() for any reason
+> and dequeues that signal. T returns EINTR.
 
---z2z3mjg7phh2djxx
-Content-Type: text/plain; protected-headers=v1; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-From: Alejandro Colomar <alx+linux-man@kernel.org>
-To: linux-man@vger.kernel.org, shadow@lists.linux.dev
-Cc: libc-alpha@sourceware.org, linux-kernel@vger.kernel.org, lwn@lwn.net
-Subject: Re: Linux man-pages project maintenance
-Message-ID: <azP0I8E5O5GGdg4b@devuan>
-References: <ay2sbs7hA4yy04_x@devuan>
-MIME-Version: 1.0
-In-Reply-To: <ay2sbs7hA4yy04_x@devuan>
+I can reproduce that one too. It gave about 12000 wrong EINTRs in 20
+seconds, and none with the patch.
 
-Hi,
+> How come? That comment didn't change this behaviour.
 
-> Date: 2026-12-25 01:08:48+0100
-> From: Alejandro Colomar <alx+linux-man@kernel.org>
->
-[...]
-> As I did a bit more than 2 years ago, I'll ask again: If any company has
-> interests in the future of the Linux man-pages and/or my work in the
-> shadow project, I'd welcome an offer to sponsor my work here; if so,
-> please let me know.
+The general behaviour is older, so the tag is wrong. The reporter's case,
+one signal and two waiters, does come from that commit.
+__set_task_blocked() now runs before the dequeue and wakes the second
+waiter for the same signal.
 
-And while we're finding funding:
+> signal_pending() can be true due to TIF_NOTIFY_SIGNAL. in this case
+> do_sigtimedwait() will spin "forever" in a busy wait loop.
 
-This project is a lot of work for a single maintainer.  I have in mind
-a list of contributors (3, to be precise) whose quality and quantity of
-contributions has been great in the past, and I think any of them could
-help co-maintain the project.  I know they're all very busy with their
-jobs, and not able to do it in their free time; but I also think they'd
-be more than happy to work full time in this project if they were paid
-for that.
+The loop ends when signal_pending() is true, so it doesn't spin. With an
+io_uring timeout during the wait, sigtimedwait() returns EINTR at once,
+with and without the patch. That case would need ERESTART_RESTARTBLOCK,
+as you say.
 
-If sponsors can find money for two people instead of one, we could get
-one of them to co-maintain the project, which would improve the health
-of the project (and the bus factor).
+> IMO this isn't worth the trouble.
 
+Then I'll drop the retry. Dequeueing before the mask is restored is
+enough for the reporter's case. It failed in 20 of 20 rounds before and
+in none after. With more signals pending, wrong EINTRs remain.
 
-Have a lovely day!
-Alex
-
---=20
-Alejandro Colomar
-PGP fingerprint: A9348594CE31283A826FBDD8D57633D441E25BB5
-
---z2z3mjg7phh2djxx
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQIzBAABCgAdFiEES7Jt9u9GbmlWADAi64mZXMKQwqkFAmsz+NUACgkQ64mZXMKQ
-wqkLJw//fQNT24rVn25bqj5Yx9+9+fImFhRvoA/HHfzMxtAyEppTYN3pb+bLpfYg
-MOjECg/uKcra71YmLqQUsCKAZ4eVwOyCZPcCIgvfFq6OhkLzqHvZt+rlh/3n/5LK
-ngKGxGGRT0NifGjoLb6bwhMd0cdRxciye8sLee6v3dkJJUEDcbPi2Z+D+WhtYpm1
-8df5C1k2CjNGDIyN2YQ1YtFgUUvElQsy/RTjbQRIN4Q+dE61Vytdloe77xephNJH
-EcjYFkh9L+GfTYOhud43En+C74wPbM81c5aJ7Z8a3c/3CuYISYJTSYeZxv3GNr8i
-j7Ufx3yA1GN9FUbl9U5Ydzd1I4ED5f7zz8kg2v88xUd9gxgizBLVVVqJpgYA46Rn
-p1n/pIVqTbEq28PI0Q6DHFW7ciqvZ0ttJA7xuID0ihaVhFQMYzvvoEgSuKdXR3Uk
-irXTZDydct5mqn3CW1g721kueUyKhz8JI7KPN54LPvSmKHpbfdkRI4tUi9mLc99k
-5nQy88/iBE62EXwt3Dz4TEXopcX2cQsRpNlSUHdcuz3cDPa8QSCorvkAcq/yEqNn
-QSnT2r4sn4U++X9mP0tAWMtK98oTNiW3XDHxSDE90S+bBlru2LLAyKafRiIv+WwV
-nw6PAqhghAY2b7VIzzEkzmOt/x/nL4ziuK0IBmg9OibmbOhUVkI=
-=4z9A
------END PGP SIGNATURE-----
-
---z2z3mjg7phh2djxx--
+Would you take that smaller change, or should I leave it?
