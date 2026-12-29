@@ -1,80 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798553165;
-	b=AU9IjGCfC/dZ2jsd4ZlFNHmDGRopOqAihhFI5JqKW1DabERAHec7QhY/aAr67rBxISJE
-	 UZMjv+7CysvcmbwUjd/5O2emkstnK8/OuHYoj8wDvMN+x+tdvxnlTY/oeFIFmmhDR9zwu
-	 lzpXEmiiR2Kccfvolmd+t2FUgcGGW6FsDP8MmE8eP2GQGL8a0v28uUjl0epTnD7PH5v+P
-	 3hvcDBCXqOpwfT1WWEVi6MG50HAD0de5lZmZqw1aPF2h0jQBxhnbT/yIWBrM5qFZ2ICNx
-	 PkJHn5v22mhAqXhAoAfaKM6Qp4KtAV3Whng2WcAO1KaxnRt1peocb7UZDR+eCTXkUig==
+	t=1798568153;
+	b=4hRFZFPuOqkW0lGGk07kSJ4vF0N7oZIQabVVmxGcxQnou8UBDa8/I2GhBMOqUSFUTrZl
+	 ZM7BRRrQXt4fixG11BfOCd8Kanp/TcMXUsMH6+K24zl54fYHNhYPgyii8Fm7b97kUcq5I
+	 1/MhJRtGs+7crImRRa/mg8VwvHUfqujzvuIgmM/3EvgE/hSrD/YJF45ZJhhxwZQJGESib
+	 bdAGnjcmjbo59+7akk0EgPigRGfQ3F9MIOjuZ3dmz3pfA5e6qKIqcgiS0jrKuLgGd/U1r
+	 SCrb8igZqX5whPToxx3pTTeRHoKnYcr4l5DbtmjvrwU24q6xx7mKG81H6ZTDJeIn7lA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798553165;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
-	 X-Scanned-By;
-	bh=XobN7pf0caHQq6YqWgVsg1qBPz5EEANzRXDOfoLQ4EU=;
-	b=2bg08XJ0llpWWqPQP1Bt2vAe+idTRwOfzyHQIKkFl61C4CXQekn+rF6TsKYAXlJrLD7d
-	 xtN+bqkt+S3QpDCdLNfzBqpSC1IG7XAr+w+nf3PfZUIWoD+ie0ADyozlNnmkN2FJD4+aX
-	 wZIp3/3vCwoeTQ+Ap+rimdG4KYMe2QcHgZa8rBOGwS0nnJQTjTIBeIJehrw4AOALN0erE
-	 2IJzWwWi494et4Ej8NsEZvRBg0UhBv179VPiWQZSNUIXNOJ8cf9n9lcWU1bS5UMupvYWJ
-	 6ruM7TPmRfCNWr0ckOJbMWWLuRhVmlBhsAOLj21BRzNhYpLV2dw6vdwE1t6QEFUU8ew==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798568153;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=ejt9EAwh7gwrRpPgwn7eg3obRVpPW+8J7Bg8a39hVmU=;
+	b=TbQQew3Mr+jzZhA89zJ3pnsRWDHF3vOckHuu6iEmsy0eOeEeWYZBc2pvDsGolnXNXkXW
+	 U54EWPdj7DvD6TP97KDXb3T7MfIjIaE39zAg3nd4m6fenC+tQvN6t3SXwZqcGj+Kmosrn
+	 ElOLIpVxEIkSQfMwEkBIMMi7ESc/ctTKheMMIhj6VeKW+6WhdAc+ud/CAvNGTtDtyV/Bf
+	 425qqYiqRZLKJiGBbOrKty5JByXFYNJVzfT61Enrz57SR+cOd3r/3J7mnfksnRX6AknKH
+	 0tIzBCfC1j+i+M1VHCbejqXQHTu4j55yBVZrdGS7SVVWqI9pZZc/PJLzry+WiRuMF1w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=EbwxAQov;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ccANxnlM;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF857606A689
-	for <linux-man@vger.kernel.org>; Tue, 29 Dec 2026 14:06:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF857606A689
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A380606A31F;
+	Tue, 29 Dec 2026 18:15:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=EbwxAQov
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1798553163;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=XobN7pf0caHQq6YqWgVsg1qBPz5EEANzRXDOfoLQ4EU=;
-	b=EbwxAQov/ucq0xA5He0SjkO6R/mUnUEUoWLD88rvMj6A0WZAVyuUUBZy63knoXUghq8X1m
-	OpyHicaJAqU62BWIJz4F/UWXcoYvUlJ9q1/vRU39SHCBlsYWJiRCqIWfO+or+/kgVorVD2
-	GdqT+Az6yanreAWTQgTZag+zmMDtOfY=
-Received: from mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-651-X60VVgD_NNq36E1RN2xP1w-1; Tue,
- 29 Dec 2026 14:06:00 +0000
-X-MC-Unique: X60VVgD_NNq36E1RN2xP1w-1
-X-Mimecast-MFC-AGG-ID: X60VVgD_NNq36E1RN2xP1w_1798553158
-Received: from mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.17])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 99D481800473;
-	Tue, 29 Dec 2026 14:05:58 +0000 (UTC)
-Received: from onestero-thinkpadp1gen7.tpbc.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with SMTP id 8E59F1956086;
-	Tue, 29 Dec 2026 14:05:56 +0000 (UTC)
-Received: by onestero-thinkpadp1gen7.tpbc.csb (nbSMTP-1.00) for uid 13628
-	oleg@redhat.com; Tue, 29 Dec 2026 15:05:58 +0100 (CET)
-Date: Tue, 29 Dec 2026 15:05:55 +0100
-From: Oleg Nesterov <oleg@redhat.com>
-To: =?iso-8859-1?Q?Ey=FCp?= Can Akman <eyupcanakman@gmail.com>
-Cc: Christian Brauner <brauner@kernel.org>,
-	"Eric W . Biederman" <ebiederm@xmission.com>,
-	Raphael Bauer <raphael.bauer@atsec.com>,
-	Alejandro Colomar <alx+linux-man@kernel.org>,
-	linux-kernel@vger.kernel.org, linux-man@vger.kernel.org
-Subject: Re: [PATCH] signal: make sigtimedwait() sleep again after a spurious
- wakeup
-Message-ID: <azO-Q4U-QYK2XtZa@redhat.com>
-References: <20261227100942.65860-1-eyupcanakman@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ccANxnlM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 932B21F000D9;
+	Tue, 29 Dec 2026 18:15:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798568152;
+	bh=ejt9EAwh7gwrRpPgwn7eg3obRVpPW+8J7Bg8a39hVmU=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=ccANxnlMXAHIvZKKaYG0r5FB/fm9rtceOeGCOm2FiPziw7e4i2Hc/1ndET9/aA3th
+	 q/R8gNVuCNeuj9jlnDHh/2ji93eTSJmCozkFbO304K8ZQpmMYi2MUxi2iCLeYKaveA
+	 s+WU92Omq+hlrtFo1sZWp1ntay9Ze3V/Swr23pRx05MuuaT8zoP3r6jpve1l/8qeMV
+	 5LWT9E6weIiJcyyieXgNQCA+Cj+6go1Zpzg4VNFOgYocrJmDK4+AnStQyUlNtvp5PB
+	 2yeHO5GVzrH3kQ/IeH9HvhIw3Paq/kxKlt6nS5pRPWdJxOSd344npaEjXmIQgUULxe
+	 SrUCCSoFz+/wA==
+Date: Tue, 29 Dec 2026 19:15:49 +0100
+From: Alejandro Colomar <alx+linux-man@kernel.org>
+To: linux-man@vger.kernel.org, shadow@lists.linux.dev
+Cc: libc-alpha@sourceware.org, linux-kernel@vger.kernel.org, lwn@lwn.net
+Subject: Re: Linux man-pages project maintenance
+Message-ID: <azP0I8E5O5GGdg4b@devuan>
+References: <ay2sbs7hA4yy04_x@devuan>
 X-Mailing-List: linux-man@vger.kernel.org
 List-Id: <linux-man.vger.kernel.org>
 List-Post: <mailto:linux-man@vger.kernel.org>
@@ -84,68 +55,76 @@ List-Unsubscribe: <mailto:linux-man+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-man+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="z2z3mjg7phh2djxx"
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261227100942.65860-1-eyupcanakman@gmail.com>
-X-Scanned-By: MIMEDefang 3.0 on 10.30.177.17
+In-Reply-To: <ay2sbs7hA4yy04_x@devuan>
 
-On 12/27, Eyüp Can Akman wrote:
+
+--z2z3mjg7phh2djxx
+Content-Type: text/plain; protected-headers=v1; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+From: Alejandro Colomar <alx+linux-man@kernel.org>
+To: linux-man@vger.kernel.org, shadow@lists.linux.dev
+Cc: libc-alpha@sourceware.org, linux-kernel@vger.kernel.org, lwn@lwn.net
+Subject: Re: Linux man-pages project maintenance
+Message-ID: <azP0I8E5O5GGdg4b@devuan>
+References: <ay2sbs7hA4yy04_x@devuan>
+MIME-Version: 1.0
+In-Reply-To: <ay2sbs7hA4yy04_x@devuan>
+
+Hi,
+
+> Date: 2026-12-25 01:08:48+0100
+> From: Alejandro Colomar <alx+linux-man@kernel.org>
 >
-> If two threads wait in sigtimedwait() for the same signal and it is sent
-> to the process, one of them gets it and the other fails with EINTR at
-> the same moment,
+[...]
+> As I did a bit more than 2 years ago, I'll ask again: If any company has
+> interests in the future of the Linux man-pages and/or my work in the
+> shadow project, I'd welcome an offer to sponsor my work here; if so,
+> please let me know.
 
-Well, this is even simpler. A thread T sleeps in sigtimedwait(), a signal
-comes and wakes it up. Another thread calls get_signal() for any reason
-and dequeues that signal. T returns EINTR.
+And while we're finding funding:
 
-> It should keep waiting until
-> its timeout.
+This project is a lot of work for a single maintainer.  I have in mind
+a list of contributors (3, to be precise) whose quality and quantity of
+contributions has been great in the past, and I think any of them could
+help co-maintain the project.  I know they're all very busy with their
+jobs, and not able to do it in their free time; but I also think they'd
+be more than happy to work full time in this project if they were paid
+for that.
 
-Please see below,
+If sponsors can find money for two people instead of one, we could get
+one of them to co-maintain the project, which would improve the health
+of the project (and the bus factor).
 
-> Fixes: b182801ab35f ("signal: do_sigtimedwait() needs retarget_shared_pending()")
 
-How come? That comment didn't change this behaviour.
+Have a lovely day!
+Alex
 
-The current behaviour is very old and nobody complained, I think it predates the
-git history. I agree, it is strange that do_sigtimedwait() doesn't retry after
-the spurious wakeup. But I am not sure it makes sense to "fix" this now, this
-may break some application which relies on the current behaviour.
+--=20
+Alejandro Colomar
+PGP fingerprint: A9348594CE31283A826FBDD8D57633D441E25BB5
 
-In any case, this patch doesn't look correct,
+--z2z3mjg7phh2djxx
+Content-Type: application/pgp-signature; name="signature.asc"
 
-> @@ -3831,7 +3833,7 @@ static int do_sigtimedwait(const sigset_t *which, kernel_siginfo_t *info,
->
->  	spin_lock_irq(&tsk->sighand->siglock);
->  	sig = dequeue_signal(&mask, info, &type);
-> -	if (!sig && timeout) {
-> +	while (!sig && timeout) {
->  		/*
->  		 * None ready, temporarily unblock those we're interested
->  		 * while we are sleeping in so that we'll be awakened when
-> @@ -3845,11 +3847,17 @@ static int do_sigtimedwait(const sigset_t *which, kernel_siginfo_t *info,
->
->  		__set_current_state(TASK_INTERRUPTIBLE|TASK_FREEZABLE);
->  		ret = schedule_hrtimeout_range(to, tsk->timer_slack_ns,
-> -					       HRTIMER_MODE_REL);
-> +					       HRTIMER_MODE_ABS);
->  		spin_lock_irq(&tsk->sighand->siglock);
->  		__set_task_blocked(tsk, &tsk->real_blocked);
->  		sigemptyset(&tsk->real_blocked);
->  		sig = dequeue_signal(&mask, info, &type);
-> +		/*
-> +		 * Stop on timeout or a pending signal. Otherwise another
-> +		 * waiter took the signal, so sleep again.
-> +		 */
-> +		if (!ret || signal_pending(tsk))
+-----BEGIN PGP SIGNATURE-----
 
-signal_pending() can be true due to TIF_NOTIFY_SIGNAL. in this case
-do_sigtimedwait() will spin "forever" in a busy wait loop.
+iQIzBAABCgAdFiEES7Jt9u9GbmlWADAi64mZXMKQwqkFAmsz+NUACgkQ64mZXMKQ
+wqkLJw//fQNT24rVn25bqj5Yx9+9+fImFhRvoA/HHfzMxtAyEppTYN3pb+bLpfYg
+MOjECg/uKcra71YmLqQUsCKAZ4eVwOyCZPcCIgvfFq6OhkLzqHvZt+rlh/3n/5LK
+ngKGxGGRT0NifGjoLb6bwhMd0cdRxciye8sLee6v3dkJJUEDcbPi2Z+D+WhtYpm1
+8df5C1k2CjNGDIyN2YQ1YtFgUUvElQsy/RTjbQRIN4Q+dE61Vytdloe77xephNJH
+EcjYFkh9L+GfTYOhud43En+C74wPbM81c5aJ7Z8a3c/3CuYISYJTSYeZxv3GNr8i
+j7Ufx3yA1GN9FUbl9U5Ydzd1I4ED5f7zz8kg2v88xUd9gxgizBLVVVqJpgYA46Rn
+p1n/pIVqTbEq28PI0Q6DHFW7ciqvZ0ttJA7xuID0ihaVhFQMYzvvoEgSuKdXR3Uk
+irXTZDydct5mqn3CW1g721kueUyKhz8JI7KPN54LPvSmKHpbfdkRI4tUi9mLc99k
+5nQy88/iBE62EXwt3Dz4TEXopcX2cQsRpNlSUHdcuz3cDPa8QSCorvkAcq/yEqNn
+QSnT2r4sn4U++X9mP0tAWMtK98oTNiW3XDHxSDE90S+bBlru2LLAyKafRiIv+WwV
+nw6PAqhghAY2b7VIzzEkzmOt/x/nL4ziuK0IBmg9OibmbOhUVkI=
+=4z9A
+-----END PGP SIGNATURE-----
 
-I think a proper fix should use ERESTART_RESTARTBLOCK, but again,
-IMO this isn't worth the trouble.
-
-Oleg.
-
+--z2z3mjg7phh2djxx--
