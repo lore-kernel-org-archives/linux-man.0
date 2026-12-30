@@ -1,99 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798569662;
-	b=0IPq40IGwCyXvB/bk9plVS1WyusIBxnnAu221Wu1wbfYIl4CMa/EqirKCtfp5D+AaGaS
-	 PIlsEznVpe1IBkWY/FCtRT9WLeLq50LrvLRiuRuKZzDwdjFqEwm03xKRl+bNpEohfObyZ
-	 oOPBQkNMbSlKDXMNzwqTeL16HhHTawza5WBRqlb0qDS2HA1S6EL0+Xf/9qM7mqOLGGjrV
-	 MGvQx7wDJVKDiyvXbu5CPl31bfXmIqFkjO/2shlKfT5NOGpV+Qp8XkfpWM2K/biSNjzV+
-	 47qJkWlL6lxnhHZaWo3Z0L6yTtgFrJMNwkRkVqK1Z2coO3y2Ulbtx/lQkJ5B9GH/CNQ==
+	t=1798592806;
+	b=Y6yYFqIgg0IN0KoVww/MVTEB9IRSmqbhvr66/4yqIlrzQbQKeHeyxnQYkie6N1PWaqvB
+	 kkq3Q3GEJ60uLyL9+dtdCiq7MO6Iej8WHCyoQOPkTdhXBcbKaDr/zZrK+S1EFoQTdG1gz
+	 gKYEQIXaMqWDPIN7W4hwLxb4O+wX3wLG8ZAqIhI16gL3giryNqSKR3g2POpL8KPduFv5c
+	 PKdLuvV+rEIxvq8Z0bME57iWevTSu5isvSmA9AYNCwl6DXPwxhRodGbBOY7Rt215GzUVh
+	 qpQzofp5vxmkimTMI3LUz6G6c6bZb38QKFJ1UjYR2Voelf/jARwzOQI9PudU0hAsgIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798569662;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=swoOo9p2+B/utzvvoLqaCJ8LNgsHBbz/yhYhOY6Xnfg=;
-	b=xNhdf764L5sZIqzmzGl1Qwy+LxLbJvKlGWQ8oqkb+cMS+IFMzFtLbehHmVXr3zwZGUkW
-	 dkkOpO9q/h/Te5JocS61pjro2wJOtp4+2IhCIg9j0os3WxXwhJ3X+So858PmPI1J6XPqp
-	 +CwJbGTGeVmx7OZ54K7bZaevrihNnAPUUH/yREFQb7v2ICU8kK+l8YWXTypmy92lV+BSb
-	 6iWPMzuGjtShdTGqKR62i9xjxdUTTsB+P+pUd9TJTwTKVzATir1Qhd8Igzb7hA8Ojd1PN
-	 RWmuRk1ozUo3aqB4w0MyYxdj2eKt5bT2OtCjnp8mdow/osq8OTOdhkx7jgSHw4WI9HQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798592806;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:CC:Subject:In-Reply-To:
+	 Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=6yA7SCMgXEVXWni++AfjlBIk/mF1Veog3ceUPlB96dI=;
+	b=CBY+JfFRDBr2cnEBWgQI8cV9sS9xPTfVyr56VkozqaOn/H9BksgsiqSx/0jWMsJDKquq
+	 u3fT7XlgKCN14RnCuPd5LEIikwF3rcDRTjmblnvDB9eJSc6OgBIJiS/z4PxVfscUx8Q9l
+	 6D5WjOxS6z0awKf+nx7XOT0K+R9ns4/i3uBxvgFqtXQfp670OFR/r4Clf6Vgiwb9BxA16
+	 oNbFkJEW0muw/R2NW/fGxdYEzhkefKm/N4/XI9ctw+1bnmtYoAP9CvZ66jKriTiBFp8xF
+	 IeivFsa4t2zx+CjxCY3gayOpZsLK0aNhCWmXFp0S9Y9MYQQoDsXJBRYSxAEqi5kityg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cynnlahb;
-	arc=none smtp.remote-ip=209.85.128.49
-Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=DeXsYQg4;
+	arc=none smtp.remote-ip=91.218.175.172
+Received: from out-172.mta0.migadu.com (out-172.mta0.migadu.com [91.218.175.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03751606A335
-	for <linux-man@vger.kernel.org>; Tue, 29 Dec 2026 18:41:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03751606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85073606A335
+	for <linux-man@vger.kernel.org>; Wed, 30 Dec 2026 01:06:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85073606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cynnlahb
-Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bd84544573so43217675e9.0
-        for <linux-man@vger.kernel.org>; Tue, 29 Dec 2026 10:41:01 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798569660; x=1799174460; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=swoOo9p2+B/utzvvoLqaCJ8LNgsHBbz/yhYhOY6Xnfg=;
-        b=cynnlahbVV770uAxxEsUcQREVQldNCl2L5qoa30t2N8/s9iacnxJRP1EGKLjdA5RDF
-         Pk+oRWvuGTJEjWxq0mZcd2ksjLCMgTtzWGzrbdjhjirKvKxgSKhKotAKycSr3JXm4TKZ
-         pZrgbMB1gD9ppl3P0odm3tBItwiZ4lL9X4mv8idlpqjrpdjh9pbVLKqjHJL14UpC2QM0
-         n8SP/LD1zbA0lh7MW+IHLs4gjHS2ASW9dGHr73WxM5h9GAqY7cS1WUEve83tj36dR3gM
-         3gb2sYvBl1TubU1/HAw0gtFgnmYbhB0UZSKxoFnl8A+LWIQJdZdeeAFkT42mOtoIH3wS
-         5eoA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798569660; x=1799174460;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=swoOo9p2+B/utzvvoLqaCJ8LNgsHBbz/yhYhOY6Xnfg=;
-        b=isAX0xdIDafvmubFBWF3cNvyEfMQuaQxcSVPr4qwyho4Za/Xk11HoYGyNTpTkxVerH
-         OLFFcuRT/BJjxiG/nfH/tvwu58iESWcPxVyX68Tu4uqFm5JnGUkOAlsbSLu9Yb4hbwW8
-         AanwgNk7SbNOTVbnnA97S4+lQXE+27GQl0L0c8g3AK2LdCNtOIwE3rydBjcViuFNw0LE
-         x2+P7NVBE1YkwX0D2w792nuH//qGaH9G0JFKV20v3O8bFE8Ge/9rGan8S2xHcXtCnJWJ
-         T5f4BZX4ZTdex7z7Ne/ZhOjMOwQeAMUlhehriXVnGBGB3781Wq45ZKxCKpNZnZxZxe0R
-         ed/w==
-X-Forwarded-Encrypted: i=1; AL+hErFe3mceP7Y3Bb/XtkL6PeDvh8FNSg0coke+ZBbAtFQWrSSEyG00P4WJQ3pUTPT/Yu8e6CTOniznRk8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG49o40AdHiKB9RcdLG9z0VWoNF2qJ12dFMlv+SsSCuGGNiAZiJ
-	zvmruX9LBs22PLPDOBO7vXdQRCbfL8jQ47lwJpSlN8F6tHPK5q+ABEBf
-X-Gm-Gg: AZFdTZcwItHkyElSKFeKshA5grZTWz/yinlrSGkBqMieHWCaDablbmXQHwZPLOl0+uw
-	8yz+Pt4teF5719i592XW/WrGAqzJMpz8uHIoj7FoETnkvJoKJnuorAdiyg7HeFmJrz96DGNaYy8
-	ahdhVNaOKx3FnvZaAcYONR+fruE4WyTZrtHVGc8B8tsvzYWb2gk6NRGb7sRAFJ36JB02A+R9HBA
-	zjwM8QYBy+94duN9u1wnm620oU4gXJNz8/6wP8IBuS33bO1yioADI/rz8yFqXKHkXDZGu+ul5qk
-	CI8gFa10EPgzSclxcM2lec0/rqxTJmnxF6XUjILv/TaOx/VEoM1DPsoxllMAML1Sq1q+thTkDzh
-	J7xqfrs9Z2598+qrmzO7RB0CbHDgQ0uTArAjQsZQlTc7nHFRArLHq1a32vKcqElBqzB4x7755Ky
-	USi3Z3nlWyYs8StZuVfJygQ8Qyy40tFUbK9KEsjxcA+TlIjENh74b6tesvisEgrMXCHMK33CQI+
-	bFWZETEOTZkZsedq5fgwOdJoiWrK+JyjXW0SceaR2bisVz4va6rgI1PEVmV6rNPVvvTeg+YNIyg
-	TGMIw26KExdj2LDsNw6tMz9vI2+ZhquEZ9piPqYTMi4el2khp2ghtAaP9vqqS2Jb+5oZbOXGQbR
-	5UZQ2NQVHxKgKcdsk76JA8ubNpXIr7Hz6J8C6xrTE0FhaeKlTmIs/Sg==
-X-Received: by 2002:a05:600c:620b:b0:4bd:828c:22f3 with SMTP id 5b1f17b1804b1-4bdcf8b0938mr383152425e9.22.1798569660258;
-        Tue, 29 Dec 2026 10:41:00 -0800 (PST)
-Received: from localhost.localdomain ([88.239.134.139])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda37132a1sm618307655e9.2.2026.12.29.10.40.59
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Tue, 29 Dec 2026 10:41:00 -0800 (PST)
-From: =?UTF-8?q?Ey=C3=BCp=20Can=20Akman?= <eyupcanakman@gmail.com>
-To: Oleg Nesterov <oleg@redhat.com>
-Cc: Christian Brauner <brauner@kernel.org>,
-	"Eric W . Biederman" <ebiederm@xmission.com>,
-	Raphael Bauer <raphael.bauer@atsec.com>,
-	Alejandro Colomar <alx+linux-man@kernel.org>,
-	linux-kernel@vger.kernel.org,
-	linux-man@vger.kernel.org
-Subject: Re: [PATCH] signal: make sigtimedwait() sleep again after a spurious wakeup
-Date: Tue, 29 Dec 2026 21:40:43 +0300
-Message-ID: <20261229184043.15571-1-eyupcanakman@gmail.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <azO-Q4U-QYK2XtZa@redhat.com>
-References: <azO-Q4U-QYK2XtZa@redhat.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=DeXsYQg4
+X-Envelope-To: linux-man@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=6yA7SCMgXEVXWni++AfjlBIk/mF1Veog3ceUPlB96dI=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798592803; v=1; x=1799197603;
+ b=DeXsYQg4+Lx5KZ4z3VmB9O9RGA+W1rs0b7XyekSa3gTFb0XSLnrfS1TBchbCVPRuajUkriE4
+ 92L2afVoFGXJpyOxM5AZ/EAX9uluOz2ONIVoQQH47pQJE839Z6nonzBr1Dadr2q7YNOQOPV6g4x
+ GcCclPPn0fl/OSo09mrtcpBU=
+X-Envelope-To: linux-man@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id d13de5edcc3818ed;
+	Wed, 30 Dec 2026 01:06:43 +0000
+X-Mizu-Trace-ID: d13de5edcc3818ed
+X-Migadu-Flow: FLOW_OUT
+Date: Wed, 30 Dec 2026 01:06:44 +0000
+From: Bradley Morgan <bradley.morgan@linux.dev>
+To: eyupcanakman@gmail.com
+CC: alx+linux-man@kernel.org, brauner@kernel.org, ebiederm@xmission.com,
+ linux-kernel@vger.kernel.org, linux-man@vger.kernel.org, oleg@redhat.com,
+ raphael.bauer@atsec.com
+Subject: =?US-ASCII?Q?Re=3A_=5BPATCH=5D_signal=3A_make_sigtimedwait?=
+ =?US-ASCII?Q?=28=29_sleep_again_after_a_spurious_wakeup?=
+In-Reply-To: <20261229184043.15571-1-eyupcanakman@gmail.com>
+Message-ID: <E57F0197-9062-4298-A045-8BCD87C7C587@linux.dev>
 X-Mailing-List: linux-man@vger.kernel.org
 List-Id: <linux-man.vger.kernel.org>
 List-Post: <mailto:linux-man@vger.kernel.org>
@@ -103,36 +65,50 @@ List-Unsubscribe: <mailto:linux-man+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-man+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain;
+ charset=utf-8
 Content-Transfer-Encoding: 8bit
 
-On 12/29, Oleg Nesterov wrote:
-> Well, this is even simpler. A thread T sleeps in sigtimedwait(), a signal
-> comes and wakes it up. Another thread calls get_signal() for any reason
-> and dequeues that signal. T returns EINTR.
+On 29 December 2026 18:40:43 GMT, "Eyüp Can Akman" <eyupcanakman@gmail.com>
+wrote:
+>On 12/29, Oleg Nesterov wrote:
+>> Well, this is even simpler. A thread T sleeps in sigtimedwait(), a
+>signal
+>> comes and wakes it up. Another thread calls get_signal() for any reason
+>> and dequeues that signal. T returns EINTR.
+>
+>I can reproduce that one too. It gave about 12000 wrong EINTRs in 20
+>seconds, and none with the patch.
+>
+>> How come? That comment didn't change this behaviour.
+>
+>The general behaviour is older, so the tag is wrong. The reporter's case,
+>one signal and two waiters, does come from that commit.
+>__set_task_blocked() now runs before the dequeue and wakes the second
+>waiter for the same signal.
+>
+>> signal_pending() can be true due to TIF_NOTIFY_SIGNAL. in this case
+>> do_sigtimedwait() will spin "forever" in a busy wait loop.
+>
+>The loop ends when signal_pending() is true, so it doesn't spin. With an
+>io_uring timeout during the wait, sigtimedwait() returns EINTR at once,
+>with and without the patch. That case would need ERESTART_RESTARTBLOCK,
+>as you say.
+>
+>> IMO this isn't worth the trouble.
+>
+>Then I'll drop the retry. Dequeueing before the mask is restored is
+>enough for the reporter's case. It failed in 20 of 20 rounds before and
+>in none after. With more signals pending, wrong EINTRs remain.
+>
+>Would you take that smaller change, or should I leave it?
 
-I can reproduce that one too. It gave about 12000 wrong EINTRs in 20
-seconds, and none with the patch.
+Sorry for chiming in at around the end of the review, but I don't think
+this should be persued much further, it's not really worth the bother I
+don't think, but sometimes I'm silly so feel free to correct me if
+something I said here is wrong
 
-> How come? That comment didn't change this behaviour.
+>
+>
 
-The general behaviour is older, so the tag is wrong. The reporter's case,
-one signal and two waiters, does come from that commit.
-__set_task_blocked() now runs before the dequeue and wakes the second
-waiter for the same signal.
-
-> signal_pending() can be true due to TIF_NOTIFY_SIGNAL. in this case
-> do_sigtimedwait() will spin "forever" in a busy wait loop.
-
-The loop ends when signal_pending() is true, so it doesn't spin. With an
-io_uring timeout during the wait, sigtimedwait() returns EINTR at once,
-with and without the patch. That case would need ERESTART_RESTARTBLOCK,
-as you say.
-
-> IMO this isn't worth the trouble.
-
-Then I'll drop the retry. Dequeueing before the mask is restored is
-enough for the reporter's case. It failed in 20 of 20 rounds before and
-in none after. With more signals pending, wrong EINTRs remain.
-
-Would you take that smaller change, or should I leave it?
+--- Thanks!
