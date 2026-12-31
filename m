@@ -1,81 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798728954;
-	b=Uw/+evbKIbsFInqgsrVZAgKhE2wgq05B0uJG+becf74eEv4xLOvq7rBL2ntuEOXp6l26
-	 xkJGtAEFWSMmS8VbqWQqKy3wIjXFbOZW/i63YtVUjxCiYFi8FdOX/TScpYsm77qxUSwDV
-	 Q8M01RzWGMA3pWWdTbqRuhLiHGRE4i7ZPehQZ70K1hCi8dhnFbgII1JXAv0dK70fhm7T3
-	 9kdMANNO7rqamsjQ1p0Xkdj82eTOi+AcIlmYyVqN3sygh8IID/JAo5j6V2pyA8sCh0fky
-	 s9rzQE6fQ0dYUzMh+4pGW44cpOBDfjWrsyltbqLNSMBfpoeyQrzuNlkxJxKloMoe+Og==
+	t=1798730607;
+	b=hT6R2Yr4VHkGA21BT5wic5fssQB77g0I8sR/7Qkddhb5EOn4ASrFn/0tJC+WgQFRedSK
+	 NDNJXlJ2w2kDGBwpSaYCkWuQDFResc0s/lYcR730HpXXNaWo3y7NvZEAdUX2xq7jRrymn
+	 CEyJiH15akoxZ4r2XPoWgRcFyYCjue2LnjNPXSQ06bsbkNLIPC5Xu0ma18TtMllO3c83j
+	 T8TF8o2zFw/aIz8kQASShEUeBQmpElZpGZgVMA8fRGpW62T99O6c8h4/wn2hWRA0zkHE0
+	 xiPBSK1ZN7H5XbbJoZBqXDb+HZQL7mumRUB3sixqUDCB9TTSQzvlrjkVCQPHuSrnB8A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798728954;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
-	 X-Scanned-By;
-	bh=F9QnVBRMcYX/4B86Fw/o1s/lfYj9f/E2+fd3UyDFh+Q=;
-	b=YX4u/wb+9RO4fgBy1lHDsfgehaUwG+qpUKJtTbQ0GytoFtRuxWxNRJf0PAgVP3WQewIx
-	 Jmvhx1eqnyaj7Mywl/MagZOXYtb7zn0kixnM2kpH7lUgMeCYXByWcJjicovUjIDPwbpwG
-	 +LMHGAtcY69+lsFHe491x5aIsyyf+15QfLJrcSn8qFMZ8O1BD8X1fMmmElKCzHdhOqcC2
-	 80EB/beMWvXM0m+ejdwxvw1vOCE5LGl5SawnZMqBQVN05CEfAnC/Nn0xTJ6/47q8E5kgL
-	 yiM7TIaoKprP03GUctPqWDHH6PYC86HUihCFYS/XJU7QSb1ucxg1jh+yQnbE6RTbI+Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798730607;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=0mAHPn9Q2uLhoXMSpcj3EaceSY8Jva3sZk2AIQHX84I=;
+	b=PT5+SEZQjidxk4tGSHRl0QuxQNMBrUeV2Kgo0tHPDM2nC62vwFX7GHbSbc4fCgpqR62v
+	 eTjRD+Ei8U+q7T5Y3jpzdnAXl3lGjCb/tIKIHKCgJi59QWG5WEv0ylTM8qeU4kx/+h8hn
+	 yl3z1t4k29UDtpJ4oOqFIcrihPxVOGm+2EEH4WknPKOi0gbIT71uuL7+F/AveMPD03ywo
+	 1KN3LBH91hOZval94gclzS4YFTvufzeHrBRRgATkq4+FpD4yve6gSGh63siFqF15mCM/n
+	 3tXccZ2izMRUdc1tWC3fyvrhFlTKCTI3JfN7Dbn/wxWo1F60NvU6icyWHzXxo9hqMCw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=FTyTiTqE;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oPZ4B+dt;
+	arc=none smtp.remote-ip=209.85.128.42
+Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DB64606A31F
-	for <linux-man@vger.kernel.org>; Thu, 31 Dec 2026 14:55:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7DB64606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 827E7606A683
+	for <linux-man@vger.kernel.org>; Thu, 31 Dec 2026 15:23:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 827E7606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=FTyTiTqE
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1798728952;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=F9QnVBRMcYX/4B86Fw/o1s/lfYj9f/E2+fd3UyDFh+Q=;
-	b=FTyTiTqEU9js1Xz/wWbnWLK4b9UVzNb3fg5p+iDkwj2p5Vw5riJq3ANgXwR3/jHog+9fLF
-	3q/eSYMJzNY3sRjWG0wI5sxEs5/HDsxnqUqk47Z1PF/plbujp04yjsqqpHoTsaTy0ePcRI
-	JyZ4IkWvGdkeyc7uqfkLSh0uXedeekM=
-Received: from mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-507-_C1JV31mOWaxDWiP6E77iw-1; Thu,
- 31 Dec 2026 14:55:50 +0000
-X-MC-Unique: _C1JV31mOWaxDWiP6E77iw-1
-X-Mimecast-MFC-AGG-ID: _C1JV31mOWaxDWiP6E77iw_1798728948
-Received: from mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.17])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 75717180054E;
-	Thu, 31 Dec 2026 14:55:48 +0000 (UTC)
-Received: from onestero-thinkpadp1gen7.tpbc.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with SMTP id F0D491956086;
-	Thu, 31 Dec 2026 14:55:45 +0000 (UTC)
-Received: by onestero-thinkpadp1gen7.tpbc.csb (nbSMTP-1.00) for uid 13628
-	oleg@redhat.com; Thu, 31 Dec 2026 15:55:48 +0100 (CET)
-Date: Thu, 31 Dec 2026 15:55:44 +0100
-From: Oleg Nesterov <oleg@redhat.com>
-To: =?iso-8859-1?Q?Ey=FCp?= Can Akman <eyupcanakman@gmail.com>
-Cc: Christian Brauner <brauner@kernel.org>,
-	Bradley Morgan <bradley.morgan@linux.dev>,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oPZ4B+dt
+Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bd85564de9so55592735e9.2
+        for <linux-man@vger.kernel.org>; Thu, 31 Dec 2026 07:23:26 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798730605; x=1799335405; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=0mAHPn9Q2uLhoXMSpcj3EaceSY8Jva3sZk2AIQHX84I=;
+        b=oPZ4B+dtbajYL6kPX0rzQwna00Ogh07qgG/XdRRDGeC9/mRmifl7xzQz58cY/psv3T
+         WTjXrYiae0gXWPDIL7oQdkmbMVoVs5QmXNBO6w/5NS3nf4JD+J0kPTY2kuL8sL6/4Oa7
+         tciw6vSPX8hpOiHNB6XjCjIcO/z3wTfVBqrutt0aaS5j81EnhWVquI0NqEOHyeE/QOvC
+         cQg9JMEkCn9l+ZffPoPw23ZU0nvCJ9tjiXZ6I3aLo8Iq7rGnUTs5Sq5vXUiLUHPsEtzd
+         vLVicXoH9vw/q0aXSr0GpWN8uomQQLJbm4MZHmWuj/K6msgKcSSQYcNlQZd8GUNshBji
+         ZGoA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798730605; x=1799335405;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=0mAHPn9Q2uLhoXMSpcj3EaceSY8Jva3sZk2AIQHX84I=;
+        b=XsSrAgOfyK2k2TSQ4dMKZnGYs7Fgp8pLlrPYvVh/VauKHW02/JLTv3WC3UA9nAjtbX
+         N4s1eN0++mrkvma4QWAKegqgQstZF1SEBpEy8eUB9iDTATOUw/RlFg+h6MRv6480oKLh
+         vFRpBgHCrciNBQxrJ9j1IndjBEgIZwlRUP/t9ROHXDHx/fdQs+m2KZI0iXFNKEUWEGhS
+         PE6+Arwztr0L6qk+8y8U9yEqeNDKYrg9qjhKOVRkpPDw/2FMl2okBuR4+Qnlyl6yfjGT
+         kBqzrFS5fsEWl9jbGztsrxNvKJDQ7bWaCklO6oQMC1PJXjWehitbpSgd535hvuy/1jZH
+         eAaA==
+X-Forwarded-Encrypted: i=1; AL+hErGSjerSjStjxg8pdDS6mBb8MwVC58arrjwoIvk0EtuYUbnGsz7vdGRBfdEzFBrPxcCTn55pQEsb10g=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF98sDdPY6LraFXRC0mCyfxic+IszV5Cy6WPmrpbCRKJ7DFCyF8
+	xfhp1fK5aOWKGW9cFm+EusNIVqwpVu7vXCLHd+i1YTkzsiQTC0B+Du1Z
+X-Gm-Gg: AZFdTZcOLdN+p/Ap1TUV+EDHmjwHEYcedAgL+cg5il8AskHDMzjg+jFl5LbCM0AI2X2
+	U6B8CycHCG7VAs+vQjXNJTPO3GTgaLeTlo0CxrbsgJQBx9pVoJky01mC8KWEj6WfWYnANKr9md8
+	18ONz8TnsAm+fGlTLcEInEVx7XSom8wBAx94a9SJVx0l8IrxnalUn5pEnzy9Y/xaEg8NA+cGmZh
+	oDmqyWRHdI8R9Oa5qBwdc3RoTL21KBH2YskNCyHsrg6IelpSHV6PADaBflqvaxzVryrl61MBQLX
+	nRn/9UgQQSfNF2M1LBSgLWOJlExetSmrBwfLf12d0fWmdcJBEM8bBCBaT0/26wbIHGzCnXurwRc
+	kBQilmZ/vBr8igE27ry0a8sxOMm0IMHaGOBH+3DnugD/3aIidMPRoDNxpc+Zrt+/aLs6RzZCAVa
+	LpsPhJ8l92mXCfLnjlBsyPIML/yOE0C9s1p0ETaUOAw1UV7POHVWglEP/W355AqXYp0hPzkVSeg
+	ryFCskxwcsHUFG6D+GZrZ0llPBxF55JmrlZeGudmrODdGi5nMCJJ5CtFhXh5OIf3+0NiosAGwPi
+	1yorWcWDingMCKlEcvgnRwXH8q2ekCUaIaAQ1WkG6LG6N0S4+dNXB20oqHXmv6tgWUw2Ld1jjUm
+	rMwDYIBufm9g/Rk2FY7S8x2SqRpZGI5THZW6Q3gup9rr1qiakdw==
+X-Received: by 2002:a05:600c:3b8b:b0:4bd:be32:98b2 with SMTP id 5b1f17b1804b1-4bdcf891323mr443767875e9.9.1798730604959;
+        Thu, 31 Dec 2026 07:23:24 -0800 (PST)
+Received: from Eyup-Cans-MBP.home ([217.131.80.72])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdcc57fe06sm805393435e9.1.2026.12.31.07.23.23
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Thu, 31 Dec 2026 07:23:24 -0800 (PST)
+From: =?UTF-8?q?Ey=C3=BCp=20Can=20Akman?= <eyupcanakman@gmail.com>
+To: Christian Brauner <brauner@kernel.org>,
+	Oleg Nesterov <oleg@redhat.com>
+Cc: Bradley Morgan <bradley.morgan@linux.dev>,
 	"Eric W . Biederman" <ebiederm@xmission.com>,
 	Raphael Bauer <raphael.bauer@atsec.com>,
 	Alejandro Colomar <alx+linux-man@kernel.org>,
-	linux-kernel@vger.kernel.org, linux-man@vger.kernel.org
-Subject: Re: [PATCH v2] signal: don't wake another thread for a signal
- sigtimedwait() takes
-Message-ID: <azZs8LzMORWFDc9o@redhat.com>
-References: <20261230231401.16316-1-eyupcanakman@gmail.com>
+	linux-kernel@vger.kernel.org,
+	linux-man@vger.kernel.org
+Subject: [PATCH v3] signal: don't wake another thread for a signal sigtimedwait() takes
+Date: Thu, 31 Dec 2026 18:23:16 +0300
+Message-ID: <20261231152316.83997-1-eyupcanakman@gmail.com>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: linux-man@vger.kernel.org
 List-Id: <linux-man.vger.kernel.org>
 List-Post: <mailto:linux-man@vger.kernel.org>
@@ -85,108 +101,64 @@ List-Unsubscribe: <mailto:linux-man+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-man+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261230231401.16316-1-eyupcanakman@gmail.com>
-X-Scanned-By: MIMEDefang 3.0 on 10.30.177.17
 
-On 12/31, Ey¸p Can Akman wrote:
->
-> When do_sigtimedwait() is woken by a signal, it restores the blocked
-> mask before it dequeues the signal. __set_task_blocked() then finds the
-> signal still pending and newly blocked, and retarget_shared_pending()
-> wakes another thread that doesn't block it. That thread finds nothing
-> to dequeue.
->
-> If the other thread sleeps in epoll_wait() with the signal unblocked,
-> epoll_wait() fails with EINTR although no handler ran.
+When a signal wakes do_sigtimedwait(), it restores the blocked mask
+before it dequeues the signal. If the signal is shared,
+__set_task_blocked() finds it still pending and newly blocked, and
+retarget_shared_pending() wakes another thread that doesn't block it.
+That thread finds nothing to dequeue. If it was in sigtimedwait() or
+epoll_wait(), the syscall fails with EINTR.
 
-Or any other syscall which doesn't handle a spurios signal_wake_up().
-Not really a bug, and even with this patch epoll_wait() still can "falsely"
-return -EINTR if it races with do_sigtimedwait(), but much less likely.
+Dequeue the signal first, as the code did before commit b182801ab35f
+("signal: do_sigtimedwait() needs retarget_shared_pending()"). Signals
+that are still pending after that are retargeted as before.
 
-See also below...
+This is an improvement and not a bugfix. Spurious wakeups are possible
+anyway, so epoll_wait() and other syscalls that don't handle them can
+still falsely return EINTR. Raphael Bauer's test, with two threads in
+sigtimedwait() and one SIGALRM, no longer fails in an arm64 VM. Oleg
+Nesterov's variant, which sends the signal in a loop, still fails within
+a few milliseconds.
 
-But I agree, the fact that do_sigtimedwait() _always_ tries to wakeup
-another thread for no reason on success doesn't look good, this should
-be fixed, and this is what your patch does.
+AI assistance: Claude Code (Claude Opus 5.6) found the cause and wrote
+the patch, the tests and this text. I reviewed it.
 
-> Fixes: b182801ab35f ("signal: do_sigtimedwait() needs retarget_shared_pending()")
+Fixes: b182801ab35f ("signal: do_sigtimedwait() needs retarget_shared_pending()")
+Reported-by: Raphael Bauer <raphael.bauer@atsec.com>
+Link: https://lore.kernel.org/lkml/e5bf3143-20f3-4eff-80de-bff8d40ffd93@atsec.com/
+Reviewed-by: Oleg Nesterov <oleg@redhat.com>
+Signed-off-by: Ey√ºp Can Akman <eyupcanakman@gmail.com>
+---
+v3: say that this is an improvement and not a bugfix, and use Link:
+    instead of Closes: (Oleg). No code change.
+v2: https://lore.kernel.org/lkml/20261230231401.16316-1-eyupcanakman@gmail.com/
+v1: https://lore.kernel.org/lkml/20261227100942.65860-1-eyupcanakman@gmail.com/
 
-OK
+ kernel/signal.c |   6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-> Reported-by: Raphael Bauer <raphael.bauer@atsec.com>
-> Closes: https://lore.kernel.org/lkml/e5bf3143-20f3-4eff-80de-bff8d40ffd93@atsec.com/
+diff --git a/kernel/signal.c b/kernel/signal.c
+index 8539cf3aaa7c6763774355d625d7a3cc2f1171bd..e6ee15abf2ff59efd1e9fcaf82c1765174e4147c 100644
+--- a/kernel/signal.c
++++ b/kernel/signal.c
+@@ -3850,9 +3850,13 @@ static int do_sigtimedwait(const sigset_t *which, kernel_siginfo_t *info,
+ 		ret = schedule_hrtimeout_range(to, tsk->timer_slack_ns,
+ 					       HRTIMER_MODE_REL);
+ 		spin_lock_irq(&tsk->sighand->siglock);
++		/*
++		 * Dequeue first, or __set_task_blocked() wakes another
++		 * thread for the signal we are about to take.
++		 */
++		sig = dequeue_signal(&mask, info, &type);
+ 		__set_task_blocked(tsk, &tsk->real_blocked);
+ 		sigemptyset(&tsk->real_blocked);
+-		sig = dequeue_signal(&mask, info, &type);
+ 	}
+ 	spin_unlock_irq(&tsk->sighand->siglock);
+ 
 
-Well... "Closes" looks like this change fixes the reported problem. And yes,
-your patch "fixes" that particular test-case. But let me modify it a bit:
-
-	#define _GNU_SOURCE
-	#include <pthread.h>
-	#include <signal.h>
-	#include <stdio.h>
-	#include <unistd.h>
-	#include <assert.h>
-	#include <err.h>
-
-	static void *tf(void *arg)
-	{
-		sigset_t set;
-
-		sigemptyset(&set);
-		sigaddset(&set, SIGALRM);
-		for (;;) {
-			if (sigwaitinfo(&set, NULL) < 0)
-				errx(1, "ERR!! %m\n");
-		}
-	}
-
-	int main(void)
-	{
-		sigset_t set;
-		pthread_t pt;
-
-		sigfillset(&set);
-		assert(sigprocmask(SIG_BLOCK, &set, NULL) == 0);
-
-		pthread_create(&pt, NULL, tf, NULL);
-		pthread_create(&pt, NULL, tf, NULL);
-
-		for (;;) {
-			kill(getpid(), SIGALRM);
-		}
-
-		return 0;
-	}
-
-it still fails very quickly with your patch applied. You can even remove
-retarget_shared_pending() from __set_task_blocked().
-
-Let me repeat, a spurious wake_up/signal_wake_up is possible whatever we do.
-Not a bug, and this patch "fixes" nothing.
-
-So. I like this patch. But could you please send V3 with the updated changelog
-to make it more clear that this patch is (IMO very nice) improvement, not a
-bugfix?
-
-Other than that: Thank you! Reviewed-by: Oleg Nesterov <oleg@redhat.com>
-
-Oleg.
-
-> --- a/kernel/signal.c
-> +++ b/kernel/signal.c
-> @@ -3850,9 +3850,13 @@ static int do_sigtimedwait(const sigset_t *which, kernel_siginfo_t *info,
->  		ret = schedule_hrtimeout_range(to, tsk->timer_slack_ns,
->  					       HRTIMER_MODE_REL);
->  		spin_lock_irq(&tsk->sighand->siglock);
-> +		/*
-> +		 * Dequeue first, or __set_task_blocked() wakes another
-> +		 * thread for the signal we are about to take.
-> +		 */
-> +		sig = dequeue_signal(&mask, info, &type);
->  		__set_task_blocked(tsk, &tsk->real_blocked);
->  		sigemptyset(&tsk->real_blocked);
-> -		sig = dequeue_signal(&mask, info, &type);
->  	}
-
+base-commit: f69035c81d74357401522b7e4275fa6d7f482a85
+-- 
+2.0
